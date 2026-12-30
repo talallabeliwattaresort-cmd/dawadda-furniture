@@ -35,12 +35,13 @@ const MATERIALS = [
 
 export const AboutPage: React.FC = () => {
   useDocumentMeta(
-    'About KADALLA — Sri Lankan Craftsmanship, Timber & Design Philosophy',
-    'Discover the story, philosophy and Sri Lankan woodworking heritage behind KADALLA luxury furniture and custom interiors.'
+    'About — Dewadda by Ivory Furnitures and Wood Workers',
+    'Discover the vision, mission, history and craftsmanship of Dewadda by Ivory Furnitures and Wood Workers in Malpana, Kengalle.'
   );
   const { content } = useSiteContent();
   const about = content.siteText.about;
   const craft = content.siteText.craftsmanship;
+  const company = content.siteText.company;
 
   return (
     <div className="bg-[#FAF8F3] pt-28 sm:pt-36 pb-24 min-h-screen overflow-hidden">
@@ -68,7 +69,7 @@ export const AboutPage: React.FC = () => {
             <div className="aspect-[4/3] overflow-hidden kandyan-corner-curve bg-[#F2EADF] shadow-xl">
               <img
                 src={about.heroImage}
-                alt="KADALLA Sri Lankan luxury living room craftsmanship"
+                alt="Dewadda by Ivory Furnitures Sri Lankan living room craftsmanship"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -83,28 +84,39 @@ export const AboutPage: React.FC = () => {
         <LiyawelaDivider className="my-20" />
       </div>
 
-      {/* Our Philosophy & Sri Lankan Craftsmanship */}
+      {/* Vision, Mission, Co-Founder Message & History */}
       <section className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-5 space-y-8">
+        <div className="lg:col-span-5 space-y-7">
           <div>
-            <p className="label-editorial text-[#852E2A] mb-2">Our Philosophy</p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#25211F]">
-              {about.philosophyTitle}
+            <p className="label-editorial text-[#852E2A] mb-2">Our Vision</p>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#25211F] leading-snug">
+              “{company.vision}”
             </h2>
-            <p className="text-sm text-[#25211F]/80 leading-relaxed mt-4">
-              {about.philosophyBody}
-            </p>
+          </div>
+
+          <div className="pt-6 border-t border-[#B28B68]/25">
+            <p className="label-editorial text-[#852E2A] mb-2">Our Mission</p>
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#25211F] leading-snug">
+              “{company.mission}”
+            </h3>
           </div>
 
           <div className="pt-6 border-t border-[#B28B68]/25">
             <p className="label-editorial text-[#852E2A] mb-2">
-              Sri Lankan Craftsmanship
+              {company.coFounderTitle}
             </p>
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#25211F]">
-              {about.craftTitle}
-            </h3>
-            <p className="text-sm text-[#25211F]/80 leading-relaxed mt-3">
-              {about.craftBody}
+            <p className="text-sm text-[#25211F]/80 leading-relaxed whitespace-pre-line">
+              {company.coFounderMessage}
+            </p>
+            <p className="text-xs font-medium text-[#4B211A] mt-3">
+              — {company.coFounderAuthor}
+            </p>
+          </div>
+
+          <div className="pt-6 border-t border-[#B28B68]/25">
+            <p className="label-editorial text-[#852E2A] mb-2">Our History</p>
+            <p className="text-sm text-[#25211F]/80 leading-relaxed whitespace-pre-line">
+              {company.historyBody}
             </p>
           </div>
         </div>

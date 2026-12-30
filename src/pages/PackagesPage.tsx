@@ -30,8 +30,8 @@ const ROOM_OPTIONS = [
 
 export const PackagesPage: React.FC = () => {
   useDocumentMeta(
-    'Complete Room Packages — KADALLA Sri Lankan Furniture & Interiors',
-    'Furnish an entire room, home, or luxury Sri Lankan villa with KADALLA’s coordinated furniture and custom interior packages.'
+    'Packages — Dewadda by Ivory Furnitures and Wood Workers',
+    'Furnish your bedroom, living room, dining hall, or complete new home with Dewadda furniture & appliance packages by Ivory Furnitures and Wood Workers.'
   );
 
   const { content } = useSiteContent();

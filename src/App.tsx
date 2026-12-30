@@ -11,9 +11,11 @@ import { SearchOverlay } from './components/layout/SearchOverlay';
 import { ProductModal } from './components/products/ProductModal';
 import { CustomCursor } from './components/common/CustomCursor';
 import { SmoothScroll } from './components/common/SmoothScroll';
+import { WhatsAppFloat } from './components/common/WhatsAppFloat';
 import { HeritagePreloader } from './components/kandyan/HeritagePreloader';
 import { HomePage } from './pages/HomePage';
 import { CataloguePage } from './pages/CataloguePage';
+import { WorkshopPage } from './pages/WorkshopPage';
 import { PackagesPage } from './pages/PackagesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { AboutPage } from './pages/AboutPage';
@@ -50,6 +52,19 @@ const AppShell: React.FC = () => {
             >
               <Routes location={location}>
                 <Route path="/" element={<HomePage />} />
+                <Route
+                  path="/furniture"
+                  element={<CataloguePage presetDivision="furniture" />}
+                />
+                <Route
+                  path="/electrical"
+                  element={<CataloguePage presetDivision="electrical" />}
+                />
+                <Route
+                  path="/power-tools"
+                  element={<CataloguePage presetDivision="power-tools" />}
+                />
+                <Route path="/workshop" element={<WorkshopPage />} />
                 <Route path="/catalogue" element={<CataloguePage />} />
                 <Route path="/packages" element={<PackagesPage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
@@ -62,6 +77,7 @@ const AppShell: React.FC = () => {
         </div>
         <Footer />
       </div>
+      <WhatsAppFloat />
       <CartDrawer />
       <WishlistDrawer />
       <SearchOverlay />

@@ -10,56 +10,23 @@ interface LogoProps {
 }
 
 /**
- * KADALLA Wordmark + Minimal Kandyan Lotus Rosette (Nelum Mala) Emblem
+ * Official Dewadda by Ivory Furniture Logo
  */
 export const KadallaLogo: React.FC<LogoProps> = ({ light = false, className = '' }) => {
-  const strokeColor = light ? '#FAF8F3' : '#4B211A';
-  const accentColor = '#B49361';
-
   return (
-    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
-      <svg
-        width="30"
-        height="30"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
+    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+      <span
+        className={`inline-flex items-center overflow-hidden rounded-[3px] shadow-sm transition-all ${
+          light
+            ? 'ring-1 ring-[#FAF8F3]/35 bg-[#E61E24]'
+            : 'ring-1 ring-[#4B211A]/20 bg-[#E61E24]'
+        }`}
       >
-        {/* Outer fine ring */}
-        <circle cx="24" cy="24" r="21" stroke={accentColor} strokeWidth="0.9" strokeOpacity="0.85" />
-        {/* 4 primary Kandyan lotus petals (Nelum Mala) */}
-        <path
-          d="M24 5.5C26.8 14 34 21.2 42.5 24C34 26.8 26.8 34 24 42.5C21.2 34 14 26.8 5.5 24C14 21.2 21.2 14 24 5.5Z"
-          stroke={strokeColor}
-          strokeWidth="1.15"
+        <img
+          src="/images/dewadda-logo-cropped.jpg"
+          alt="Dewadda by Ivory Furniture"
+          className="h-8 sm:h-9 w-auto object-contain block"
         />
-        {/* 4 diagonal secondary petals */}
-        <path
-          d="M11.5 11.5C17.5 15.5 20.5 18.5 24 24C27.5 18.5 30.5 15.5 36.5 11.5C32.5 17.5 29.5 20.5 24 24C29.5 27.5 32.5 30.5 36.5 36.5C30.5 32.5 27.5 29.5 24 24C20.5 29.5 17.5 32.5 11.5 36.5C15.5 30.5 18.5 27.5 24 24C18.5 20.5 15.5 17.5 11.5 11.5Z"
-          stroke={accentColor}
-          strokeWidth="0.8"
-          strokeOpacity="0.8"
-        />
-        {/* Center rosette dot */}
-        <circle cx="24" cy="24" r="2.4" fill={accentColor} />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-serif text-[1.35rem] tracking-[0.28em] font-normal ${
-            light ? 'text-[#FAF8F3]' : 'text-[#25211F]'
-          }`}
-        >
-          KADALLA
-        </span>
-        <span
-          className={`text-[0.52rem] tracking-[0.34em] uppercase mt-1 ${
-            light ? 'text-[#FAF8F3]/70' : 'text-[#75472F]/80'
-          }`}
-        >
-          Ceylon Craft
-        </span>
       </span>
     </span>
   );

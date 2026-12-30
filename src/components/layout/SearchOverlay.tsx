@@ -35,6 +35,8 @@ export const SearchOverlay: React.FC = () => {
     return products.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
+        (p.sku || '').toLowerCase().includes(q) ||
+        (p.brand || '').toLowerCase().includes(q) ||
         p.mainCategory.toLowerCase().includes(q) ||
         p.subCategory.toLowerCase().includes(q) ||
         p.woodOrMaterial.toLowerCase().includes(q) ||
@@ -55,7 +57,7 @@ export const SearchOverlay: React.FC = () => {
         >
           <div className="mx-auto max-w-5xl px-6 sm:px-10 py-8">
             <div className="flex items-center justify-between mb-10">
-              <span className="label-editorial text-[#75472F]">Search KADALLA</span>
+              <span className="label-editorial text-[#75472F]">Search Dewadda by Ivory Furnitures</span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
@@ -77,13 +79,13 @@ export const SearchOverlay: React.FC = () => {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search mahogany beds, teak dining, orthopedic mattresses, drills..."
+                placeholder="Search furniture, Piyestra, Kingstar, Innovex, Humhon, SMT, Wipro or SKU..."
                 className="w-full bg-transparent pl-9 pr-4 py-2 font-serif text-2xl sm:text-3xl text-[#25211F] placeholder:text-[#75472F]/45 focus:outline-none"
               />
             </div>
 
             <div className="flex flex-wrap gap-2.5 mb-10">
-              {['Furniture', 'Mattresses', 'Power Tools', 'Mahogany', 'Teak'].map((term) => (
+              {['Furniture', 'Piyestra', 'Kingstar', 'Innovex', 'Humhon', 'SMT', 'Wipro'].map((term) => (
                 <button
                   key={term}
                   type="button"

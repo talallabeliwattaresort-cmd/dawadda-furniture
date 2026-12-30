@@ -198,11 +198,73 @@ export const GalleryAdmin: React.FC = () => {
           </div>
 
           <ImageUploader
-            label="Project Photograph (Cloudflare R2)"
+            label="Primary Project Photograph (Cloudflare R2)"
             folder="gallery"
             value={editing.image}
-            onChange={(url) => setEditing({ ...editing, image: url })}
+            onChange={(url) =>
+              setEditing({
+                ...editing,
+                image: url,
+                gallery: [url, ...(editing.gallery?.slice(1) ?? [])],
+              })
+            }
           />
+
+          {/* Additional Photos when Clicked */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.66rem] uppercase tracking-[0.2em] text-[#4B211A] font-medium">
+                Project Photo Set ({(editing.gallery ?? [editing.image]).length})
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setEditing({
+                    ...editing,
+                    gallery: [...(editing.gallery ?? [editing.image]), ''],
+                  })
+                }
+                className="text-[0.66rem] uppercase tracking-[0.18em] text-[#852E2A] hover:underline cursor-pointer"
+              >
+                + Add Photo
+              </button>
+            </div>
+            {(editing.gallery ?? [editing.image]).map((gUrl, idx) => (
+              <div key={idx} className="flex items-start gap-2">
+                <div className="flex-1">
+                  <ImageUploader
+                    compact
+                    folder="gallery"
+                    value={gUrl}
+                    onChange={(nextUrl) => {
+                      const nextGal = [...(editing.gallery ?? [editing.image])];
+                      nextGal[idx] = nextUrl;
+                      setEditing({
+                        ...editing,
+                        image: idx === 0 ? nextUrl : editing.image,
+                        gallery: nextGal,
+                      });
+                    }}
+                  />
+                </div>
+                {(editing.gallery?.length ?? 1) > 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditing({
+                        ...editing,
+                        gallery: (editing.gallery ?? []).filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="p-2 text-[#852E2A] hover:bg-[#F2EADF] cursor-pointer"
+                    aria-label="Remove project photo"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t border-[#B28B68]/20">
             <button

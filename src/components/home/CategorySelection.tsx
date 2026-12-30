@@ -17,14 +17,14 @@ export const CategorySelection: React.FC = () => {
         {/* Editorial Intro */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
           <div className="max-w-xl">
-            <p className="label-editorial text-[#852E2A] mb-3">Begin Your Journey</p>
+            <p className="label-editorial text-[#852E2A] mb-3">Our Core Divisions</p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
               Three Worlds of{' '}
-              <span className="italic text-[#4B211A]">Craft & Living</span>
+              <span className="italic text-[#4B211A]">Home &amp; Craft</span>
             </h2>
           </div>
           <p className="text-sm text-[#75472F] max-w-md leading-relaxed">
-            Whether furnishing an entire Sri Lankan residence, selecting a restorative mattress, or equipping a fine woodworking workshop — begin directly where your project leads.
+            Explore all types of solid wood &amp; Piyestra/Kingstar melamine furniture, Innovex electrical &amp; home appliances, and Humhon, SMT &amp; Wipro power tools.
           </p>
         </div>
 

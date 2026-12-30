@@ -2,18 +2,28 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export const HeritagePreloader: React.FC = () => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState<boolean>(() => {
+    try {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const seen = sessionStorage.getItem('dewadda_intro_seen');
+      return !reduced && !seen;
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seen = sessionStorage.getItem('kadalla_intro_seen');
-    if (reduced || seen) return;
-
-    setVisible(true);
-    sessionStorage.setItem('kadalla_intro_seen', '1');
-    const timer = setTimeout(() => setVisible(false), 1150);
+    if (!visible) return;
+    const timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem('dewadda_intro_seen', '1');
+      } catch {
+        // ignore storage errors
+      }
+      setVisible(false);
+    }, 1050);
     return () => clearTimeout(timer);
-  }, []);
+  }, [visible]);
 
   return (
     <AnimatePresence>
@@ -21,46 +31,45 @@ export const HeritagePreloader: React.FC = () => {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] bg-[#FAF8F3] flex flex-col items-center justify-center"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          onClick={() => {
+            try {
+              sessionStorage.setItem('dewadda_intro_seen', '1');
+            } catch {
+              // ignore
+            }
+            setVisible(false);
+          }}
+          className="fixed inset-0 z-[100] bg-[#FAF8F3] flex flex-col items-center justify-center px-6 cursor-pointer"
           aria-hidden="true"
         >
-          <svg width="72" height="72" viewBox="0 0 64 64" fill="none" className="mb-5">
-            <motion.circle
-              cx="32"
-              cy="32"
-              r="28"
-              stroke="#B49361"
-              strokeWidth="0.9"
-              initial={{ pathLength: 0, opacity: 0.3 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.85, ease: 'easeInOut' }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="rounded-sm overflow-hidden shadow-md ring-1 ring-[#4B211A]/15 mb-4"
+          >
+            <img
+              src="/images/dewadda-logo-cropped.jpg"
+              alt="Dewadda by Ivory Furniture"
+              className="h-12 sm:h-14 w-auto object-contain block"
             />
-            <motion.path
-              d="M32 8 C36 20 44 28 56 32 C44 36 36 44 32 56 C28 44 20 36 8 32 C20 28 28 20 32 8 Z"
-              stroke="#4B211A"
-              strokeWidth="1.2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.9, ease: 'easeInOut' }}
-            />
-            <circle cx="32" cy="32" r="3" fill="#B49361" />
-          </svg>
+          </motion.div>
           <motion.span
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.5 }}
-            className="font-serif text-xl tracking-[0.38em] text-[#4B211A]"
+            transition={{ delay: 0.2, duration: 0.45 }}
+            className="text-[0.68rem] uppercase tracking-[0.28em] text-[#4B211A]"
           >
-            KADALLA
+            Ivory Furnitures &amp; Wood Workers
           </motion.span>
           <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.75 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
+            transition={{ delay: 0.35, duration: 0.45 }}
             className="font-sinhala text-xs text-[#75472F] mt-2"
           >
-            අපේ උරුමය. අපේ නිර්මාණය.
+            සියලුම ආකාරයේ ගෘහ භාණ්ඩ සහ ලී බඩු
           </motion.span>
         </motion.div>
       )}

@@ -71,7 +71,7 @@ export const CustomInteriorsShowcase: React.FC = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
-                to="/packages#custom-interiors"
+                to="/workshop"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors"
               >
                 {data.ctaLabel}

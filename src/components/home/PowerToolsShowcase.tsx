@@ -27,19 +27,19 @@ export const PowerToolsShowcase: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-[#75472F] mb-3">
               <Wrench className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span className="label-editorial">KADALLA Workshop Division</span>
+              <span className="label-editorial">Humhon · SMT · Wipro Power Tools</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
-              Precision Instruments for{' '}
-              <span className="italic text-[#4B211A]">Master Woodworkers</span>
+              Reliable Power Tools for{' '}
+              <span className="italic text-[#4B211A]">Workshops &amp; Homes</span>
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">
             <p className="text-sm text-[#75472F] leading-relaxed mb-4">
-              Fine furniture begins with dependable tools. Explore our curated collection of cordless drills, sanders, circular saws and routers trusted by professional carpenters across Sri Lanka.
+              Explore our genuine range of Humhon, SMT and Wipro cordless drills, sanders, circular saws, routers and workshop accessories.
             </p>
             <Link
-              to="/catalogue?tab=Power+Tools"
+              to="/power-tools"
               className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A]"
             >
               Explore All Power Tools <ArrowRight className="w-3.5 h-3.5" />
@@ -52,7 +52,7 @@ export const PowerToolsShowcase: React.FC = () => {
           {TOOL_CATEGORIES.map((cat) => (
             <Link
               key={cat}
-              to={`/catalogue?tab=Power+Tools&tool=${encodeURIComponent(cat)}`}
+              to={`/power-tools?tool=${encodeURIComponent(cat)}`}
               className="px-4 py-2 bg-[#FAF8F3] border border-[#B28B68]/30 text-[0.68rem] uppercase tracking-[0.18em] text-[#25211F] hover:border-[#4B211A] hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors"
             >
               {cat}
@@ -60,8 +60,8 @@ export const PowerToolsShowcase: React.FC = () => {
           ))}
         </div>
 
-        {/* Clean Warm-Ivory Tool Product Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Product Cards Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {featuredTools.map((tool) => (
             <ProductCard key={tool.id} product={tool} />
           ))}

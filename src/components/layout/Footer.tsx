@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { KadallaLogo, PalapethiBorder } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
+import { PaymentBadges } from '../common/PaymentBadges';
 
 export const Footer: React.FC = () => {
   const { content } = useSiteContent();
@@ -20,112 +21,129 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#FAF8F3] text-[#25211F]">
-      {/* Authentic Kandyan Palapethi Lotus Border */}
       <PalapethiBorder color="#B49361" />
 
-      {/* Main Ivory & Deep Mahogany Architectural Footer */}
       <div className="bg-[#4B211A] text-[#FAF8F3]">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-16 pb-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#FAF8F3]/15">
             {/* Brand Column */}
-            <div className="lg:col-span-4 space-y-5">
+            <div className="lg:col-span-4 space-y-4">
               <KadallaLogo light />
-              <p className="text-xs text-[#FAF8F3]/75 leading-relaxed max-w-sm">
+              <p className="text-xs text-[#FAF8F3]/80 leading-relaxed max-w-sm">
                 {footerText.description}
               </p>
               <p className="font-sinhala text-xs text-[#B49361]">
                 {footerText.sinhalaLine}
               </p>
-              <p className="text-[0.68rem] uppercase tracking-[0.24em] text-[#B49361]">
-                {footerText.heritagePhrase}
-              </p>
+              <div className="text-[0.68rem] text-[#FAF8F3]/75 space-y-1">
+                <p>Reg. Nos: {contact.regNumbers.join(' · ')}</p>
+                <p>Property Mark: {contact.propertyMark}</p>
+              </div>
+              <div className="pt-2">
+                <PaymentBadges light compact />
+              </div>
             </div>
 
-            {/* Catalogue Links */}
+            {/* Product Divisions */}
             <div className="lg:col-span-2 space-y-3.5">
-              <h3 className="label-editorial text-[#B49361]">Catalogue</h3>
+              <h3 className="label-editorial text-[#B49361]">Products</h3>
               <ul className="space-y-2.5 text-xs text-[#FAF8F3]/80">
                 <li>
-                  <Link to="/catalogue?tab=Furniture" className="hover:text-[#FAF8F3] transition-colors">
-                    Luxury Furniture
+                  <Link to="/furniture" className="hover:text-[#FAF8F3] transition-colors">
+                    Furniture Items
                   </Link>
                 </li>
                 <li>
-                  <Link to="/catalogue?tab=Living+Room+Sets" className="hover:text-[#FAF8F3] transition-colors">
-                    Living Room Sets
+                  <Link
+                    to="/catalogue?tab=Melamine+Furniture"
+                    className="hover:text-[#FAF8F3] transition-colors"
+                  >
+                    Piyestra &amp; Kingstar Melamine
                   </Link>
                 </li>
                 <li>
-                  <Link to="/catalogue?tab=Bedroom+Sets" className="hover:text-[#FAF8F3] transition-colors">
-                    Bedroom Sets
+                  <Link to="/electrical" className="hover:text-[#FAF8F3] transition-colors">
+                    Innovex Electrical &amp; Appliances
                   </Link>
                 </li>
                 <li>
-                  <Link to="/catalogue?tab=Dining+Sets" className="hover:text-[#FAF8F3] transition-colors">
-                    Dining Sets
+                  <Link to="/power-tools" className="hover:text-[#FAF8F3] transition-colors">
+                    Humhon, SMT &amp; Wipro Tools
                   </Link>
                 </li>
                 <li>
-                  <Link to="/catalogue?tab=Mattresses" className="hover:text-[#FAF8F3] transition-colors">
-                    Mattresses & Sleep
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/catalogue?tab=Power+Tools" className="hover:text-[#FAF8F3] transition-colors">
-                    Power Tools
+                  <Link to="/workshop" className="hover:text-[#FAF8F3] transition-colors">
+                    Workshop Custom Orders
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Packages & Studio */}
+            {/* Company & Quick Links */}
             <div className="lg:col-span-2 space-y-3.5">
-              <h3 className="label-editorial text-[#B49361]">Packages & House</h3>
+              <h3 className="label-editorial text-[#B49361]">Company</h3>
               <ul className="space-y-2.5 text-xs text-[#FAF8F3]/80">
                 <li>
                   <Link to="/packages" className="hover:text-[#FAF8F3] transition-colors">
-                    Complete Room Packages
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages#custom-interiors" className="hover:text-[#FAF8F3] transition-colors">
-                    Custom Interiors
+                    Packages
                   </Link>
                 </li>
                 <li>
                   <Link to="/gallery" className="hover:text-[#FAF8F3] transition-colors">
-                    Project Gallery
+                    Gallery
                   </Link>
                 </li>
                 <li>
                   <Link to="/about" className="hover:text-[#FAF8F3] transition-colors">
-                    Our Story & Craft
+                    Vision, Mission &amp; History
                   </Link>
                 </li>
                 <li>
                   <Link to="/contact" className="hover:text-[#FAF8F3] transition-colors">
-                    Custom Quotations
+                    Contact Us
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href={contact.googleProfileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#FAF8F3] transition-colors"
+                  >
+                    Google Profile <ExternalLink className="w-3 h-3" />
+                  </a>
                 </li>
               </ul>
             </div>
 
-            {/* Contact & Newsletter */}
+            {/* Showroom, Workshop & Newsletter */}
             <div className="lg:col-span-4 space-y-5">
-              <h3 className="label-editorial text-[#B49361]">Showroom & Journal</h3>
-              <div className="text-xs text-[#FAF8F3]/75 space-y-1.5 leading-relaxed">
-                <p>{contact.showroomAddress}</p>
-                <p>Tel: {contact.phoneDisplay}</p>
-                <p>Email: {contact.email}</p>
+              <h3 className="label-editorial text-[#B49361]">Showroom &amp; Workshop</h3>
+              <div className="text-xs text-[#FAF8F3]/80 space-y-1.5 leading-relaxed">
+                <p>
+                  <strong className="text-[#FAF8F3]">Showroom:</strong> {contact.showroomAddress}
+                </p>
+                <p>
+                  <strong className="text-[#FAF8F3]">Workshop:</strong> {contact.workshopAddress}
+                </p>
+                <p>
+                  <strong className="text-[#FAF8F3]">Tel:</strong> {contact.phones.join(' · ')}
+                </p>
+                <p>
+                  <strong className="text-[#FAF8F3]">Email:</strong>{' '}
+                  <a href={`mailto:${contact.email}`} className="hover:underline">
+                    {contact.email}
+                  </a>
+                </p>
               </div>
 
               <div className="pt-2">
                 <p className="text-[0.68rem] uppercase tracking-[0.2em] text-[#FAF8F3]/70 mb-2.5">
-                  Receive Seasonal Collections
+                  Receive New Arrivals &amp; Offers
                 </p>
                 {subscribed ? (
                   <p className="inline-flex items-center gap-2 text-xs text-[#B49361]">
-                    <Check className="w-4 h-4" /> Thank you for joining the KADALLA journal.
+                    <Check className="w-4 h-4" /> Thank you for subscribing to Dewadda updates.
                   </p>
                 ) : (
                   <form onSubmit={handleSubscribe} className="flex border-b border-[#FAF8F3]/35 pb-2">
@@ -151,18 +169,27 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom Copyright & Social */}
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.7rem] text-[#FAF8F3]/60">
-            <p>© {new Date().getFullYear()} KADALLA. All rights reserved. Demo pricing & placeholder contact details.</p>
-            <div className="flex items-center gap-6 uppercase tracking-[0.2em]">
-              <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#FAF8F3] transition-colors">
-                Instagram
+          {/* Bottom Copyright & Google Profile */}
+          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.7rem] text-[#FAF8F3]/65">
+            <p>
+              © {new Date().getFullYear()} Dewadda by Ivory Furnitures and Wood Workers. All rights reserved.
+            </p>
+            <div className="flex items-center gap-6 uppercase tracking-[0.18em]">
+              <a
+                href={contact.googleProfileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#FAF8F3] transition-colors"
+              >
+                Google Business Profile
               </a>
-              <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#FAF8F3] transition-colors">
-                Pinterest
-              </a>
-              <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#FAF8F3] transition-colors">
-                Facebook
+              <a
+                href={`https://wa.me/${contact.whatsappNumber}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#FAF8F3] transition-colors"
+              >
+                WhatsApp
               </a>
             </div>
           </div>

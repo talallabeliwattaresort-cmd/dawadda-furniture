@@ -153,19 +153,35 @@ export const CartDrawer: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-[0.68rem] text-[#75472F] leading-relaxed">
-                  * Prices shown are indicative demo figures in Sri Lankan Rupees (LKR). Final bespoke quotes are confirmed by our showroom consultants.
+                  Visa &amp; Mastercard accepted at our Malpana, Kengalle showroom. Send your selection directly via WhatsApp or Contact page for confirmation.
                 </p>
 
                 {enquirySent ? (
                   <div className="p-3.5 bg-[#4B211A] text-[#FAF8F3] text-xs leading-relaxed">
-                    Your selection summary is prepared. You may also send custom timber notes via our Contact page.
+                    Your selection summary is prepared. You may also send custom notes via our Workshop or Contact page.
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2.5">
+                    <a
+                      href={`https://wa.me/94712189014?text=${encodeURIComponent(
+                        `Hello Dewadda by Ivory Furnitures, I would like to order:\n${cart
+                          .map(
+                            (i) =>
+                              `- ${i.product.name}${i.product.sku ? ` (${i.product.sku})` : ''} × ${i.quantity} — ${formatLKR(i.product.price * i.quantity)}`
+                          )
+                          .join('\n')}\nTotal: ${formatLKR(cartSubtotal)}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full py-3.5 px-5 bg-[#25D366] text-white text-[0.72rem] uppercase tracking-[0.2em] font-medium hover:bg-[#1ebe5d] transition-colors flex items-center justify-center gap-2"
+                    >
+                      Order via WhatsApp
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                     <Link
                       to="/contact?type=furniture"
                       onClick={() => setCartOpen(false)}
-                      className="w-full py-3.5 px-5 bg-[#4B211A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors flex items-center justify-center gap-2"
+                      className="w-full py-3 px-5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors flex items-center justify-center gap-2"
                     >
                       Request Showroom Quotation
                       <ArrowRight className="w-3.5 h-3.5" />

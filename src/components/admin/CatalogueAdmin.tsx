@@ -4,20 +4,28 @@ import { useSiteContent } from '../../context/SiteContentContext';
 import {
   formatLKR,
   type CatalogueTab,
+  type ElectricalSubCategory,
   type MainCategory,
   type PowerToolSubCategory,
   type Product,
 } from '../../data/kadallaData';
 import { ImageUploader } from './ImageUploader';
 
-const MAIN_CATS: MainCategory[] = ['Furniture', 'Mattresses', 'Power Tools'];
+const MAIN_CATS: MainCategory[] = [
+  'Furniture',
+  'Electrical & Home Appliances',
+  'Power Tools',
+  'Mattresses',
+];
 const SUB_CATS: CatalogueTab[] = [
   'Living Room Sets',
   'Bedroom Sets',
   'Dining Sets',
   'Individual Furniture',
-  'Mattresses',
+  'Melamine Furniture',
+  'Electrical & Home Appliances',
   'Power Tools',
+  'Mattresses',
 ];
 const TOOL_CATS: PowerToolSubCategory[] = [
   'Drilling & Fastening',
@@ -27,15 +35,22 @@ const TOOL_CATS: PowerToolSubCategory[] = [
   'Cordless Tools',
   'Workshop Accessories',
 ];
+const ELECTRICAL_CATS: ElectricalSubCategory[] = [
+  'Kitchen Appliances',
+  'Washing Machines',
+  'Home Appliances',
+];
 
 const createEmptyProduct = (): Product => ({
   id: `prod-${Date.now()}`,
   name: '',
+  sku: '',
+  brand: 'Ivory Furnitures',
   sinhalaSubtitle: '',
   mainCategory: 'Furniture',
   subCategory: 'Individual Furniture',
   price: 125000,
-  isDemoPrice: true,
+  isDemoPrice: false,
   image: '/images/hero-living.jpg',
   gallery: ['/images/hero-living.jpg'],
   shortDescription: '',
@@ -43,7 +58,7 @@ const createEmptyProduct = (): Product => ({
   woodOrMaterial: 'Solid Seasoned Mahogany',
   finishOptions: ['Deep Heritage Mahogany', 'Warm Satin Teak'],
   dimensions: '',
-  specs: [{ label: 'Timber', value: 'Solid Hardwood' }],
+  specs: [{ label: 'Material', value: 'Solid Hardwood' }],
   badge: '',
 });
 
@@ -220,6 +235,56 @@ export const CatalogueAdmin: React.FC = () => {
                 ))}
               </select>
             </div>
+
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                Brand (e.g. Ivory Furnitures, Piyestra, Kingstar, Innovex, Humhon, SMT, Wipro)
+              </label>
+              <input
+                type="text"
+                value={editing.brand ?? ''}
+                onChange={(e) => setEditing({ ...editing, brand: e.target.value })}
+                placeholder="e.g. Innovex, Piyestra, Humhon"
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                SKU / Model Code
+              </label>
+              <input
+                type="text"
+                value={editing.sku ?? ''}
+                onChange={(e) => setEditing({ ...editing, sku: e.target.value })}
+                placeholder="e.g. IRC1810, WMDSAN65PMR"
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs font-mono"
+              />
+            </div>
+
+            {editing.mainCategory === 'Electrical & Home Appliances' && (
+              <div>
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                  Appliance Category
+                </label>
+                <select
+                  value={editing.electricalCategory ?? 'Kitchen Appliances'}
+                  onChange={(e) =>
+                    setEditing({
+                      ...editing,
+                      electricalCategory: e.target.value as ElectricalSubCategory,
+                    })
+                  }
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+                >
+                  {ELECTRICAL_CATS.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {editing.mainCategory === 'Power Tools' && (
               <div>

@@ -35,8 +35,8 @@ const ADMIN_SESSION_KEY = 'kadalla_admin_unlocked_v1';
 
 export const AdminPage: React.FC = () => {
   useDocumentMeta(
-    'KADALLA Admin Panel — Firestore & Cloudflare R2 CMS',
-    'Manage KADALLA site text, catalogue products, room packages, gallery projects and Cloudflare R2 imagery.'
+    'Dewadda Admin Panel — Ivory Furnitures CMS',
+    'Manage Dewadda by Ivory Furnitures site text, Vision & Mission, Co-Founder Message, History, products, packages and gallery.'
   );
 
   const {
@@ -131,7 +131,7 @@ export const AdminPage: React.FC = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@kadalla.lk"
+                  placeholder="bnalaka017@gmail.com"
                   className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#4B211A]"
                 />
               </div>

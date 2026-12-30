@@ -99,8 +99,8 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
       setSaveStatus('saved');
       setLastSavedMessage(
         dest === 'firestore'
-          ? 'Default KADALLA dataset seeded to Firestore'
-          : 'Reset to default KADALLA dataset locally'
+          ? 'Default Dewadda dataset seeded to Firestore'
+          : 'Reset to default Dewadda dataset locally'
       );
       return dest;
     } catch (err) {

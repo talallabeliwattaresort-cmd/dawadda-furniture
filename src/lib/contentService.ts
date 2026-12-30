@@ -37,13 +37,38 @@ export interface CraftJourneyStep {
 
 export interface ContactDetailsData {
   isPlaceholder: boolean;
+  businessName: string;
+  brandName: string;
   phoneDisplay: string;
+  phones: string[];
   phoneHref: string;
   whatsappNumber: string;
   whatsappDisplay: string;
   email: string;
   showroomAddress: string;
+  workshopAddress: string;
+  regNumbers: string[];
+  propertyMark: string;
+  googleProfileUrl: string;
+  paymentMethods: string[];
   hours: { days: string; time: string }[];
+}
+
+export interface CompanySectionsData {
+  introductionHeading: string;
+  introductionBody: string;
+  vision: string;
+  mission: string;
+  coFounderTitle: string;
+  coFounderSubtitle: string;
+  coFounderMessage: string;
+  coFounderAuthor: string;
+  coFounderRole: string;
+  historyHeading: string;
+  historyBody: string;
+  careersHeading: string;
+  careersBody: string;
+  careerOpenings: { role: string; location: string; type: string }[];
 }
 
 export interface SiteTextData {
@@ -51,6 +76,7 @@ export interface SiteTextData {
   mainCategories: MainCategoryItem[];
   spaces: SpaceItem[];
   collections: CollectionItem[];
+  company: CompanySectionsData;
   customInteriors: {
     eyebrow: string;
     headingLine1: string;
@@ -106,61 +132,87 @@ export const DEFAULT_SITE_CONTENT: FullSiteContent = {
     mainCategories: MAIN_CATEGORIES,
     spaces: SPACES,
     collections: COLLECTIONS,
+    company: {
+      introductionHeading: 'Dewadda by Ivory Furnitures and Wood Workers',
+      introductionBody:
+        'Based in Malpana, Kengalle, Ivory Furnitures and Wood Workers specializes in the sales of all types of furniture items and the manufacturing and sales of customised orders — alongside Piyestra & Kingstar melamine furniture, Innovex electrical & home appliances, and Humhon, SMT & Wipro power tools.',
+      vision:
+        'To be a trusted leader in furniture solutions, recognised for quality, innovation and customer satisfaction.',
+      mission:
+        'To create and deliver stylish, durable and affordable furniture that enhances everyday living through quality craftsmanship and exceptional service.',
+      coFounderTitle: 'Managing Partners / Co-Founder Message',
+      coFounderSubtitle: 'A Note from the Leadership of Ivory Furnitures and Wood Workers',
+      coFounderMessage:
+        'Dedicated space reserved for the official Managing Partners & Co-Founder message. At Dewadda by Ivory Furnitures and Wood Workers, every piece that leaves our Malpana workshop and Kengalle showroom carries our commitment to honest timber, durable craftsmanship, and warm personal service for every Sri Lankan family. (Editable anytime from the Admin Panel.)',
+      coFounderAuthor: 'Managing Partners & Co-Founders',
+      coFounderRole: 'Ivory Furnitures and Wood Workers · Malpana, Kengalle',
+      historyHeading: 'Our Heritage & Company History',
+      historyBody:
+        'Rooted in Malpana, Kengalle in the Central Province of Sri Lanka (Reg. Nos: C.P.C./D.S./K/4385 & C.P.C./D.S./K/5879 · Property Mark: TD 1037Y), Ivory Furnitures and Wood Workers was built on a passion for skilled woodworking and dependable home furnishing. From our workshop at Ahaspokuna Mawatha to our showroom at 11th Milepost, we have grown into a complete home destination offering solid timber furniture, Piyestra & Kingstar melamine collections, Innovex electrical appliances, and professional power tools. (Full company history timeline ready to expand via Admin Panel.)',
+      careersHeading: 'Build Your Career With Our Workshop & Showroom Team',
+      careersBody:
+        'We welcome skilled carpenters, woodcarvers, furniture finishers, and friendly showroom sales executives in Kengalle and the Kandy district to grow with Ivory Furnitures and Wood Workers.',
+      careerOpenings: [
+        { role: 'Experienced Woodworker & Carpenter', location: 'Workshop — Malpana, Kengalle', type: 'Full-Time' },
+        { role: 'Furniture Polisher & Finishing Specialist', location: 'Workshop — Malpana, Kengalle', type: 'Full-Time' },
+        { role: 'Showroom Sales & Customer Consultant', location: 'Showroom — 11th Milepost, Kengalle', type: 'Full-Time' },
+      ],
+    },
     customInteriors: {
-      eyebrow: 'Bespoke Interior Architecture',
-      headingLine1: 'SPACES WITH',
-      headingLine2: 'A SOUL OF THEIR OWN.',
+      eyebrow: 'Custom Manufacturing & Workshop Orders',
+      headingLine1: 'CUSTOMISED ORDERS',
+      headingLine2: 'MADE TO YOUR VISION.',
       description:
-        'Beyond individual furniture, KADALLA partners with homeowners, architects and boutique hospitality developers to shape complete wooden interiors — uniting Sri Lankan heritage joinery with calm contemporary architecture.',
+        'Beyond our showroom range, Ivory Furnitures and Wood Workers manufactures customised furniture and woodwork orders at our Malpana, Kengalle workshop — send us a photo and your requirements to receive a tailored quotation.',
       image: '/images/interior-custom.jpg',
       capabilities: [
-        'Wooden Wall Paneling',
-        'Custom Cabinetry',
-        'Luxury Pantry Cupboards',
-        'Wooden Staircases',
-        'Decorative Partitions',
-        'Hotel & Villa Interiors',
-        'Custom Carved Wooden Doors',
+        'Customised Furniture Orders',
+        'Solid Wood Beds & Wardrobes',
+        'Custom Pantry Cupboards',
+        'Wooden Staircases & Doors',
+        'Decorative Timber Partitions',
+        'Piyestra & Kingstar Storage',
+        'Home & Villa Furnishings',
       ],
-      ctaLabel: 'Discover Interior Solutions',
+      ctaLabel: 'Place a Custom Workshop Order',
     },
     craftsmanship: {
       sinhala: 'අපේ උරුමය. අපේ නිර්මාණය.',
-      eyebrow: 'The Kandyan Heritage Studio',
+      eyebrow: 'Malpana, Kengalle Workshop · Property Mark TD 1037Y',
       headingLine1: 'CARVED BY HAND.',
-      headingLine2: 'ROOTED IN CEYLON.',
+      headingLine2: 'CRAFTED IN KANDY.',
       description:
-        'Inspired by the timeless timber artistry of Embekke Devalaya — flowing liyawela vines, liyapatha foliage and palapethi lotus borders — our craftsmen honor traditional Sri Lankan woodcraft with modern restraint.',
+        'From hand-selected Sri Lankan mahogany and teak to precision finishing in our Malpana workshop, our woodworkers combine traditional Kandyan craftsmanship with everyday durability.',
       quote:
-        '“Every curve in timber remembers the patience of the hand that shaped it.”',
+        '“Stylish, durable and affordable furniture crafted to enhance everyday living.”',
       handsImage: '/images/craft-hands.jpg',
       detailImage: '/images/craft-detail.jpg',
       grainImage: '/images/craft-grain.jpg',
     },
     about: {
       sinhala: 'අපේ උරුමය. අපේ නිර්මාණය.',
-      eyebrow: 'Our Story',
-      headingLine1: 'Crafted in Sri Lanka.',
-      headingLine2: 'Made to Belong.',
+      eyebrow: 'Dewadda by Ivory Furnitures and Wood Workers',
+      headingLine1: 'Quality Craftsmanship.',
+      headingLine2: 'Exceptional Service.',
       storyParagraph1:
-        'KADALLA is a contemporary Sri Lankan furniture and interior house born from a quiet admiration for traditional island woodcraft and the warmth of natural hardwood. This brand story copy is thoughtfully structured as replaceable placeholder narrative ready for your official company background.',
+        'Dewadda by Ivory Furnitures and Wood Workers operates both a dedicated woodworking workshop (No: 67, Ahaspokuna Mawatha, Malpana, Kengalle) and a welcoming showroom (No: 34, 11th Milepost, Malpana, Kengalle), serving families and businesses across Kandy and Sri Lanka.',
       storyParagraph2:
-        'From hand-carved Kandyan heirloom beds to serene modern teak dining tables, restorative sleep systems and the precision tools trusted by master carpenters, every facet of KADALLA honors material honesty and enduring design.',
+        'We offer all types of solid wooden furniture, customised made-to-order manufacturing, Piyestra & Kingstar melamine furniture, Innovex electrical & home appliances, and Humhon, SMT & Wipro power tools — with Visa and Mastercard payments accepted.',
       heroImage: '/images/hero-living.jpg',
-      philosophyTitle: 'Quiet Luxury Over Passing Trends',
+      philosophyTitle: 'Our Vision',
       philosophyBody:
-        'We believe furniture should never feel disposable. A dining table gathers generations of conversation; a carved mahogany bed becomes part of a family’s memory. Our design approach favors calm proportions, breathable natural materials and fine joinery that grows more distinguished with age.',
-      craftTitle: 'Honoring Embekke & Kandyan Woodcraft',
+        'To be a trusted leader in furniture solutions, recognised for quality, innovation and customer satisfaction.',
+      craftTitle: 'Our Mission',
       craftBody:
-        'Drawing inspiration from the rhythmic elegance of Kandyan wooden pillars, liyawela vine carvings and palapethi lotus borders, we translate Sri Lankan heritage into refined contemporary living without ever slipping into cliché.',
+        'To create and deliver stylish, durable and affordable furniture that enhances everyday living through quality craftsmanship and exceptional service.',
       journeySteps: CRAFT_JOURNEY_STEPS,
     },
     contact: CONTACT_DETAILS,
     footer: {
       description:
-        'A contemporary Sri Lankan furniture house rooted in Kandyan timber craftsmanship — creating heirloom wooden furniture, bespoke architectural interiors, restorative mattresses and precision woodworking tools.',
-      sinhalaLine: 'ගෘහයකට අලංකාරය · අපේ උරුමය. අපේ නිර්මාණය.',
-      heritagePhrase: 'Crafted with the spirit of Sri Lanka.',
+        'Dewadda by Ivory Furnitures and Wood Workers — Sales of furniture items, manufacturing of customised orders, Piyestra & Kingstar melamine, Innovex appliances, and Humhon, SMT & Wipro power tools.',
+      sinhalaLine: 'සියලුම ආකාරයේ ගෘහ භාණ්ඩ / ලී බඩු · දෑවැද්ද by Ivory Furniture',
+      heritagePhrase: 'Malpana, Kengalle · Property Mark: TD 1037Y',
     },
   },
   products: PRODUCTS,
@@ -169,7 +221,7 @@ export const DEFAULT_SITE_CONTENT: FullSiteContent = {
 };
 
 const COLLECTION_NAME = 'kadalla_cms';
-const LOCAL_CACHE_KEY = 'kadalla_cms_content_v1';
+const LOCAL_CACHE_KEY = 'dewadda_cms_content_v2';
 
 function readLocalContent(): Partial<FullSiteContent> | null {
   try {
@@ -188,6 +240,30 @@ function writeLocalContent(content: FullSiteContent) {
   }
 }
 
+function mergeSiteText(partial?: Partial<SiteTextData>): SiteTextData {
+  if (!partial) return DEFAULT_SITE_CONTENT.siteText;
+  return {
+    ...DEFAULT_SITE_CONTENT.siteText,
+    ...partial,
+    company: {
+      ...DEFAULT_SITE_CONTENT.siteText.company,
+      ...(partial.company ?? {}),
+    },
+    contact: {
+      ...DEFAULT_SITE_CONTENT.siteText.contact,
+      ...(partial.contact ?? {}),
+    },
+    about: {
+      ...DEFAULT_SITE_CONTENT.siteText.about,
+      ...(partial.about ?? {}),
+    },
+    footer: {
+      ...DEFAULT_SITE_CONTENT.siteText.footer,
+      ...(partial.footer ?? {}),
+    },
+  };
+}
+
 export async function loadSiteContent(): Promise<{
   content: FullSiteContent;
   source: 'firestore' | 'local' | 'default';
@@ -203,7 +279,7 @@ export async function loadSiteContent(): Promise<{
 
       const merged: FullSiteContent = {
         siteText: textSnap.exists()
-          ? { ...DEFAULT_SITE_CONTENT.siteText, ...(textSnap.data() as Partial<SiteTextData>) }
+          ? mergeSiteText(textSnap.data() as Partial<SiteTextData>)
           : DEFAULT_SITE_CONTENT.siteText,
         products: catSnap.exists() && Array.isArray(catSnap.data().items)
           ? (catSnap.data().items as Product[])
@@ -227,10 +303,7 @@ export async function loadSiteContent(): Promise<{
   if (cached) {
     return {
       content: {
-        siteText: {
-          ...DEFAULT_SITE_CONTENT.siteText,
-          ...(cached.siteText ?? {}),
-        },
+        siteText: mergeSiteText(cached.siteText),
         products: cached.products ?? DEFAULT_SITE_CONTENT.products,
         packages: cached.packages ?? DEFAULT_SITE_CONTENT.packages,
         gallery: cached.gallery ?? DEFAULT_SITE_CONTENT.gallery,
@@ -248,7 +321,6 @@ export async function saveContentSection(
   section: ContentSectionKey,
   fullContent: FullSiteContent
 ): Promise<'firestore' | 'local'> {
-  // Always persist locally for instant responsiveness
   writeLocalContent(fullContent);
 
   if (isFirebaseConfigured && db) {

@@ -562,9 +562,113 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
         </div>
       )}
 
-      {/* ABOUT, CONTACT & FOOTER */}
+      {/* ABOUT, COMPANY SECTIONS, CONTACT & FOOTER */}
       {subTab === 'about-contact' && (
         <div className="space-y-6">
+          <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
+            <h3 className="font-serif text-2xl text-[#4B211A]">
+              Vision, Mission, Managing Partners / Co-Founder Message &amp; History
+            </h3>
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                Vision Statement
+              </label>
+              <textarea
+                rows={2}
+                value={draft.company.vision}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    company: { ...draft.company, vision: e.target.value },
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                Mission Statement
+              </label>
+              <textarea
+                rows={2}
+                value={draft.company.mission}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    company: { ...draft.company, mission: e.target.value },
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                Managing Partners / Co-Founder Message
+              </label>
+              <textarea
+                rows={4}
+                value={draft.company.coFounderMessage}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    company: { ...draft.company, coFounderMessage: e.target.value },
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  Co-Founder / Partner Name
+                </label>
+                <input
+                  type="text"
+                  value={draft.company.coFounderAuthor}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      company: { ...draft.company, coFounderAuthor: e.target.value },
+                    })
+                  }
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  Role / Title
+                </label>
+                <input
+                  type="text"
+                  value={draft.company.coFounderRole}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      company: { ...draft.company, coFounderRole: e.target.value },
+                    })
+                  }
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                Company History
+              </label>
+              <textarea
+                rows={4}
+                value={draft.company.historyBody}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    company: { ...draft.company, historyBody: e.target.value },
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
             <h3 className="font-serif text-2xl text-[#4B211A]">About Page Story</h3>
             <textarea
@@ -601,7 +705,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
 
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
             <h3 className="font-serif text-2xl text-[#4B211A]">
-              Showroom Contact Details & Footer Copy
+              Showroom, Workshop Contact Details &amp; Footer Copy
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -654,6 +758,22 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  Google Business Profile URL
+                </label>
+                <input
+                  type="url"
+                  value={draft.contact.googleProfileUrl}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      contact: { ...draft.contact, googleProfileUrl: e.target.value },
+                    })
+                  }
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
                   Showroom Address
                 </label>
                 <input
@@ -663,6 +783,22 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                     setDraft({
                       ...draft,
                       contact: { ...draft.contact, showroomAddress: e.target.value },
+                    })
+                  }
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  Workshop Address
+                </label>
+                <input
+                  type="text"
+                  value={draft.contact.workshopAddress}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      contact: { ...draft.contact, workshopAddress: e.target.value },
                     })
                   }
                   className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3 py-2 text-xs"
