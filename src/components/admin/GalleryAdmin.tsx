@@ -1,0 +1,277 @@
+import React, { useState } from 'react';
+import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import { useSiteContent } from '../../context/SiteContentContext';
+import type { GalleryProject } from '../../data/kadallaData';
+import { ImageUploader } from './ImageUploader';
+
+const GAL_CATS: GalleryProject['category'][] = [
+  'Living Rooms',
+  'Bedrooms',
+  'Dining Rooms',
+  'Custom Interiors',
+  'Heritage Furniture',
+  'Hotels & Villas',
+];
+
+const createEmptyGalleryItem = (): GalleryProject => ({
+  id: `gal-${Date.now()}`,
+  title: '',
+  location: 'Colombo — Private Residence',
+  category: 'Living Rooms',
+  image: '/images/hero-living.jpg',
+  aspect: 'wide',
+  framed: false,
+  description: '',
+  materials: 'Seasoned Mahogany, Warm Ivory Linen',
+});
+
+export const GalleryAdmin: React.FC = () => {
+  const { content, updateGallery } = useSiteContent();
+  const [editing, setEditing] = useState<GalleryProject | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing || !editing.title.trim()) return;
+    setSaving(true);
+    try {
+      const next = isNew
+        ? [editing, ...content.gallery]
+        : content.gallery.map((g) => (g.id === editing.id ? editing : g));
+      await updateGallery(next);
+      setEditing(null);
+      setIsNew(false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('Delete this project from the gallery?')) return;
+    await updateGallery(content.gallery.filter((g) => g.id !== id));
+    if (editing?.id === id) setEditing(null);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="font-serif text-3xl text-[#25211F]">Gallery Portfolio Manager</h2>
+          <p className="text-xs text-[#75472F] mt-1">
+            Upload project photography to Cloudflare R2 and manage masonry portfolio captions.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setEditing(createEmptyGalleryItem());
+            setIsNew(true);
+          }}
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" /> Add Project
+        </button>
+      </div>
+
+      {editing && (
+        <form
+          onSubmit={handleSave}
+          className="bg-[#FFFFFF] border border-[#B49361] p-6 sm:p-8 space-y-5 shadow-lg"
+        >
+          <div className="flex items-center justify-between border-b border-[#B28B68]/20 pb-4">
+            <h3 className="font-serif text-2xl text-[#4B211A]">
+              {isNew ? 'Add Gallery Project' : `Editing: ${editing.title}`}
+            </h3>
+            <button
+              type="button"
+              onClick={() => setEditing(null)}
+              className="text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                Project Title *
+              </label>
+              <input
+                type="text"
+                required
+                value={editing.title}
+                onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                Location / Subtitle
+              </label>
+              <input
+                type="text"
+                value={editing.location}
+                onChange={(e) => setEditing({ ...editing, location: e.target.value })}
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                Category
+              </label>
+              <select
+                value={editing.category}
+                onChange={(e) =>
+                  setEditing({
+                    ...editing,
+                    category: e.target.value as GalleryProject['category'],
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+              >
+                {GAL_CATS.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                Masonry Aspect Style
+              </label>
+              <select
+                value={editing.aspect}
+                onChange={(e) =>
+                  setEditing({
+                    ...editing,
+                    aspect: e.target.value as GalleryProject['aspect'],
+                  })
+                }
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+              >
+                <option value="wide">Wide (Curved Corners)</option>
+                <option value="tall">Tall (Kandyan Soft Arch)</option>
+                <option value="square">Square Editorial</option>
+              </select>
+            </div>
+          </div>
+
+          <label className="inline-flex items-center gap-2.5 text-xs text-[#25211F] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={Boolean(editing.framed)}
+              onChange={(e) => setEditing({ ...editing, framed: e.target.checked })}
+              className="accent-[#4B211A]"
+            />
+            Add Kandyan Ornamental Corner Filigree Overlay
+          </label>
+
+          <div>
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              Materials & Finishes
+            </label>
+            <input
+              type="text"
+              value={editing.materials}
+              onChange={(e) => setEditing({ ...editing, materials: e.target.value })}
+              className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              Project Description
+            </label>
+            <textarea
+              rows={2}
+              value={editing.description}
+              onChange={(e) =>
+                setEditing({ ...editing, description: e.target.value })
+              }
+              className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2 text-xs"
+            />
+          </div>
+
+          <ImageUploader
+            label="Project Photograph (Cloudflare R2)"
+            folder="gallery"
+            value={editing.image}
+            onChange={(url) => setEditing({ ...editing, image: url })}
+          />
+
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#B28B68]/20">
+            <button
+              type="button"
+              onClick={() => setEditing(null)}
+              className="px-5 py-2.5 border border-[#B28B68]/40 text-xs uppercase tracking-[0.18em] text-[#75472F] cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-60 cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" />
+              {saving ? 'Saving...' : 'Save to Firestore'}
+            </button>
+          </div>
+        </form>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {content.gallery.map((item) => (
+          <div
+            key={item.id}
+            className="bg-[#FFFFFF] border border-[#B28B68]/25 overflow-hidden flex flex-col"
+          >
+            <div className="aspect-[16/10] bg-[#F2EADF] overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <p className="text-[0.62rem] uppercase tracking-[0.18em] text-[#852E2A]">
+                  {item.category}
+                </p>
+                <h4 className="font-serif text-lg text-[#25211F] mt-0.5">
+                  {item.title}
+                </h4>
+                <p className="text-[0.7rem] text-[#75472F]">{item.location}</p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[#F2EADF] flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditing({ ...item });
+                    setIsNew(false);
+                  }}
+                  className="p-2 border border-[#B28B68]/30 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                  aria-label={`Edit ${item.title}`}
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(item.id)}
+                  className="p-2 border border-[#B28B68]/30 text-[#852E2A] hover:bg-[#852E2A] hover:text-[#FAF8F3] cursor-pointer"
+                  aria-label={`Delete ${item.title}`}
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,11 @@
+name = "kadalla-r2-uploader"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "KADALLA_IMAGES"
+bucket_name = "kadalla-images"
+
+[vars]
+PUBLIC_R2_URL = "https://images.yourdomain.com"
+ALLOWED_ORIGIN = "*"

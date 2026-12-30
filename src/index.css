@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F3;
+  --color-pure: #FFFFFF;
+  --color-cream: #F2EADF;
+  --color-mahogany: #4B211A;
+  --color-kandyan-red: #852E2A;
+  --color-antique-wood: #75472F;
+  --color-timber: #B28B68;
+  --color-antique-gold: #B49361;
+  --color-charcoal: #25211F;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sinhala: "Noto Serif Sinhala", serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F3;
+    color: #25211F;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF8F3;
+    color: #25211F;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+  }
+}
+
+/* Custom Kandyan Architectural Masks */
+.kandyan-arch {
+  border-radius: 999px 999px 12px 12px;
+}
+
+.kandyan-arch-soft {
+  border-radius: 200px 200px 10px 10px;
+}
+
+.kandyan-arch-pointed {
+  clip-path: polygon(
+    50% 0%,
+    62% 3%,
+    74% 8%,
+    84% 16%,
+    92% 26%,
+    97% 38%,
+    100% 50%,
+    100% 100%,
+    0% 100%,
+    0% 50%,
+    3% 38%,
+    8% 26%,
+    16% 16%,
+    26% 8%,
+    38% 3%
+  );
+}
+
+.kandyan-corner-curve {
+  border-radius: 48px 8px 48px 8px;
+}
+
+/* Subtle organic grain texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(75, 33, 26, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Editorial tracking utilities */
+.label-editorial {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.font-sinhala {
+  font-family: var(--font-sinhala);
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B28B68;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #75472F;
+}
+
+/* Subtle button underline animation */
+.link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-editorial:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
