@@ -1,8 +1,4 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import React from 'react';
 
 interface LogoProps {
   light?: boolean;
@@ -25,6 +21,7 @@ export const KadallaLogo: React.FC<LogoProps> = ({ light = false, className = ''
         <img
           src="/images/dewadda-logo-cropped.jpg"
           alt="Dewadda by Ivory Furniture"
+          decoding="async"
           className="h-8 sm:h-9 w-auto object-contain block"
         />
       </span>
@@ -40,46 +37,14 @@ interface DividerProps {
 
 /**
  * Liyawela & Liyapatha Inspired Fine Ornamental Section Divider
- * Features double-curved Kandyan vine scrollwork that draws on scroll.
  */
 export const LiyawelaDivider: React.FC<DividerProps> = ({
   className = '',
-  animate = true,
   color = '#B49361',
 }) => {
-  const svgRef = useRef<SVGSVGElement | null>(null);
-
-  useEffect(() => {
-    if (!animate || !svgRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const paths = svgRef.current.querySelectorAll('path, line');
-    const ctx = gsap.context(() => {
-      paths.forEach((p) => {
-        const el = p as SVGGeometryElement;
-        if (!el.getTotalLength) return;
-        const len = el.getTotalLength();
-        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
-        gsap.to(el, {
-          strokeDashoffset: 0,
-          duration: 1.5,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: svgRef.current,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-    }, svgRef);
-
-    return () => ctx.revert();
-  }, [animate]);
-
   return (
     <div className={`w-full flex items-center justify-center ${className}`}>
       <svg
-        ref={svgRef}
         viewBox="0 0 800 44"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

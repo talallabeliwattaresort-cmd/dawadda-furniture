@@ -20,7 +20,7 @@ export const PowerToolsShowcase: React.FC = () => {
     .slice(0, 4);
 
   return (
-    <section className="bg-[#FFFFFF] py-20 sm:py-28 border-t border-[#B28B68]/20">
+    <section className="bg-[#FFFFFF] py-20 sm:py-28 border-t border-[#B28B68]/20 cv-auto">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         {/* Refined Header — Same Luxury Warm-Ivory & Charcoal Identity */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">

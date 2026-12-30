@@ -1,6 +1,6 @@
-import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
-import { getFirestore, type Firestore } from 'firebase/firestore';
-import { getAuth, type Auth } from 'firebase/auth';
+import type { FirebaseApp } from 'firebase/app';
+import type { Firestore } from 'firebase/firestore';
+import type { Auth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -15,14 +15,34 @@ export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey && firebaseConfig.projectId
 );
 
-let app: FirebaseApp | null = null;
-let db: Firestore | null = null;
-let auth: Auth | null = null;
+let cachedApp: FirebaseApp | null = null;
+let cachedDb: Firestore | null = null;
+let cachedAuth: Auth | null = null;
 
-if (isFirebaseConfigured) {
-  app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
-  db = getFirestore(app);
-  auth = getAuth(app);
+async function getFirebaseApp(): Promise<FirebaseApp | null> {
+  if (!isFirebaseConfigured) return null;
+  if (cachedApp) return cachedApp;
+  const { initializeApp, getApps } = await import('firebase/app');
+  cachedApp = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+  return cachedApp;
 }
 
-export { app, db, auth };
+export async function getFirebaseDb(): Promise<Firestore | null> {
+  if (!isFirebaseConfigured) return null;
+  if (cachedDb) return cachedDb;
+  const app = await getFirebaseApp();
+  if (!app) return null;
+  const { getFirestore } = await import('firebase/firestore');
+  cachedDb = getFirestore(app);
+  return cachedDb;
+}
+
+export async function getFirebaseAuth(): Promise<Auth | null> {
+  if (!isFirebaseConfigured) return null;
+  if (cachedAuth) return cachedAuth;
+  const app = await getFirebaseApp();
+  if (!app) return null;
+  const { getAuth } = await import('firebase/auth');
+  cachedAuth = getAuth(app);
+  return cachedAuth;
+}

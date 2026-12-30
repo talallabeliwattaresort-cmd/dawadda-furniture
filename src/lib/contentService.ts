@@ -1,5 +1,4 @@
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from './firebase';
+import { getFirebaseDb, isFirebaseConfigured } from './firebase';
 import {
   COLLECTIONS,
   CONTACT_DETAILS,
@@ -268,32 +267,36 @@ export async function loadSiteContent(): Promise<{
   content: FullSiteContent;
   source: 'firestore' | 'local' | 'default';
 }> {
-  if (isFirebaseConfigured && db) {
+  if (isFirebaseConfigured) {
     try {
-      const [textSnap, catSnap, pkgSnap, galSnap] = await Promise.all([
-        getDoc(doc(db, COLLECTION_NAME, 'site_text')),
-        getDoc(doc(db, COLLECTION_NAME, 'catalogue')),
-        getDoc(doc(db, COLLECTION_NAME, 'packages')),
-        getDoc(doc(db, COLLECTION_NAME, 'gallery')),
-      ]);
+      const db = await getFirebaseDb();
+      if (db) {
+        const { doc, getDoc } = await import('firebase/firestore');
+        const [textSnap, catSnap, pkgSnap, galSnap] = await Promise.all([
+          getDoc(doc(db, COLLECTION_NAME, 'site_text')),
+          getDoc(doc(db, COLLECTION_NAME, 'catalogue')),
+          getDoc(doc(db, COLLECTION_NAME, 'packages')),
+          getDoc(doc(db, COLLECTION_NAME, 'gallery')),
+        ]);
 
-      const merged: FullSiteContent = {
-        siteText: textSnap.exists()
-          ? mergeSiteText(textSnap.data() as Partial<SiteTextData>)
-          : DEFAULT_SITE_CONTENT.siteText,
-        products: catSnap.exists() && Array.isArray(catSnap.data().items)
-          ? (catSnap.data().items as Product[])
-          : DEFAULT_SITE_CONTENT.products,
-        packages: pkgSnap.exists() && Array.isArray(pkgSnap.data().items)
-          ? (pkgSnap.data().items as RoomPackage[])
-          : DEFAULT_SITE_CONTENT.packages,
-        gallery: galSnap.exists() && Array.isArray(galSnap.data().items)
-          ? (galSnap.data().items as GalleryProject[])
-          : DEFAULT_SITE_CONTENT.gallery,
-      };
+        const merged: FullSiteContent = {
+          siteText: textSnap.exists()
+            ? mergeSiteText(textSnap.data() as Partial<SiteTextData>)
+            : DEFAULT_SITE_CONTENT.siteText,
+          products: catSnap.exists() && Array.isArray(catSnap.data().items)
+            ? (catSnap.data().items as Product[])
+            : DEFAULT_SITE_CONTENT.products,
+          packages: pkgSnap.exists() && Array.isArray(pkgSnap.data().items)
+            ? (pkgSnap.data().items as RoomPackage[])
+            : DEFAULT_SITE_CONTENT.packages,
+          gallery: galSnap.exists() && Array.isArray(galSnap.data().items)
+            ? (galSnap.data().items as GalleryProject[])
+            : DEFAULT_SITE_CONTENT.gallery,
+        };
 
-      writeLocalContent(merged);
-      return { content: merged, source: 'firestore' };
+        writeLocalContent(merged);
+        return { content: merged, source: 'firestore' };
+      }
     } catch (err) {
       console.warn('Firestore read failed, falling back to local cache:', err);
     }
@@ -323,31 +326,35 @@ export async function saveContentSection(
 ): Promise<'firestore' | 'local'> {
   writeLocalContent(fullContent);
 
-  if (isFirebaseConfigured && db) {
-    const updatedAt = new Date().toISOString();
-    if (section === 'site_text') {
-      await setDoc(
-        doc(db, COLLECTION_NAME, 'site_text'),
-        { ...fullContent.siteText, updatedAt },
-        { merge: true }
-      );
-    } else if (section === 'catalogue') {
-      await setDoc(doc(db, COLLECTION_NAME, 'catalogue'), {
-        items: fullContent.products,
-        updatedAt,
-      });
-    } else if (section === 'packages') {
-      await setDoc(doc(db, COLLECTION_NAME, 'packages'), {
-        items: fullContent.packages,
-        updatedAt,
-      });
-    } else if (section === 'gallery') {
-      await setDoc(doc(db, COLLECTION_NAME, 'gallery'), {
-        items: fullContent.gallery,
-        updatedAt,
-      });
+  if (isFirebaseConfigured) {
+    const db = await getFirebaseDb();
+    if (db) {
+      const { doc, setDoc } = await import('firebase/firestore');
+      const updatedAt = new Date().toISOString();
+      if (section === 'site_text') {
+        await setDoc(
+          doc(db, COLLECTION_NAME, 'site_text'),
+          { ...fullContent.siteText, updatedAt },
+          { merge: true }
+        );
+      } else if (section === 'catalogue') {
+        await setDoc(doc(db, COLLECTION_NAME, 'catalogue'), {
+          items: fullContent.products,
+          updatedAt,
+        });
+      } else if (section === 'packages') {
+        await setDoc(doc(db, COLLECTION_NAME, 'packages'), {
+          items: fullContent.packages,
+          updatedAt,
+        });
+      } else if (section === 'gallery') {
+        await setDoc(doc(db, COLLECTION_NAME, 'gallery'), {
+          items: fullContent.gallery,
+          updatedAt,
+        });
+      }
+      return 'firestore';
     }
-    return 'firestore';
   }
 
   return 'local';
@@ -357,15 +364,19 @@ export async function seedAllContentToFirestore(
   content: FullSiteContent
 ): Promise<'firestore' | 'local'> {
   writeLocalContent(content);
-  if (isFirebaseConfigured && db) {
-    const updatedAt = new Date().toISOString();
-    await Promise.all([
-      setDoc(doc(db, COLLECTION_NAME, 'site_text'), { ...content.siteText, updatedAt }),
-      setDoc(doc(db, COLLECTION_NAME, 'catalogue'), { items: content.products, updatedAt }),
-      setDoc(doc(db, COLLECTION_NAME, 'packages'), { items: content.packages, updatedAt }),
-      setDoc(doc(db, COLLECTION_NAME, 'gallery'), { items: content.gallery, updatedAt }),
-    ]);
-    return 'firestore';
+  if (isFirebaseConfigured) {
+    const db = await getFirebaseDb();
+    if (db) {
+      const { doc, setDoc } = await import('firebase/firestore');
+      const updatedAt = new Date().toISOString();
+      await Promise.all([
+        setDoc(doc(db, COLLECTION_NAME, 'site_text'), { ...content.siteText, updatedAt }),
+        setDoc(doc(db, COLLECTION_NAME, 'catalogue'), { items: content.products, updatedAt }),
+        setDoc(doc(db, COLLECTION_NAME, 'packages'), { items: content.packages, updatedAt }),
+        setDoc(doc(db, COLLECTION_NAME, 'gallery'), { items: content.gallery, updatedAt }),
+      ]);
+      return 'firestore';
+    }
   }
   return 'local';
 }

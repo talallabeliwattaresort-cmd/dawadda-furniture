@@ -106,13 +106,13 @@ export const ProductModal: React.FC = () => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={() => setActiveProduct(null)}
-        className="fixed inset-0 z-[82] bg-[#25211F]/65 backdrop-blur-[3px] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+        className="fixed inset-0 z-[82] bg-[#25211F]/70 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       >
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 14, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.98 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: 10, scale: 0.99 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"

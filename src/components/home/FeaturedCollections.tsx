@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 
@@ -8,7 +7,7 @@ export const FeaturedCollections: React.FC = () => {
   const { content } = useSiteContent();
   const collections = content.siteText.collections;
   return (
-    <section className="bg-[#FAF8F3] py-20 sm:py-28 border-t border-[#B28B68]/20">
+    <section className="bg-[#FAF8F3] py-20 sm:py-28 border-t border-[#B28B68]/20 cv-auto">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
@@ -19,22 +18,17 @@ export const FeaturedCollections: React.FC = () => {
             </h2>
           </div>
           <Link
-            to="/catalogue"
+            to="/furniture"
             className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A]"
           >
             View Complete Catalogue <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* 2x2 Asymmetric Editorial Collection Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           {collections.map((col, idx) => (
-            <motion.article
+            <article
               key={col.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: (idx % 2) * 0.12 }}
               className={`group ${idx % 2 === 1 ? 'lg:mt-14' : ''}`}
             >
               <div className="relative">
@@ -43,15 +37,16 @@ export const FeaturedCollections: React.FC = () => {
                     src={col.image}
                     alt={col.name}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
                 </div>
-                {/* Overlapping Detail Thumbnail */}
                 <div className="hidden sm:block absolute -bottom-7 right-6 w-28 h-28 md:w-32 md:h-32 p-1.5 bg-[#FAF8F3] shadow-lg border border-[#B28B68]/25">
                   <img
                     src={col.accentImage}
                     alt={`${col.name} detail`}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -71,13 +66,13 @@ export const FeaturedCollections: React.FC = () => {
                   {col.description}
                 </p>
                 <Link
-                  to="/catalogue?tab=Furniture"
+                  to="/furniture"
                   className="mt-5 inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A] transition-colors"
                 >
                   Discover Collection <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

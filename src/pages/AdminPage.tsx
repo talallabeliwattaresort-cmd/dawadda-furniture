@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signOut,
-} from 'firebase/auth';
-import {
   CheckCircle2,
   Cloud,
   Database,
@@ -20,7 +15,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { auth, isFirebaseConfigured } from '../lib/firebase';
+import { getFirebaseAuth, isFirebaseConfigured } from '../lib/firebase';
 import { isR2Configured } from '../lib/r2Upload';
 import { useSiteContent } from '../context/SiteContentContext';
 import { KadallaLogo } from '../components/kandyan/KandyanArtwork';
@@ -62,13 +57,22 @@ export const AdminPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>('site-text');
 
   useEffect(() => {
-    if (!isFirebaseConfigured || !auth) return;
-    const unsub = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setAuthenticated(true);
-      }
-    });
-    return () => unsub();
+    if (!isFirebaseConfigured) return;
+    let unsub: (() => void) | undefined;
+    let cancelled = false;
+    void (async () => {
+      const auth = await getFirebaseAuth();
+      if (!auth || cancelled) return;
+      const { onAuthStateChanged } = await import('firebase/auth');
+      if (cancelled) return;
+      unsub = onAuthStateChanged(auth, (user) => {
+        if (user) setAuthenticated(true);
+      });
+    })();
+    return () => {
+      cancelled = true;
+      unsub?.();
+    };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -77,10 +81,14 @@ export const AdminPage: React.FC = () => {
     setAuthLoading(true);
 
     try {
-      if (isFirebaseConfigured && auth && email.includes('@')) {
-        await signInWithEmailAndPassword(auth, email.trim(), password);
-        setAuthenticated(true);
-        return;
+      if (isFirebaseConfigured && email.includes('@')) {
+        const auth = await getFirebaseAuth();
+        if (auth) {
+          const { signInWithEmailAndPassword } = await import('firebase/auth');
+          await signInWithEmailAndPassword(auth, email.trim(), password);
+          setAuthenticated(true);
+          return;
+        }
       }
 
       const expectedPasscode =
@@ -102,8 +110,12 @@ export const AdminPage: React.FC = () => {
 
   const handleLogout = async () => {
     sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    if (isFirebaseConfigured && auth) {
-      await signOut(auth).catch(() => {});
+    if (isFirebaseConfigured) {
+      const auth = await getFirebaseAuth();
+      if (auth) {
+        const { signOut } = await import('firebase/auth');
+        await signOut(auth).catch(() => {});
+      }
     }
     setAuthenticated(false);
     setPassword('');

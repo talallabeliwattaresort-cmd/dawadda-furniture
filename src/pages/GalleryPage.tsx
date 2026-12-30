@@ -136,12 +136,8 @@ export const GalleryPage: React.FC = () => {
                 ? project.gallery.length
                 : 1;
             return (
-              <motion.figure
+              <figure
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.65 }}
                 className="break-inside-avoid group relative cursor-pointer"
                 onClick={() => setLightboxIndex(idx)}
               >
@@ -158,7 +154,8 @@ export const GalleryPage: React.FC = () => {
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
 
                   {project.framed && (
@@ -176,7 +173,7 @@ export const GalleryPage: React.FC = () => {
                     </span>
                   )}
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#25211F]/80 via-[#25211F]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 text-[#FAF8F3]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#25211F]/80 via-[#25211F]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-6 text-[#FAF8F3]">
                     <span className="text-[0.64rem] uppercase tracking-[0.22em] text-[#B49361]">
                       {project.category}
                     </span>
@@ -196,21 +193,22 @@ export const GalleryPage: React.FC = () => {
                     {project.category}
                   </span>
                 </figcaption>
-              </motion.figure>
+              </figure>
             );
           })}
         </div>
       </div>
 
-      {/* Multi-Photo Interactive Lightbox (matching screenshot 2 experience) */}
+      {/* Multi-Photo Interactive Lightbox */}
       <AnimatePresence>
         {activeProject && lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-[90] bg-[#25211F]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[90] bg-[#25211F]/95 flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
           >
             <button
               type="button"

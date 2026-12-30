@@ -14,7 +14,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const photoCount = product.gallery?.length > 0 ? product.gallery.length : 1;
 
   return (
-    <article className="group flex flex-col bg-[#FFFFFF] rounded-lg border border-[#B28B68]/25 overflow-hidden shadow-[0_4px_18px_rgba(37,33,31,0.04)] transition-all duration-400 hover:border-[#B49361] hover:shadow-[0_14px_36px_rgba(75,33,26,0.09)]">
+    <article className="group flex flex-col bg-[#FFFFFF] rounded-lg border border-[#B28B68]/25 overflow-hidden shadow-[0_4px_14px_rgba(37,33,31,0.04)] transition-colors duration-200 hover:border-[#B49361]">
       {/* Clean Top Photo Stage */}
       <div className="relative aspect-[4/3] overflow-hidden bg-[#FAF8F3]">
         <button
@@ -27,13 +27,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            decoding="async"
+            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
           />
         </button>
 
         {/* Brand / Category Badge */}
         {(product.brand || product.badge) && (
-          <span className="absolute top-2.5 left-2.5 bg-[#FAF8F3]/95 backdrop-blur-sm px-2 py-0.5 text-[0.58rem] sm:text-[0.62rem] uppercase tracking-[0.16em] text-[#4B211A] border border-[#B28B68]/25 rounded-sm">
+          <span className="absolute top-2.5 left-2.5 bg-[#FAF8F3]/95 px-2 py-0.5 text-[0.58rem] sm:text-[0.62rem] uppercase tracking-[0.16em] text-[#4B211A] border border-[#B28B68]/25 rounded-sm">
             {product.brand || product.badge}
           </span>
         )}

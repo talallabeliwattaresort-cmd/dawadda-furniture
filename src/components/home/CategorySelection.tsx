@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import { KandyanArchOverlay, LiyawelaDivider } from '../kandyan/KandyanArtwork';
@@ -11,7 +10,7 @@ export const CategorySelection: React.FC = () => {
   return (
     <section
       id="category-selection"
-      className="relative bg-[#FAF8F3] py-20 sm:py-28 overflow-hidden"
+      className="relative bg-[#FAF8F3] py-20 sm:py-28 overflow-hidden cv-auto"
     >
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         {/* Editorial Intro */}
@@ -31,22 +30,19 @@ export const CategorySelection: React.FC = () => {
         {/* Asymmetrical Kandyan Arch Category Composition */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 items-start">
           {categories.map((cat, index) => (
-            <motion.div
+            <div
               key={cat.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
               className={index === 1 ? 'md:mt-12' : index === 2 ? 'md:mt-6' : ''}
             >
               <Link to={cat.link} className="group block">
                 {/* Kandyan Arch Image Mask */}
-                <div className="relative aspect-[3/4] overflow-hidden kandyan-arch bg-[#F2EADF] shadow-[0_18px_45px_rgba(75,33,26,0.08)]">
+                <div className="relative aspect-[3/4] overflow-hidden kandyan-arch bg-[#F2EADF] shadow-[0_14px_32px_rgba(75,33,26,0.08)]">
                   <img
                     src={cat.image}
                     alt={cat.title}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#25211F]/55 via-transparent to-transparent opacity-80 group-hover:opacity-65 transition-opacity duration-500" />
 
@@ -83,7 +79,7 @@ export const CategorySelection: React.FC = () => {
                   </p>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
 
