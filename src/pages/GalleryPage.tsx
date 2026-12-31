@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Images, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { type GalleryProject } from '../data/kadallaData';
@@ -30,10 +29,19 @@ export const GalleryPage: React.FC = () => {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
   const [zoomed, setZoomed] = useState<boolean>(false);
 
-  const visibleProjects =
-    activeCategory === 'All Projects'
-      ? galleryProjects
-      : galleryProjects.filter((p) => p.category === activeCategory);
+  const openLightbox = useCallback((idx: number | null) => {
+    setLightboxIndex(idx);
+    setActivePhotoIndex(0);
+    setZoomed(false);
+  }, []);
+
+  const visibleProjects = useMemo(
+    () =>
+      activeCategory === 'All Projects'
+        ? galleryProjects
+        : galleryProjects.filter((p) => p.category === activeCategory),
+    [activeCategory, galleryProjects]
+  );
 
   const activeProject: GalleryProject | null =
     lightboxIndex !== null ? visibleProjects[lightboxIndex] ?? null : null;
@@ -45,24 +53,17 @@ export const GalleryPage: React.FC = () => {
     : [];
 
   useEffect(() => {
-    setActivePhotoIndex(0);
-    setZoomed(false);
-  }, [lightboxIndex]);
-
-  useEffect(() => {
+    if (lightboxIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (lightboxIndex === null) return;
       if (e.key === 'Escape') {
         if (zoomed) setZoomed(false);
-        else setLightboxIndex(null);
+        else openLightbox(null);
       }
       if (e.key === 'ArrowRight') {
         if (projectPhotos.length > 1) {
           setActivePhotoIndex((prev) => (prev + 1) % projectPhotos.length);
-        } else {
-          setLightboxIndex((prev) =>
-            prev === null ? null : (prev + 1) % visibleProjects.length
-          );
+        } else if (visibleProjects.length > 0) {
+          openLightbox((lightboxIndex + 1) % visibleProjects.length);
         }
       }
       if (e.key === 'ArrowLeft') {
@@ -70,18 +71,16 @@ export const GalleryPage: React.FC = () => {
           setActivePhotoIndex(
             (prev) => (prev - 1 + projectPhotos.length) % projectPhotos.length
           );
-        } else {
-          setLightboxIndex((prev) =>
-            prev === null
-              ? null
-              : (prev - 1 + visibleProjects.length) % visibleProjects.length
+        } else if (visibleProjects.length > 0) {
+          openLightbox(
+            (lightboxIndex - 1 + visibleProjects.length) % visibleProjects.length
           );
         }
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIndex, projectPhotos.length, visibleProjects.length, zoomed]);
+  }, [lightboxIndex, openLightbox, projectPhotos.length, visibleProjects.length, zoomed]);
 
   return (
     <div className="bg-[#FAF8F3] pb-24 min-h-screen">
@@ -103,7 +102,7 @@ export const GalleryPage: React.FC = () => {
               type="button"
               onClick={() => {
                 setActiveCategory(cat);
-                setLightboxIndex(null);
+                openLightbox(null);
               }}
               className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
                 activeCategory === cat
@@ -127,7 +126,7 @@ export const GalleryPage: React.FC = () => {
               <figure
                 key={project.id}
                 className="break-inside-avoid group relative cursor-pointer"
-                onClick={() => setLightboxIndex(idx)}
+                onClick={() => openLightbox(idx)}
               >
                 <div
                   className={`relative overflow-hidden bg-[#F2EADF] ${
@@ -188,161 +187,150 @@ export const GalleryPage: React.FC = () => {
       </div>
 
       {/* Multi-Photo Interactive Lightbox */}
-      <AnimatePresence>
-        {activeProject && lightboxIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-[90] bg-[#25211F]/95 flex items-center justify-center p-4 sm:p-8 overflow-y-auto"
+      {activeProject && lightboxIndex !== null && (
+        <div
+          onClick={() => openLightbox(null)}
+          className="fixed inset-0 z-[90] bg-[#25211F]/95 flex items-center justify-center p-4 sm:p-8 overflow-y-auto animate-[fadeIn_0.16s_ease-out]"
+        >
+          <button
+            type="button"
+            onClick={() => openLightbox(null)}
+            aria-label="Close lightbox"
+            className="absolute top-5 right-5 text-[#FAF8F3]/80 hover:text-[#FAF8F3] p-2 cursor-pointer"
           >
-            <button
-              type="button"
-              onClick={() => setLightboxIndex(null)}
-              aria-label="Close lightbox"
-              className="absolute top-5 right-5 text-[#FAF8F3]/80 hover:text-[#FAF8F3] p-2 cursor-pointer"
-            >
-              <X className="w-6 h-6" strokeWidth={1.4} />
-            </button>
+            <X className="w-6 h-6" strokeWidth={1.4} />
+          </button>
 
-            <motion.div
-              key={activeProject.id}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.35 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto"
-            >
-              <div className="lg:col-span-8 space-y-4">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#1b1817] rounded-md">
-                  <img
-                    src={projectPhotos[activePhotoIndex] ?? activeProject.image}
-                    alt={`${activeProject.title} — photo ${activePhotoIndex + 1}`}
-                    onClick={() => setZoomed((z) => !z)}
-                    className={`w-full h-full transition-transform duration-300 ${
-                      zoomed ? 'object-contain scale-125 cursor-zoom-out' : 'object-contain cursor-zoom-in'
-                    }`}
-                  />
+          <div
+            key={activeProject.id}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto animate-[modalPop_0.2s_ease-out]"
+          >
+            <div className="lg:col-span-8 space-y-4">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#1b1817] rounded-md">
+                <img
+                  src={projectPhotos[activePhotoIndex] ?? activeProject.image}
+                  alt={`${activeProject.title} — photo ${activePhotoIndex + 1}`}
+                  decoding="async"
+                  onClick={() => setZoomed((z) => !z)}
+                  className={`w-full h-full transition-transform duration-200 ${
+                    zoomed ? 'object-contain scale-125 cursor-zoom-out' : 'object-contain cursor-zoom-in'
+                  }`}
+                />
 
-                  {projectPhotos.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActivePhotoIndex(
-                            (activePhotoIndex - 1 + projectPhotos.length) %
-                              projectPhotos.length
-                          )
-                        }
-                        aria-label="Previous photo in project"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF8F3]/90 text-[#25211F] hover:bg-[#B49361] hover:text-white flex items-center justify-center cursor-pointer"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActivePhotoIndex(
-                            (activePhotoIndex + 1) % projectPhotos.length
-                          )
-                        }
-                        aria-label="Next photo in project"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF8F3]/90 text-[#25211F] hover:bg-[#B49361] hover:text-white flex items-center justify-center cursor-pointer"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
-                    </>
-                  )}
-
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/60 text-[#FAF8F3] text-xs">
-                    Photo {activePhotoIndex + 1} / {projectPhotos.length}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => setZoomed((z) => !z)}
-                    aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
-                    className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/70 text-[#FAF8F3] hover:bg-[#B49361] flex items-center justify-center cursor-pointer"
-                  >
-                    {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
-                  </button>
-                </div>
-
-                {/* Clickable Multi-Photo Thumbnails Underneath */}
                 {projectPhotos.length > 1 && (
-                  <div className="flex justify-center gap-3 overflow-x-auto pb-1">
-                    {projectPhotos.map((photoUrl, pIdx) => (
-                      <button
-                        key={`${photoUrl}-${pIdx}`}
-                        type="button"
-                        onClick={() => {
-                          setActivePhotoIndex(pIdx);
-                          setZoomed(false);
-                        }}
-                        className={`w-20 h-16 shrink-0 rounded-sm overflow-hidden border-2 transition-all cursor-pointer ${
-                          activePhotoIndex === pIdx
-                            ? 'border-[#B49361] opacity-100'
-                            : 'border-transparent opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <img src={photoUrl} alt="" className="w-full h-full object-cover" />
-                      </button>
-                    ))}
-                  </div>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActivePhotoIndex(
+                          (activePhotoIndex - 1 + projectPhotos.length) %
+                            projectPhotos.length
+                        )
+                      }
+                      aria-label="Previous photo in project"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF8F3]/90 text-[#25211F] hover:bg-[#B49361] hover:text-white flex items-center justify-center cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActivePhotoIndex(
+                          (activePhotoIndex + 1) % projectPhotos.length
+                        )
+                      }
+                      aria-label="Next photo in project"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF8F3]/90 text-[#25211F] hover:bg-[#B49361] hover:text-white flex items-center justify-center cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
                 )}
+
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/60 text-[#FAF8F3] text-xs">
+                  Photo {activePhotoIndex + 1} / {projectPhotos.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setZoomed((z) => !z)}
+                  aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+                  className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/70 text-[#FAF8F3] hover:bg-[#B49361] flex items-center justify-center cursor-pointer"
+                >
+                  {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
+                </button>
               </div>
 
-              <div className="lg:col-span-4 text-[#FAF8F3] space-y-4">
-                <p className="label-editorial text-[#B49361]">
-                  {activeProject.category} · Project {lightboxIndex + 1} / {visibleProjects.length}
-                </p>
-                <h2 className="font-serif text-3xl leading-tight">
-                  {activeProject.title}
-                </h2>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#FAF8F3]/65">
-                  {activeProject.location}
-                </p>
-                <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
-                  {activeProject.description}
-                </p>
-                <div className="pt-4 border-t border-[#FAF8F3]/15">
-                  <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#B49361] mb-1">
-                    Materials &amp; Finishes
-                  </p>
-                  <p className="text-xs text-[#FAF8F3]/80">{activeProject.materials}</p>
+              {projectPhotos.length > 1 && (
+                <div className="flex justify-center gap-3 overflow-x-auto pb-1">
+                  {projectPhotos.map((photoUrl, pIdx) => (
+                    <button
+                      key={`${photoUrl}-${pIdx}`}
+                      type="button"
+                      onClick={() => {
+                        setActivePhotoIndex(pIdx);
+                        setZoomed(false);
+                      }}
+                      className={`w-20 h-16 shrink-0 rounded-sm overflow-hidden border-2 transition-all cursor-pointer ${
+                        activePhotoIndex === pIdx
+                          ? 'border-[#B49361] opacity-100'
+                          : 'border-transparent opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={photoUrl} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
                 </div>
+              )}
+            </div>
 
-                {/* Switch Between Projects */}
-                <div className="pt-4 border-t border-[#FAF8F3]/15 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIndex(
-                        (lightboxIndex - 1 + visibleProjects.length) % visibleProjects.length
-                      )
-                    }
-                    className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.18em] text-[#FAF8F3]/80 hover:text-[#B49361] cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" /> Prev Project
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxIndex((lightboxIndex + 1) % visibleProjects.length)
-                    }
-                    className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.18em] text-[#FAF8F3]/80 hover:text-[#B49361] cursor-pointer"
-                  >
-                    Next Project <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
+            <div className="lg:col-span-4 text-[#FAF8F3] space-y-4">
+              <p className="label-editorial text-[#B49361]">
+                {activeProject.category} · Project {lightboxIndex + 1} / {visibleProjects.length}
+              </p>
+              <h2 className="font-serif text-3xl leading-tight">
+                {activeProject.title}
+              </h2>
+              <p className="text-xs uppercase tracking-[0.2em] text-[#FAF8F3]/65">
+                {activeProject.location}
+              </p>
+              <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
+                {activeProject.description}
+              </p>
+              <div className="pt-4 border-t border-[#FAF8F3]/15">
+                <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#B49361] mb-1">
+                  Materials &amp; Finishes
+                </p>
+                <p className="text-xs text-[#FAF8F3]/80">{activeProject.materials}</p>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div className="pt-4 border-t border-[#FAF8F3]/15 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox(
+                      (lightboxIndex - 1 + visibleProjects.length) % visibleProjects.length
+                    )
+                  }
+                  className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.18em] text-[#FAF8F3]/80 hover:text-[#B49361] cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" /> Prev Project
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox((lightboxIndex + 1) % visibleProjects.length)
+                  }
+                  className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.18em] text-[#FAF8F3]/80 hover:text-[#B49361] cursor-pointer"
+                >
+                  Next Project <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -4,7 +4,7 @@ import { ArrowRight, Upload } from 'lucide-react';
 import { KandyanCornerOrnament } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
 
-export const CustomInteriorsShowcase: React.FC = () => {
+export const CustomInteriorsShowcase: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const data = content.siteText.customInteriors;
 
@@ -69,4 +69,4 @@ export const CustomInteriorsShowcase: React.FC = () => {
       </div>
     </section>
   );
-};
+});

@@ -4,13 +4,13 @@ import { ArrowUpRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import { KandyanArchOverlay, LiyawelaDivider } from '../kandyan/KandyanArtwork';
 
-export const CategorySelection: React.FC = () => {
+export const CategorySelection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const categories = content.siteText.mainCategories;
   return (
     <section
       id="category-selection"
-      className="relative bg-[#FAF8F3] py-20 sm:py-28 overflow-hidden cv-auto"
+      className="relative bg-[#FAF8F3] py-20 sm:py-28 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         {/* Editorial Intro */}
@@ -62,7 +62,7 @@ export const CategorySelection: React.FC = () => {
                         {cat.title}
                       </h3>
                     </div>
-                    <span className="w-10 h-10 rounded-full border border-[#FAF8F3]/45 flex items-center justify-center group-hover:bg-[#FAF8F3] group-hover:text-[#8E161A] transition-all duration-400">
+                    <span className="w-10 h-10 rounded-full border border-[#FAF8F3]/45 flex items-center justify-center group-hover:bg-[#FAF8F3] group-hover:text-[#8E161A] transition-colors duration-300">
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
@@ -87,4 +87,4 @@ export const CategorySelection: React.FC = () => {
       </div>
     </section>
   );
-};
+});

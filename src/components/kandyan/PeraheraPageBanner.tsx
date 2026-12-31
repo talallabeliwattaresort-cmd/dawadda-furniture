@@ -15,7 +15,7 @@ interface PeraheraPageBannerProps {
   rightSlot?: React.ReactNode;
 }
 
-export const PeraheraPageBanner: React.FC<PeraheraPageBannerProps> = ({
+export const PeraheraPageBanner: React.FC<PeraheraPageBannerProps> = React.memo(({
   breadcrumb,
   sinhala,
   eyebrow,
@@ -66,4 +66,4 @@ export const PeraheraPageBanner: React.FC<PeraheraPageBannerProps> = ({
       <PeraheraRalipalamBorder fillColor="#7A1115" className="bg-[#FAF8F3]" />
     </div>
   );
-};
+});

@@ -1,12 +1,22 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   DEFAULT_SITE_CONTENT,
+  getInitialSiteContent,
   loadSiteContent,
   saveContentSection,
   seedAllContentToFirestore,
   type FullSiteContent,
   type SiteTextData,
 } from '../lib/contentService';
+import { isFirebaseConfigured } from '../lib/firebase';
 import type { GalleryProject, Product, RoomPackage } from '../data/kadallaData';
 
 interface SiteContentContextValue {
@@ -28,74 +38,107 @@ const SiteContentContext = createContext<SiteContentContextValue | null>(null);
 export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [content, setContent] = useState<FullSiteContent>(DEFAULT_SITE_CONTENT);
-  const [loading, setLoading] = useState(true);
-  const [dataSource, setDataSource] = useState<'firestore' | 'local' | 'default'>(
-    'default'
-  );
+  const [siteState, setSiteState] = useState<{
+    content: FullSiteContent;
+    source: 'firestore' | 'local' | 'default';
+  }>(() => getInitialSiteContent());
+  const { content, source: dataSource } = siteState;
+  const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>(
     'idle'
   );
   const [lastSavedMessage, setLastSavedMessage] = useState('');
 
-  const reloadFromBackend = async () => {
+  const contentRef = useRef(content);
+  useEffect(() => {
+    contentRef.current = content;
+  }, [content]);
+
+  const reloadFromBackend = useCallback(async () => {
     setLoading(true);
     try {
       const res = await loadSiteContent();
-      setContent(res.content);
-      setDataSource(res.source);
+      contentRef.current = res.content;
+      setSiteState(res);
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    void reloadFromBackend();
   }, []);
 
-  const persist = async (
-    section: 'site_text' | 'catalogue' | 'packages' | 'gallery',
-    next: FullSiteContent
-  ): Promise<'firestore' | 'local'> => {
-    setContent(next);
-    setSaveStatus('saving');
-    try {
-      const dest = await saveContentSection(section, next);
-      setDataSource(dest);
-      setSaveStatus('saved');
-      setLastSavedMessage(
-        dest === 'firestore'
-          ? 'Saved to Firebase Firestore'
-          : 'Saved locally (add Firebase .env for Firestore sync)'
-      );
-      return dest;
-    } catch (err) {
-      setSaveStatus('error');
-      setLastSavedMessage(
-        err instanceof Error ? err.message : 'Failed to save changes'
-      );
-      throw err;
-    }
-  };
+  // Only fetch asynchronously if Firebase Firestore is configured — eliminates 2 unnecessary initial full-tree re-renders
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    let active = true;
+    void loadSiteContent().then((res) => {
+      if (!active) return;
+      contentRef.current = res.content;
+      setSiteState(res);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const updateSiteText = (nextText: SiteTextData) =>
-    persist('site_text', { ...content, siteText: nextText });
+  const persist = useCallback(
+    async (
+      section: 'site_text' | 'catalogue' | 'packages' | 'gallery',
+      next: FullSiteContent
+    ): Promise<'firestore' | 'local'> => {
+      contentRef.current = next;
+      setSiteState((prev) => ({ ...prev, content: next }));
+      setSaveStatus('saving');
+      try {
+        const dest = await saveContentSection(section, next);
+        setSiteState({ content: next, source: dest });
+        setSaveStatus('saved');
+        setLastSavedMessage(
+          dest === 'firestore'
+            ? 'Saved to Firebase Firestore'
+            : 'Saved locally (add Firebase .env for Firestore sync)'
+        );
+        return dest;
+      } catch (err) {
+        setSaveStatus('error');
+        setLastSavedMessage(
+          err instanceof Error ? err.message : 'Failed to save changes'
+        );
+        throw err;
+      }
+    },
+    []
+  );
 
-  const updateProducts = (nextProducts: Product[]) =>
-    persist('catalogue', { ...content, products: nextProducts });
+  const updateSiteText = useCallback(
+    (nextText: SiteTextData) =>
+      persist('site_text', { ...contentRef.current, siteText: nextText }),
+    [persist]
+  );
 
-  const updatePackages = (nextPackages: RoomPackage[]) =>
-    persist('packages', { ...content, packages: nextPackages });
+  const updateProducts = useCallback(
+    (nextProducts: Product[]) =>
+      persist('catalogue', { ...contentRef.current, products: nextProducts }),
+    [persist]
+  );
 
-  const updateGallery = (nextGallery: GalleryProject[]) =>
-    persist('gallery', { ...content, gallery: nextGallery });
+  const updatePackages = useCallback(
+    (nextPackages: RoomPackage[]) =>
+      persist('packages', { ...contentRef.current, packages: nextPackages }),
+    [persist]
+  );
 
-  const seedDefaults = async () => {
+  const updateGallery = useCallback(
+    (nextGallery: GalleryProject[]) =>
+      persist('gallery', { ...contentRef.current, gallery: nextGallery }),
+    [persist]
+  );
+
+  const seedDefaults = useCallback(async () => {
     setSaveStatus('saving');
     try {
       const dest = await seedAllContentToFirestore(DEFAULT_SITE_CONTENT);
-      setContent(DEFAULT_SITE_CONTENT);
-      setDataSource(dest);
+      contentRef.current = DEFAULT_SITE_CONTENT;
+      setSiteState({ content: DEFAULT_SITE_CONTENT, source: dest });
       setSaveStatus('saved');
       setLastSavedMessage(
         dest === 'firestore'
@@ -108,24 +151,39 @@ export const SiteContentProvider: React.FC<{ children: React.ReactNode }> = ({
       setLastSavedMessage(err instanceof Error ? err.message : 'Seed failed');
       throw err;
     }
-  };
+  }, []);
+
+  const value = useMemo<SiteContentContextValue>(
+    () => ({
+      content,
+      loading,
+      dataSource,
+      saveStatus,
+      lastSavedMessage,
+      updateSiteText,
+      updateProducts,
+      updatePackages,
+      updateGallery,
+      seedDefaults,
+      reloadFromBackend,
+    }),
+    [
+      content,
+      dataSource,
+      lastSavedMessage,
+      loading,
+      reloadFromBackend,
+      saveStatus,
+      seedDefaults,
+      updateGallery,
+      updatePackages,
+      updateProducts,
+      updateSiteText,
+    ]
+  );
 
   return (
-    <SiteContentContext.Provider
-      value={{
-        content,
-        loading,
-        dataSource,
-        saveStatus,
-        lastSavedMessage,
-        updateSiteText,
-        updateProducts,
-        updatePackages,
-        updateGallery,
-        seedDefaults,
-        reloadFromBackend,
-      }}
-    >
+    <SiteContentContext.Provider value={value}>
       {children}
     </SiteContentContext.Provider>
   );

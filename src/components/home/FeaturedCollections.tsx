@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 
-export const FeaturedCollections: React.FC = () => {
+export const FeaturedCollections: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const collections = content.siteText.collections;
   return (
-    <section className="bg-[#FAF8F3] py-20 sm:py-28 border-t border-[#B28B68]/20 cv-auto">
+    <section className="bg-[#FAF8F3] py-20 sm:py-28 border-t border-[#B28B68]/20">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
@@ -78,4 +78,4 @@ export const FeaturedCollections: React.FC = () => {
       </div>
     </section>
   );
-};
+});

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useSiteContent } from '../context/SiteContentContext';
@@ -207,15 +206,9 @@ export const AboutPage: React.FC = () => {
             {about.journeySteps.map((item, idx) => {
               const left = idx % 2 === 0;
               return (
-                <motion.div
+                <div
                   key={item.step}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.65 }}
-                  className={`md:grid md:grid-cols-2 md:gap-12 items-center ${
-                    left ? '' : ''
-                  }`}
+                  className="md:grid md:grid-cols-2 md:gap-12 items-center"
                 >
                   <div
                     className={`bg-[#FFFFFF] border border-[#B28B68]/25 p-7 ${
@@ -241,7 +234,7 @@ export const AboutPage: React.FC = () => {
                       {item.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>

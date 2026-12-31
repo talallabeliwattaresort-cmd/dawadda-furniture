@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -43,18 +43,11 @@ const PARTNER_BRANDS = [
   { group: 'Power Tools', brands: 'Humhon · SMT · Wipro' },
 ];
 
-export const HomePage: React.FC = () => {
-  useDocumentMeta(
-    'Dewadda by Ivory Furnitures and Wood Workers — Furniture, Appliances & Power Tools',
-    'Dewadda by Ivory Furnitures and Wood Workers in Malpana, Kengalle: all types of furniture, customised workshop orders, Piyestra & Kingstar melamine, Innovex appliances, and Humhon, SMT & Wipro power tools.'
-  );
-
-  const { content } = useSiteContent();
-  const company = content.siteText.company;
-  const contact = content.siteText.contact;
-  const signatureProducts = content.products.slice(0, 4);
-  const featuredPackages = content.packages.slice(0, 3);
-
+/**
+ * Isolated Query / Order form component so keystrokes NEVER re-render the
+ * 14 sections of HomePage above it.
+ */
+const HomeOrderForm: React.FC<{ whatsappNumber: string }> = React.memo(({ whatsappNumber }) => {
   const [queryName, setQueryName] = useState('');
   const [queryPhone, setQueryPhone] = useState('');
   const [queryTopic, setQueryTopic] = useState('Furniture / Product Enquiry');
@@ -65,6 +58,156 @@ export const HomePage: React.FC = () => {
     e.preventDefault();
     setQuerySubmitted(true);
   };
+
+  return (
+    <div
+      id="order-placement"
+      className="lg:col-span-7 bg-[#FAF8F3] border border-[#D4AF37]/40 border-t-4 border-t-[#8E161A] p-7 sm:p-10 scroll-mt-28"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div>
+          <p className="label-editorial text-[#B91C20] mb-1">
+            Queries &amp; Order Placement
+          </p>
+          <h2 className="font-serif text-3xl text-[#25211F]">
+            Send a Query or Place an Order
+          </h2>
+        </div>
+        <Link
+          to="/workshop"
+          className="shrink-0 inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.18em] text-[#8E161A] hover:text-[#B91C20]"
+        >
+          <Upload className="w-3.5 h-3.5" />
+          Upload Photo Order
+        </Link>
+      </div>
+
+      {querySubmitted ? (
+        <div className="bg-[#FFFFFF] border border-[#D4AF37] p-7 text-center space-y-4">
+          <div className="w-11 h-11 rounded-full bg-[#8E161A] text-[#FAF8F3] flex items-center justify-center mx-auto">
+            <Check className="w-5 h-5" />
+          </div>
+          <h3 className="font-serif text-2xl text-[#25211F]">
+            Thank You, {queryName}!
+          </h3>
+          <p className="text-xs sm:text-sm text-[#75472F] max-w-md mx-auto">
+            Your {queryTopic.toLowerCase()} is ready. Click below to send it directly to our WhatsApp desk for the fastest reply.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                `Hello Dewadda by Ivory Furnitures,\nTopic: ${queryTopic}\nName: ${queryName}\nPhone: ${queryPhone}\nDetails: ${queryMessage}`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#25D366] text-white text-[0.7rem] uppercase tracking-[0.18em] hover:bg-[#1ebe5d]"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Send via WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setQuerySubmitted(false);
+                setQueryMessage('');
+              }}
+              className="px-5 py-3 border border-[#8E161A] text-[#8E161A] text-[0.7rem] uppercase tracking-[0.18em] cursor-pointer"
+            >
+              New Query
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleQuickOrderSubmit} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
+                Your Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={queryName}
+                onChange={(e) => setQueryName(e.target.value)}
+                placeholder="Full name"
+                className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
+              />
+            </div>
+            <div>
+              <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
+                Telephone / WhatsApp *
+              </label>
+              <input
+                type="tel"
+                required
+                value={queryPhone}
+                onChange={(e) => setQueryPhone(e.target.value)}
+                placeholder="+94 7X XXX XXXX"
+                className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
+              Enquiry / Order Category
+            </label>
+            <select
+              value={queryTopic}
+              onChange={(e) => setQueryTopic(e.target.value)}
+              className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
+            >
+              <option>Furniture / Product Enquiry</option>
+              <option>Customised Order Placement</option>
+              <option>Piyestra / Kingstar Melamine Order</option>
+              <option>Innovex Electrical &amp; Home Appliances</option>
+              <option>Humhon / SMT / Wipro Power Tools</option>
+              <option>Complete Room / Dewadda Package</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
+              Your Message / Order Details *
+            </label>
+            <textarea
+              rows={4}
+              required
+              value={queryMessage}
+              onChange={(e) => setQueryMessage(e.target.value)}
+              placeholder="Write the product name, SKU, quantity, or custom dimensions..."
+              className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 px-7 py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
+            >
+              Submit Query / Order <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <Link
+              to="/workshop"
+              className="inline-flex items-center gap-2 px-5 py-3 border border-[#8E161A]/40 text-[#8E161A] text-[0.7rem] uppercase tracking-[0.18em] hover:border-[#8E161A]"
+            >
+              Need to Upload a Photo? Go to Workshop
+            </Link>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+});
+
+export const HomePage: React.FC = () => {
+  useDocumentMeta(
+    'Dewadda by Ivory Furnitures and Wood Workers — Furniture, Appliances & Power Tools',
+    'Dewadda by Ivory Furnitures and Wood Workers in Malpana, Kengalle: all types of furniture, customised workshop orders, Piyestra & Kingstar melamine, Innovex appliances, and Humhon, SMT & Wipro power tools.'
+  );
+
+  const { content } = useSiteContent();
+  const company = content.siteText.company;
+  const contact = content.siteText.contact;
+  const signatureProducts = useMemo(() => content.products.slice(0, 4), [content.products]);
+  const featuredPackages = useMemo(() => content.packages.slice(0, 3), [content.packages]);
 
   return (
     <div id="top">
@@ -193,12 +336,11 @@ export const HomePage: React.FC = () => {
         <PeraheraProcessionBorder />
 
         <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 py-20 sm:py-24 space-y-16">
-          {/* Managing Partners / Co-Founder Message */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] border border-[#D4AF37]/40 border-l-4 border-l-[#8E161A] p-8 sm:p-12 shadow-[0_10px_28px_rgba(142,22,26,0.06)]">
             <div className="lg:col-span-4">
               <div className="aspect-[4/3] overflow-hidden bg-[#F2EADF] border border-[#D4AF37]/35">
                 <img
-                  src="/images/craft-hands.jpg"
+                  src="/images/craft-hands.webp"
                   alt="Ivory Furnitures and Wood Workers leadership and craftsmanship"
                   loading="lazy"
                   decoding="async"
@@ -226,7 +368,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Company History */}
           <div
             id="history"
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center scroll-mt-28"
@@ -259,7 +400,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="aspect-[16/10] overflow-hidden bg-[#F2EADF] border border-[#D4AF37]/45">
                 <img
-                  src="/images/craft-detail.jpg"
+                  src="/images/craft-detail.webp"
                   alt="Ivory Furnitures woodworking heritage"
                   loading="lazy"
                   decoding="async"
@@ -435,7 +576,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 14. Home Sub-Section: Contact Us (Perahera Red Card) & Queries / Order Placement */}
+      {/* 14. Home Sub-Section: Contact Us (Perahera Red Card) & Isolated Queries / Order Placement */}
       <section
         id="contact-us"
         className="bg-[#FFFFFF] py-20 sm:py-24 border-t border-[#D4AF37]/30 scroll-mt-24"
@@ -444,7 +585,6 @@ export const HomePage: React.FC = () => {
           <LiyawelaDivider color="#8E161A" className="mb-14" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Primary Perahera Red Contact Card */}
             <div className="lg:col-span-5 relative perahera-section perahera-pattern border border-[#D4AF37]/50 p-7 sm:p-9 space-y-6 overflow-hidden">
               <KandyanCornerOrnament
                 color="#D4AF37"
@@ -537,141 +677,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Queries / Order Placement Box */}
-            <div
-              id="order-placement"
-              className="lg:col-span-7 bg-[#FAF8F3] border border-[#D4AF37]/40 border-t-4 border-t-[#8E161A] p-7 sm:p-10 scroll-mt-28"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                <div>
-                  <p className="label-editorial text-[#B91C20] mb-1">
-                    Queries &amp; Order Placement
-                  </p>
-                  <h2 className="font-serif text-3xl text-[#25211F]">
-                    Send a Query or Place an Order
-                  </h2>
-                </div>
-                <Link
-                  to="/workshop"
-                  className="shrink-0 inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.18em] text-[#8E161A] hover:text-[#B91C20]"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  Upload Photo Order
-                </Link>
-              </div>
-
-              {querySubmitted ? (
-                <div className="bg-[#FFFFFF] border border-[#D4AF37] p-7 text-center space-y-4">
-                  <div className="w-11 h-11 rounded-full bg-[#8E161A] text-[#FAF8F3] flex items-center justify-center mx-auto">
-                    <Check className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-serif text-2xl text-[#25211F]">
-                    Thank You, {queryName}!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#75472F] max-w-md mx-auto">
-                    Your {queryTopic.toLowerCase()} is ready. Click below to send it directly to our WhatsApp desk for the fastest reply.
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <a
-                      href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-                        `Hello Dewadda by Ivory Furnitures,\nTopic: ${queryTopic}\nName: ${queryName}\nPhone: ${queryPhone}\nDetails: ${queryMessage}`
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#25D366] text-white text-[0.7rem] uppercase tracking-[0.18em] hover:bg-[#1ebe5d]"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      Send via WhatsApp
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setQuerySubmitted(false);
-                        setQueryMessage('');
-                      }}
-                      className="px-5 py-3 border border-[#8E161A] text-[#8E161A] text-[0.7rem] uppercase tracking-[0.18em] cursor-pointer"
-                    >
-                      New Query
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleQuickOrderSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
-                        Your Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={queryName}
-                        onChange={(e) => setQueryName(e.target.value)}
-                        placeholder="Full name"
-                        className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
-                        Telephone / WhatsApp *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={queryPhone}
-                        onChange={(e) => setQueryPhone(e.target.value)}
-                        placeholder="+94 7X XXX XXXX"
-                        className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
-                      Enquiry / Order Category
-                    </label>
-                    <select
-                      value={queryTopic}
-                      onChange={(e) => setQueryTopic(e.target.value)}
-                      className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
-                    >
-                      <option>Furniture / Product Enquiry</option>
-                      <option>Customised Order Placement</option>
-                      <option>Piyestra / Kingstar Melamine Order</option>
-                      <option>Innovex Electrical &amp; Home Appliances</option>
-                      <option>Humhon / SMT / Wipro Power Tools</option>
-                      <option>Complete Room / Dewadda Package</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[0.66rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
-                      Your Message / Order Details *
-                    </label>
-                    <textarea
-                      rows={4}
-                      required
-                      value={queryMessage}
-                      onChange={(e) => setQueryMessage(e.target.value)}
-                      placeholder="Write the product name, SKU, quantity, or custom dimensions..."
-                      className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
-                    />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 px-7 py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
-                    >
-                      Submit Query / Order <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                    <Link
-                      to="/workshop"
-                      className="inline-flex items-center gap-2 px-5 py-3 border border-[#8E161A]/40 text-[#8E161A] text-[0.7rem] uppercase tracking-[0.18em] hover:border-[#8E161A]"
-                    >
-                      Need to Upload a Photo? Go to Workshop
-                    </Link>
-                  </div>
-                </form>
-              )}
-            </div>
+            <HomeOrderForm whatsappNumber={contact.whatsappNumber} />
           </div>
         </div>
       </section>

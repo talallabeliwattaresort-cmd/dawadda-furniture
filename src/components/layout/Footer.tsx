@@ -9,10 +9,12 @@ import {
 import { useSiteContent } from '../../context/SiteContentContext';
 import { PaymentBadges } from '../common/PaymentBadges';
 
-export const Footer: React.FC = () => {
-  const { content } = useSiteContent();
-  const contact = content.siteText.contact;
-  const footerText = content.siteText.footer;
+const CURRENT_YEAR = new Date().getFullYear();
+
+/**
+ * Isolated newsletter state so typing never re-renders the Footer tree.
+ */
+const FooterNewsletter: React.FC = React.memo(() => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -22,6 +24,44 @@ export const Footer: React.FC = () => {
     setSubscribed(true);
     setEmail('');
   };
+
+  return (
+    <div className="pt-2">
+      <p className="text-[0.68rem] uppercase tracking-[0.2em] text-[#FAF8F3]/70 mb-2.5">
+        Receive New Arrivals &amp; Offers
+      </p>
+      {subscribed ? (
+        <p className="inline-flex items-center gap-2 text-xs text-[#D4AF37]">
+          <Check className="w-4 h-4" /> Thank you for subscribing to Dewadda updates.
+        </p>
+      ) : (
+        <form onSubmit={handleSubscribe} className="flex border-b border-[#FAF8F3]/35 pb-2">
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Your email address"
+            aria-label="Email address for newsletter"
+            className="flex-1 bg-transparent text-xs text-[#FAF8F3] placeholder:text-[#FAF8F3]/45 focus:outline-none"
+          />
+          <button
+            type="submit"
+            aria-label="Subscribe"
+            className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.2em] text-[#D4AF37] hover:text-[#FAF8F3] transition-colors cursor-pointer"
+          >
+            Join <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </form>
+      )}
+    </div>
+  );
+});
+
+export const Footer: React.FC = React.memo(() => {
+  const { content } = useSiteContent();
+  const contact = content.siteText.contact;
+  const footerText = content.siteText.footer;
 
   return (
     <footer className="bg-[#FAF8F3] text-[#25211F]">
@@ -52,7 +92,7 @@ export const Footer: React.FC = () => {
 
             {/* Product Divisions */}
             <div className="lg:col-span-2 space-y-3.5">
-              <h3 className="label-editorial text-[#B49361]">Products</h3>
+              <h3 className="label-editorial text-[#D4AF37]">Products</h3>
               <ul className="space-y-2.5 text-xs text-[#FAF8F3]/80">
                 <li>
                   <Link to="/furniture" className="hover:text-[#FAF8F3] transition-colors">
@@ -87,7 +127,7 @@ export const Footer: React.FC = () => {
 
             {/* Company & Quick Links */}
             <div className="lg:col-span-2 space-y-3.5">
-              <h3 className="label-editorial text-[#B49361]">Company</h3>
+              <h3 className="label-editorial text-[#D4AF37]">Company</h3>
               <ul className="space-y-2.5 text-xs text-[#FAF8F3]/80">
                 <li>
                   <Link to="/packages" className="hover:text-[#FAF8F3] transition-colors">
@@ -124,7 +164,7 @@ export const Footer: React.FC = () => {
 
             {/* Showroom, Workshop & Newsletter */}
             <div className="lg:col-span-4 space-y-5">
-              <h3 className="label-editorial text-[#B49361]">Showroom &amp; Workshop</h3>
+              <h3 className="label-editorial text-[#D4AF37]">Showroom &amp; Workshop</h3>
               <div className="text-xs text-[#FAF8F3]/80 space-y-1.5 leading-relaxed">
                 <p>
                   <strong className="text-[#FAF8F3]">Showroom:</strong> {contact.showroomAddress}
@@ -143,42 +183,13 @@ export const Footer: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-2">
-                <p className="text-[0.68rem] uppercase tracking-[0.2em] text-[#FAF8F3]/70 mb-2.5">
-                  Receive New Arrivals &amp; Offers
-                </p>
-                {subscribed ? (
-                  <p className="inline-flex items-center gap-2 text-xs text-[#B49361]">
-                    <Check className="w-4 h-4" /> Thank you for subscribing to Dewadda updates.
-                  </p>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="flex border-b border-[#FAF8F3]/35 pb-2">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Your email address"
-                      aria-label="Email address for newsletter"
-                      className="flex-1 bg-transparent text-xs text-[#FAF8F3] placeholder:text-[#FAF8F3]/45 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      aria-label="Subscribe"
-                      className="inline-flex items-center gap-1 text-[0.68rem] uppercase tracking-[0.2em] text-[#B49361] hover:text-[#FAF8F3] transition-colors cursor-pointer"
-                    >
-                      Join <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </form>
-                )}
-              </div>
+              <FooterNewsletter />
             </div>
           </div>
 
-          {/* Bottom Copyright & Google Profile */}
           <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.7rem] text-[#FAF8F3]/65">
             <p>
-              © {new Date().getFullYear()} Dewadda by Ivory Furnitures and Wood Workers. All rights reserved.
+              © {CURRENT_YEAR} Dewadda by Ivory Furnitures and Wood Workers. All rights reserved.
             </p>
             <div className="flex items-center gap-6 uppercase tracking-[0.18em]">
               <a
@@ -203,4 +214,4 @@ export const Footer: React.FC = () => {
       </div>
     </footer>
   );
-};
+});

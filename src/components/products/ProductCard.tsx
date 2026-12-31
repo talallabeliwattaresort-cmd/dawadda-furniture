@@ -2,14 +2,15 @@ import React from 'react';
 import { Eye, Heart, Images, ShoppingBag } from 'lucide-react';
 import type { Product } from '../../data/kadallaData';
 import { formatLKR } from '../../data/kadallaData';
-import { useStore } from '../../context/StoreContext';
+import { useStoreActions, useStoreData } from '../../context/StoreContext';
 
 interface ProductCardProps {
   product: Product;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addToCart, toggleWishlist, isWishlisted, setActiveProduct } = useStore();
+export const ProductCard: React.FC<ProductCardProps> = React.memo(({ product }) => {
+  const { addToCart, toggleWishlist, setActiveProduct } = useStoreActions();
+  const { isWishlisted } = useStoreData();
   const saved = isWishlisted(product.id);
   const photoCount = product.gallery?.length > 0 ? product.gallery.length : 1;
 
@@ -126,4 +127,4 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </div>
     </article>
   );
-};
+});

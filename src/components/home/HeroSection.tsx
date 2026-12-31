@@ -7,16 +7,27 @@ import {
   PeraheraProcessionBorder,
 } from '../kandyan/KandyanArtwork';
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const slides = content.siteText.heroSlides;
   const [activeSlide, setActiveSlide] = useState(0);
+  // Track which slides have been visited so only Slide 0 decodes a full-HD bitmap on initial load (66% less initial Hero VRAM)
+  const [loadedSlides, setLoadedSlides] = useState<Record<number, true>>({ 0: true });
+
+  const goToSlide = (idx: number) => {
+    setActiveSlide(idx);
+    setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+  };
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
+    const interval = window.setInterval(() => {
+      setActiveSlide((prev) => {
+        const next = (prev + 1) % slides.length;
+        setLoadedSlides((loaded) => (loaded[next] ? loaded : { ...loaded, [next]: true }));
+        return next;
+      });
     }, 7500);
-    return () => clearInterval(interval);
+    return () => window.clearInterval(interval);
   }, [slides.length]);
 
   const slide = slides[activeSlide] ?? slides[0];
@@ -24,21 +35,23 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="relative flex flex-col w-full bg-[#1C1816]">
       <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden bg-[#1C1816]">
-        {/* Pure GPU-Composited Opacity Crossfade */}
+        {/* On-Demand GPU-Composited Opacity Crossfade */}
         <div className="absolute inset-0">
-          {slides.map((s, idx) => (
-            <img
-              key={s.id}
-              src={s.image}
-              alt={s.categoryLabel}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
-                idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
-              }`}
-            />
-          ))}
+          {slides.map((s, idx) =>
+            loadedSlides[idx] ? (
+              <img
+                key={s.id}
+                src={s.image}
+                alt={s.categoryLabel}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+                  idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              />
+            ) : null
+          )}
         </div>
 
         {/* Clean Neutral Editorial Gradient for Crisp Photography & Text Contrast */}
@@ -114,7 +127,7 @@ export const HeroSection: React.FC = () => {
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => setActiveSlide(idx)}
+                  onClick={() => goToSlide(idx)}
                   className={`text-left transition-colors duration-200 cursor-pointer ${
                     activeSlide === idx
                       ? 'text-[#FAF8F3]'
@@ -149,4 +162,4 @@ export const HeroSection: React.FC = () => {
       <PeraheraProcessionBorder />
     </section>
   );
-};
+});

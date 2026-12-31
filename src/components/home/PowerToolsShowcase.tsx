@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Wrench } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
@@ -13,14 +13,15 @@ const TOOL_CATEGORIES = [
   'Workshop Accessories',
 ];
 
-export const PowerToolsShowcase: React.FC = () => {
+export const PowerToolsShowcase: React.FC = React.memo(() => {
   const { content } = useSiteContent();
-  const featuredTools = content.products
-    .filter((p) => p.mainCategory === 'Power Tools')
-    .slice(0, 4);
+  const featuredTools = useMemo(
+    () => content.products.filter((p) => p.mainCategory === 'Power Tools').slice(0, 4),
+    [content.products]
+  );
 
   return (
-    <section className="bg-[#FFFFFF] py-20 sm:py-28 border-t border-[#B28B68]/20 cv-auto">
+    <section className="bg-[#FFFFFF] py-20 sm:py-28 border-t border-[#B28B68]/20">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         {/* Refined Header — Same Luxury Warm-Ivory & Charcoal Identity */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -69,4 +70,4 @@ export const PowerToolsShowcase: React.FC = () => {
       </div>
     </section>
   );
-};
+});

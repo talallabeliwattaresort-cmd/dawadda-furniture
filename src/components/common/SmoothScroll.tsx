@@ -1,18 +1,18 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
-import { useStore } from '../../context/StoreContext';
+import { useStoreOverlays } from '../../context/StoreContext';
 
 /**
  * Silky-smooth Lenis momentum scroll engine.
- * - Uses ResizeObserver (zero per-frame scrollHeight layout thrashing)
- * - Runs on a single lightweight RAF loop (no GSAP / ScrollTrigger overhead)
+ * - allowNestedScroll: false prevents getComputedStyle/scrollHeight forced layout on every wheel tick
+ *   (overlays and modals use data-lenis-prevent explicitly instead)
+ * - Uses Lenis autoRaf which automatically sleeps at 0% CPU when idle
  * - Keeps mobile touch scrolling 100% native (syncTouch: false)
- * - Pauses cleanly when modals or drawers are open
  */
 export const SmoothScroll: React.FC = () => {
   const { pathname, hash } = useLocation();
-  const { isCartOpen, isWishlistOpen, isSearchOpen, activeProduct } = useStore();
+  const { isCartOpen, isWishlistOpen, isSearchOpen, activeProduct } = useStoreOverlays();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -26,7 +26,8 @@ export const SmoothScroll: React.FC = () => {
       syncTouch: false,
       wheelMultiplier: 0.9,
       autoResize: true,
-      allowNestedScroll: true,
+      allowNestedScroll: false,
+      stopInertiaOnNavigate: true,
       anchors: { offset: -80 },
     });
 

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { KadallaLogo, KandyanWatermark, LiyawelaDivider } from '../kandyan/KandyanArtwork';
-import { useStore } from '../../context/StoreContext';
+import { useStoreActions, useStoreData } from '../../context/StoreContext';
 
 const HOME_SUB_LINKS = [
   { label: 'Introduction', hash: '#introduction' },
@@ -25,7 +24,7 @@ const NAV_LINKS = [
   { label: 'Gallery', to: '/gallery' },
 ];
 
-export const Header: React.FC = () => {
+export const Header: React.FC = React.memo(() => {
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
@@ -33,13 +32,8 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [homeDropdownOpen, setHomeDropdownOpen] = useState(false);
 
-  const {
-    cartCount,
-    wishlist,
-    setCartOpen,
-    setWishlistOpen,
-    setSearchOpen,
-  } = useStore();
+  const { cartCount, wishlist } = useStoreData();
+  const { setCartOpen, setWishlistOpen, setSearchOpen } = useStoreActions();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,11 +44,6 @@ export const Header: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setHomeDropdownOpen(false);
-  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
@@ -86,10 +75,10 @@ export const Header: React.FC = () => {
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
-          {/* Official Dewadda Logo */}
           <Link
             to="/"
             aria-label="Dewadda by Ivory Furnitures Home"
+            onClick={() => setHomeDropdownOpen(false)}
             className="shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] rounded"
           >
             <KadallaLogo light />
@@ -116,6 +105,7 @@ export const Header: React.FC = () => {
                   >
                     <Link
                       to={item.to}
+                      onClick={() => setHomeDropdownOpen(false)}
                       className={`relative inline-flex items-center gap-1 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-200 py-1.5 ${
                         active
                           ? 'text-[#FFFFFF] font-medium'
@@ -130,7 +120,7 @@ export const Header: React.FC = () => {
                     </Link>
 
                     {homeDropdownOpen && (
-                      <div className="absolute left-0 top-full pt-2 w-60 z-50">
+                      <div className="absolute left-0 top-full pt-2 w-60 z-50 animate-[fadeIn_0.15s_ease-out]">
                         <div className="bg-[#FAF8F3] border border-[#D4AF37]/60 shadow-xl py-2">
                           {HOME_SUB_LINKS.map((sub) => (
                             <button
@@ -153,6 +143,7 @@ export const Header: React.FC = () => {
                 <Link
                   key={item.to}
                   to={item.to}
+                  onClick={() => setHomeDropdownOpen(false)}
                   className={`relative whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-200 py-1.5 ${
                     active
                       ? 'text-[#FFFFFF] font-medium'
@@ -220,97 +211,82 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* Full-Screen Mobile & Quick Navigation Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            data-lenis-prevent
-            className="fixed inset-0 z-[70] bg-[#FAF8F3] text-[#25211F] flex flex-col justify-between overflow-y-auto"
-          >
-            <div className="pointer-events-none fixed inset-0 overflow-hidden flex items-center justify-center">
-              <KandyanWatermark
-                className="w-[640px] h-[640px] opacity-[0.045] text-[#8E161A]"
-                color="#8E161A"
-              />
+      {/* Full-Screen Mobile & Quick Navigation Menu (only mounted when open) */}
+      {mobileMenuOpen && (
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-[70] bg-[#FAF8F3] text-[#25211F] flex flex-col justify-between overflow-y-auto animate-[fadeIn_0.2s_ease-out]"
+        >
+          <div className="pointer-events-none fixed inset-0 overflow-hidden flex items-center justify-center">
+            <KandyanWatermark
+              className="w-[640px] h-[640px] opacity-[0.045]"
+              color="#8E161A"
+            />
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between px-6 sm:px-10 py-5 border-b border-[#B28B68]/20">
+            <Link to="/" onClick={() => setMobileMenuOpen(false)}>
+              <KadallaLogo />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close Menu"
+              className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20] cursor-pointer"
+            >
+              <span>Close</span>
+              <X className="w-5 h-5" strokeWidth={1.4} />
+            </button>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-4xl w-full px-6 sm:px-10 py-8 flex flex-col items-center text-center">
+            <p className="font-sinhala text-sm text-[#75472F]/85 mb-1">
+              සියලුම ආකාරයේ ගෘහ භාණ්ඩ සහ ලී බඩු
+            </p>
+            <p className="label-editorial text-[#75472F] mb-6">
+              Dewadda by Ivory Furnitures and Wood Workers
+            </p>
+
+            <nav className="flex flex-col gap-2.5 sm:gap-3 w-full items-center">
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-serif text-2xl sm:text-4xl font-light text-[#25211F] hover:text-[#B91C20] transition-colors tracking-[0.03em]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <LiyawelaDivider animate={false} className="my-7 max-w-md" />
+
+            <p className="text-[0.65rem] uppercase tracking-[0.22em] text-[#B91C20] mb-3">
+              Quick Home Sections
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.7rem] uppercase tracking-[0.16em] text-[#75472F]">
+              {HOME_SUB_LINKS.map((sub) => (
+                <button
+                  key={sub.hash}
+                  type="button"
+                  onClick={() => handleHomeSectionJump(sub.hash)}
+                  className="hover:text-[#8E161A] cursor-pointer"
+                >
+                  {sub.label}
+                </button>
+              ))}
             </div>
+          </div>
 
-            {/* Top Bar */}
-            <div className="relative z-10 flex items-center justify-between px-6 sm:px-10 py-5 border-b border-[#B28B68]/20">
-              <Link to="/" onClick={() => setMobileMenuOpen(false)}>
-                <KadallaLogo />
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close Menu"
-                className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20] cursor-pointer"
-              >
-                <span>Close</span>
-                <X className="w-5 h-5" strokeWidth={1.4} />
-              </button>
-            </div>
-
-            {/* Center 7-Tab Links + Home Section Links */}
-            <div className="relative z-10 mx-auto max-w-4xl w-full px-6 sm:px-10 py-8 flex flex-col items-center text-center">
-              <p className="font-sinhala text-sm text-[#75472F]/85 mb-1">
-                සියලුම ආකාරයේ ගෘහ භාණ්ඩ සහ ලී බඩු
-              </p>
-              <p className="label-editorial text-[#75472F] mb-6">
-                Dewadda by Ivory Furnitures and Wood Workers
-              </p>
-
-              <nav className="flex flex-col gap-2.5 sm:gap-3 w-full items-center">
-                {NAV_LINKS.map((item, index) => (
-                  <motion.div
-                    key={item.to}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 + index * 0.045, duration: 0.4 }}
-                  >
-                    <Link
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-serif text-2xl sm:text-4xl font-light text-[#25211F] hover:text-[#B91C20] transition-colors tracking-[0.03em]"
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
-
-              <LiyawelaDivider animate={false} className="my-7 max-w-md" />
-
-              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-[#B91C20] mb-3">
-                Quick Home Sections
-              </p>
-              <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.7rem] uppercase tracking-[0.16em] text-[#75472F]">
-                {HOME_SUB_LINKS.map((sub) => (
-                  <button
-                    key={sub.hash}
-                    type="button"
-                    onClick={() => handleHomeSectionJump(sub.hash)}
-                    className="hover:text-[#8E161A] cursor-pointer"
-                  >
-                    {sub.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom Bar */}
-            <div className="relative z-10 px-6 sm:px-10 py-4 border-t border-[#B28B68]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.7rem] text-[#75472F]">
-              <span>Showroom: No: 34, 11th Milepost, Malpana, Kengalle</span>
-              <span className="tracking-[0.14em] uppercase">
-                Visa &amp; Mastercard Accepted
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div className="relative z-10 px-6 sm:px-10 py-4 border-t border-[#B28B68]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.7rem] text-[#75472F]">
+            <span>Showroom: No: 34, 11th Milepost, Malpana, Kengalle</span>
+            <span className="tracking-[0.14em] uppercase">
+              Visa &amp; Mastercard Accepted
+            </span>
+          </div>
+        </div>
+      )}
     </>
   );
-};
+});

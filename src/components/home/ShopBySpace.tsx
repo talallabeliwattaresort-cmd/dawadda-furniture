@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 
-export const ShopBySpace: React.FC = () => {
+export const ShopBySpace: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const spaces = content.siteText.spaces;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -12,7 +12,7 @@ export const ShopBySpace: React.FC = () => {
   const selectedRemaining = remainingSpaces[activeIndex] ?? remainingSpaces[0];
 
   return (
-    <section className="bg-[#FFFFFF] py-20 sm:py-28 cv-auto">
+    <section className="bg-[#FFFFFF] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         <div className="max-w-2xl mb-16">
           <p className="label-editorial text-[#75472F] mb-3">Shop by Space</p>
@@ -159,4 +159,4 @@ export const ShopBySpace: React.FC = () => {
       </div>
     </section>
   );
-};
+});

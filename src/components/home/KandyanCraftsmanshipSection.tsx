@@ -10,7 +10,7 @@ import {
 } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
 
-export const KandyanCraftsmanshipSection: React.FC = () => {
+export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const craft = content.siteText.craftsmanship;
 
@@ -120,4 +120,4 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
       <PeraheraRalipalamBorder fillColor="#7A1115" className="bg-[#FAF8F3]" />
     </section>
   );
-};
+});

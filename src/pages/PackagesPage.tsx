@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { type RoomPackage } from '../data/kadallaData';
@@ -161,34 +160,30 @@ export const PackagesPage: React.FC = () => {
                         />
                       </button>
 
-                      <AnimatePresence initial={false}>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.35 }}
-                            className="overflow-hidden"
-                          >
-                            <ul className="mt-4 space-y-2 text-xs text-[#25211F]/85">
-                              {pkg.includes.map((item) => (
-                                <li key={item} className="flex items-start gap-2.5">
-                                  <Check className="w-3.5 h-3.5 text-[#B91C20] shrink-0 mt-0.5" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <div className="mt-4 pt-3 border-t border-[#F2EADF] flex flex-wrap gap-x-6 gap-y-1 text-[0.7rem] text-[#75472F]">
-                              <span>
-                                <strong>Timber:</strong> {pkg.recommendedTimber.join(', ')}
-                              </span>
-                              <span>
-                                <strong>Schedule:</strong> {pkg.leadTime}
-                              </span>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                          isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <ul className="mt-4 space-y-2 text-xs text-[#25211F]/85">
+                            {pkg.includes.map((item) => (
+                              <li key={item} className="flex items-start gap-2.5">
+                                <Check className="w-3.5 h-3.5 text-[#B91C20] shrink-0 mt-0.5" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-4 pt-3 border-t border-[#F2EADF] flex flex-wrap gap-x-6 gap-y-1 text-[0.7rem] text-[#75472F]">
+                            <span>
+                              <strong>Timber:</strong> {pkg.recommendedTimber.join(', ')}
+                            </span>
+                            <span>
+                              <strong>Schedule:</strong> {pkg.leadTime}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
 

@@ -6,7 +6,7 @@ interface PaymentBadgesProps {
   compact?: boolean;
 }
 
-export const PaymentBadges: React.FC<PaymentBadgesProps> = ({
+export const PaymentBadges: React.FC<PaymentBadgesProps> = React.memo(({
   light = false,
   compact = false,
 }) => {
@@ -52,4 +52,4 @@ export const PaymentBadges: React.FC<PaymentBadgesProps> = ({
       </span>
     </div>
   );
-};
+});

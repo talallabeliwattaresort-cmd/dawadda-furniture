@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { Product } from '../data/kadallaData';
 
 export interface CartItem {
@@ -7,15 +14,7 @@ export interface CartItem {
   selectedFinish?: string;
 }
 
-interface StoreContextValue {
-  cart: CartItem[];
-  wishlist: string[];
-  cartCount: number;
-  cartSubtotal: number;
-  isCartOpen: boolean;
-  isWishlistOpen: boolean;
-  isSearchOpen: boolean;
-  activeProduct: Product | null;
+export interface StoreActionsValue {
   setCartOpen: (open: boolean) => void;
   setWishlistOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
@@ -25,10 +24,29 @@ interface StoreContextValue {
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
+}
+
+export interface StoreDataValue {
+  cart: CartItem[];
+  wishlist: string[];
+  wishlistSet: ReadonlySet<string>;
+  cartCount: number;
+  cartSubtotal: number;
   isWishlisted: (productId: string) => boolean;
 }
 
-const StoreContext = createContext<StoreContextValue | null>(null);
+export interface StoreOverlayValue {
+  isCartOpen: boolean;
+  isWishlistOpen: boolean;
+  isSearchOpen: boolean;
+  activeProduct: Product | null;
+}
+
+type StoreContextValue = StoreActionsValue & StoreDataValue & StoreOverlayValue;
+
+const StoreActionsContext = createContext<StoreActionsValue | null>(null);
+const StoreDataContext = createContext<StoreDataValue | null>(null);
+const StoreOverlayContext = createContext<StoreOverlayValue | null>(null);
 
 const CART_STORAGE_KEY = 'kadalla_cart_v1';
 const WISHLIST_STORAGE_KEY = 'kadalla_wishlist_v1';
@@ -73,7 +91,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [wishlist]);
 
-  const addToCart = (product: Product, quantity = 1, finish?: string) => {
+  const removeFromCart = useCallback((productId: string) => {
+    setCart((prev) => prev.filter((item) => item.product.id !== productId));
+  }, []);
+
+  const addToCart = useCallback((product: Product, quantity = 1, finish?: string) => {
     setCart((prev) => {
       const idx = prev.findIndex((item) => item.product.id === product.id);
       if (idx > -1) {
@@ -95,11 +117,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ];
     });
     setCartOpen(true);
-  };
+  }, []);
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = useCallback((productId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      setCart((prev) => prev.filter((item) => item.product.id !== productId));
       return;
     }
     setCart((prev) =>
@@ -107,23 +129,24 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         item.product.id === productId ? { ...item, quantity } : item
       )
     );
-  };
+  }, []);
 
-  const removeFromCart = (productId: string) => {
-    setCart((prev) => prev.filter((item) => item.product.id !== productId));
-  };
+  const clearCart = useCallback(() => setCart([]), []);
 
-  const clearCart = () => setCart([]);
-
-  const toggleWishlist = (productId: string) => {
+  const toggleWishlist = useCallback((productId: string) => {
     setWishlist((prev) =>
       prev.includes(productId)
         ? prev.filter((id) => id !== productId)
         : [...prev, productId]
     );
-  };
+  }, []);
 
-  const isWishlisted = (productId: string) => wishlist.includes(productId);
+  const wishlistSet = useMemo(() => new Set(wishlist), [wishlist]);
+
+  const isWishlisted = useCallback(
+    (productId: string) => wishlistSet.has(productId),
+    [wishlistSet]
+  );
 
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
@@ -135,32 +158,79 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [cart]
   );
 
-  const value: StoreContextValue = {
-    cart,
-    wishlist,
-    cartCount,
-    cartSubtotal,
-    isCartOpen,
-    isWishlistOpen,
-    isSearchOpen,
-    activeProduct,
-    setCartOpen,
-    setWishlistOpen,
-    setSearchOpen,
-    setActiveProduct,
-    addToCart,
-    updateQuantity,
-    removeFromCart,
-    clearCart,
-    toggleWishlist,
-    isWishlisted,
-  };
+  // Completely stable actions reference — never triggers consumer re-renders
+  const actionsValue = useMemo<StoreActionsValue>(
+    () => ({
+      setCartOpen,
+      setWishlistOpen,
+      setSearchOpen,
+      setActiveProduct,
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart,
+      toggleWishlist,
+    }),
+    [addToCart, clearCart, removeFromCart, toggleWishlist, updateQuantity]
+  );
 
-  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+  const dataValue = useMemo<StoreDataValue>(
+    () => ({
+      cart,
+      wishlist,
+      wishlistSet,
+      cartCount,
+      cartSubtotal,
+      isWishlisted,
+    }),
+    [cart, cartCount, cartSubtotal, isWishlisted, wishlist, wishlistSet]
+  );
+
+  const overlayValue = useMemo<StoreOverlayValue>(
+    () => ({
+      isCartOpen,
+      isWishlistOpen,
+      isSearchOpen,
+      activeProduct,
+    }),
+    [activeProduct, isCartOpen, isSearchOpen, isWishlistOpen]
+  );
+
+  return (
+    <StoreActionsContext.Provider value={actionsValue}>
+      <StoreDataContext.Provider value={dataValue}>
+        <StoreOverlayContext.Provider value={overlayValue}>
+          {children}
+        </StoreOverlayContext.Provider>
+      </StoreDataContext.Provider>
+    </StoreActionsContext.Provider>
+  );
 };
 
-export function useStore(): StoreContextValue {
-  const ctx = useContext(StoreContext);
-  if (!ctx) throw new Error('useStore must be used inside StoreProvider');
+export function useStoreActions(): StoreActionsValue {
+  const ctx = useContext(StoreActionsContext);
+  if (!ctx) throw new Error('useStoreActions must be used inside StoreProvider');
   return ctx;
+}
+
+export function useStoreData(): StoreDataValue {
+  const ctx = useContext(StoreDataContext);
+  if (!ctx) throw new Error('useStoreData must be used inside StoreProvider');
+  return ctx;
+}
+
+export function useStoreOverlays(): StoreOverlayValue {
+  const ctx = useContext(StoreOverlayContext);
+  if (!ctx) throw new Error('useStoreOverlays must be used inside StoreProvider');
+  return ctx;
+}
+
+export function useStore(): StoreContextValue {
+  const actions = useStoreActions();
+  const data = useStoreData();
+  const overlays = useStoreOverlays();
+  return useMemo(
+    () => ({ ...actions, ...data, ...overlays }),
+    [actions, data, overlays]
+  );
 }
