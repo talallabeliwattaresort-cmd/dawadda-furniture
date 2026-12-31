@@ -38,19 +38,14 @@
   background-size: 26px 26px, 100% 100%;
 }
 
-/* Isolate image container layout/paint so decodes and hover scales never repaint surrounding sections */
+/* Isolate image container layout/style without forcing extra clip layers */
 .img-stage {
-  contain: layout paint;
+  contain: layout style;
 }
 
 /* Keep fixed elements on their own compositor layer so scrolling content never repaints them */
 .gpu-layer {
   transform: translateZ(0);
-}
-
-/* Prevent mid-scroll hover hit-test storms & scale(1.03) layer thrashing while wheel-gliding past images */
-html.is-scrolling main {
-  pointer-events: none;
 }
 
 @layer base {

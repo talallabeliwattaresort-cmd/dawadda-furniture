@@ -58,8 +58,8 @@ export const HeroSection: React.FC = React.memo(() => {
                 key={s.id}
                 src={s.image}
                 alt={s.categoryLabel}
-                width={1280}
-                height={720}
+                width={1200}
+                height={675}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={idx === 0 ? 'high' : 'low'}
@@ -71,13 +71,13 @@ export const HeroSection: React.FC = React.memo(() => {
           )}
         </div>
 
-        {/* Clean Neutral Editorial Gradient for Crisp Photography & Text Contrast */}
+        {/* Single Combined Neutral Editorial Gradient for Crisp Photography & Text Contrast */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#181412]/72 via-[#181412]/28 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#181412]/55 via-transparent to-[#181412]/25"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(24,20,18,0.72), rgba(24,20,18,0.28), transparent), linear-gradient(to top, rgba(24,20,18,0.55), transparent, rgba(24,20,18,0.25))',
+          }}
           aria-hidden="true"
         />
 

@@ -141,7 +141,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleLine2: 'CRAFTED FOR LIVING.',
     subtitle:
       'Sales of solid wood & melamine furniture, Innovex home appliances, power tools, and bespoke customised orders from Malpana, Kengalle.',
-    image: '/images/hero-living.webp',
+    image: '/images/hero-living.png',
     categoryLabel: '01 — Furniture Items & Custom Woodwork',
     ctaLink: '/furniture',
   },
@@ -153,7 +153,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleLine2: 'TIMELESS QUALITY.',
     subtitle:
       'Complete bedroom suites, wardrobes, dining sets and custom-built furniture tailored to your home.',
-    image: '/images/hero-bedroom.webp',
+    image: '/images/hero-bedroom.png',
     categoryLabel: '02 — Bedroom & Home Packages',
     ctaLink: '/packages',
   },
@@ -165,7 +165,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleLine2: 'BUILT TO MEASURE.',
     subtitle:
       'Upload a photo of your desired design and let Ivory Furnitures and Wood Workers manufacture it to your exact specifications.',
-    image: '/images/hero-interior.webp',
+    image: '/images/hero-interior.png',
     categoryLabel: '03 — Custom Workshop Orders',
     ctaLink: '/workshop',
   },
@@ -178,7 +178,7 @@ export const MAIN_CATEGORIES = [
     sinhala: 'සියලුම ආකාරයේ ගෘහ භාණ්ඩ / ලී බඩු',
     description:
       'All types of solid wood furniture, room sets, Piyestra & Kingstar melamine furniture, mattresses and custom-crafted heirloom pieces.',
-    image: '/images/card-living.webp',
+    image: '/images/card-living.png',
     link: '/furniture',
     count: 'Solid Wood · Piyestra · Kingstar',
   },
@@ -188,7 +188,7 @@ export const MAIN_CATEGORIES = [
     sinhala: 'විදුලි සහ ගෘහ උපකරණ',
     description:
       'Trusted Innovex kitchen appliances, rice cookers, semi-automatic washing machines and everyday home electrical equipment.',
-    image: '/images/cat-electrical.webp',
+    image: '/images/cat-electrical.png',
     link: '/electrical',
     count: 'Innovex Home & Kitchen',
   },
@@ -198,7 +198,7 @@ export const MAIN_CATEGORIES = [
     sinhala: 'වඩු කර්මාන්ත උපකරණ',
     description:
       'Dependable Humhon, SMT & Wipro cordless drills, sanders, circular saws, routers and workshop accessories.',
-    image: '/images/cat-powertools.webp',
+    image: '/images/cat-powertools.png',
     link: '/power-tools',
     count: 'Humhon · SMT · Wipro',
   },
@@ -212,7 +212,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Composed around conversation and warm timber',
     description:
       'Upholstered sofas framed in seasoned mahogany, sculptural coffee tables, and slatted consoles built in our Malpana workshop.',
-    image: '/images/card-living.webp',
+    image: '/images/card-living.png',
     catalogueFilter: 'Living Room Sets',
     itemCount: 'Living Suites & Lounge Pieces',
   },
@@ -223,7 +223,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Quiet sanctuaries of hardwood & modern melamine',
     description:
       'From hand-carved king beds to Piyestra & Kingstar melamine wardrobes and dressing tables crafted for lasting everyday comfort.',
-    image: '/images/card-bedroom.webp',
+    image: '/images/card-bedroom.png',
     catalogueFilter: 'Bedroom Sets',
     itemCount: 'Beds, Wardrobes & Suites',
   },
@@ -234,7 +234,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Generous solid teak tables made for gathering',
     description:
       'Solid timber dining tables paired with ergonomically curved chairs and matching sideboards built for Sri Lankan family hospitality.',
-    image: '/images/space-dining.webp',
+    image: '/images/space-dining.png',
     catalogueFilter: 'Dining Sets',
     itemCount: 'Dining Tables & Chairs',
   },
@@ -245,7 +245,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Focused elegance in solid wood and melamine',
     description:
       'Executive writing desks, Kingstar melamine office workstations, bookshelves and tailored seating for productive home offices.',
-    image: '/images/space-office.webp',
+    image: '/images/space-office.png',
     catalogueFilter: 'Individual Furniture',
     itemCount: 'Desks & Study Units',
   },
@@ -256,7 +256,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Weather-seasoned teak for tropical verandahs',
     description:
       'Naturally oiled plantation teak lounge sets and slatted verandah tables built to weather gracefully through sun and rain.',
-    image: '/images/space-outdoor.webp',
+    image: '/images/space-outdoor.png',
     catalogueFilter: 'Furniture',
     itemCount: 'Verandah & Garden Teak',
   },
@@ -267,7 +267,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Solid wood credenzas & Piyestra / Kingstar melamine',
     description:
       'Hand-finished mahogany sideboards, TV consoles and durable Piyestra & Kingstar melamine cupboards for organized living.',
-    image: '/images/space-storage.webp',
+    image: '/images/space-storage.png',
     catalogueFilter: 'Melamine Furniture',
     itemCount: 'Wardrobes & Cabinets',
   },
@@ -278,7 +278,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Customised furniture, pantry cupboards & doors',
     description:
       'Share a photo or dimension with our Kengalle workshop team for bespoke wooden partitions, carved doors, pantry units and custom furniture.',
-    image: '/images/interior-custom.webp',
+    image: '/images/interior-custom.png',
     catalogueFilter: 'Furniture',
     itemCount: 'Bespoke Woodcraft',
   },
@@ -293,8 +293,8 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Crafted in Kengalle, Kandy, each solid timber piece reflects enduring Sri Lankan woodcarving heritage balanced with modern comfort.',
     timber: 'Kiln-Seasoned Sri Lankan Mahogany',
-    image: '/images/card-bedroom.webp',
-    accentImage: '/images/craft-detail.webp',
+    image: '/images/card-bedroom.png',
+    accentImage: '/images/craft-detail.png',
   },
   {
     id: 'modern-ceylon',
@@ -304,8 +304,8 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Pairing slender solid teak frames with hand-woven cane and breathable fabrics for contemporary Sri Lankan homes.',
     timber: 'Plantation Grade-A Teak & Cane',
-    image: '/images/space-dining.webp',
-    accentImage: '/images/product-accent-chair.webp',
+    image: '/images/space-dining.png',
+    accentImage: '/images/product-accent-chair.png',
   },
   {
     id: 'melamine-living',
@@ -315,8 +315,8 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Authorized selection of Piyestra and Kingstar melamine furniture designed for modern bedrooms, studies and compact living spaces.',
     timber: 'Piyestra & Kingstar Certified Melamine',
-    image: '/images/product-melamine-wardrobe.webp',
-    accentImage: '/images/space-storage.webp',
+    image: '/images/product-melamine-wardrobe.png',
+    accentImage: '/images/space-storage.png',
   },
   {
     id: 'contemporary-living',
@@ -326,8 +326,8 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Stylish, durable and affordable furniture crafted by Ivory Furnitures and Wood Workers to enhance everyday living.',
     timber: 'Seasoned Teak, Mahogany & Natural Linen',
-    image: '/images/card-living.webp',
-    accentImage: '/images/product-console.webp',
+    image: '/images/card-living.png',
+    accentImage: '/images/product-console.png',
   },
 ];
 
@@ -344,8 +344,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Kandyan Heritage Collection',
     price: 485000,
     isDemoPrice: true,
-    image: '/images/card-bedroom.webp',
-    gallery: ['/images/card-bedroom.webp', '/images/craft-detail.webp', '/images/craft-grain.webp'],
+    image: '/images/card-bedroom.png',
+    gallery: ['/images/card-bedroom.png', '/images/craft-detail.png', '/images/craft-grain.png'],
     shortDescription:
       'Complete master bedroom suite featuring a hand-carved mahogany king bed, twin bedside tables, wardrobe and dressing table.',
     description:
@@ -372,8 +372,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Contemporary Living Collection',
     price: 625000,
     isDemoPrice: true,
-    image: '/images/card-living.webp',
-    gallery: ['/images/card-living.webp', '/images/product-accent-chair.webp', '/images/craft-grain.webp'],
+    image: '/images/card-living.png',
+    gallery: ['/images/card-living.png', '/images/product-accent-chair.png', '/images/craft-grain.png'],
     shortDescription:
       'Grand 3+2+1 solid mahogany living room ensemble upholstered in breathable warm-ivory linen with carved timber coffee table.',
     description:
@@ -400,8 +400,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Modern Ceylon Collection',
     price: 385000,
     isDemoPrice: true,
-    image: '/images/space-dining.webp',
-    gallery: ['/images/space-dining.webp', '/images/craft-grain.webp', '/images/space-storage.webp'],
+    image: '/images/space-dining.png',
+    gallery: ['/images/space-dining.png', '/images/craft-grain.png', '/images/space-storage.png'],
     shortDescription:
       'Eight-seater solid teak dining table with beveled edges and eight ergonomically curved timber dining chairs.',
     description:
@@ -428,8 +428,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Kandyan Heritage Collection',
     price: 285000,
     isDemoPrice: true,
-    image: '/images/card-bedroom.webp',
-    gallery: ['/images/card-bedroom.webp', '/images/craft-hands.webp', '/images/craft-detail.webp'],
+    image: '/images/card-bedroom.png',
+    gallery: ['/images/card-bedroom.png', '/images/craft-hands.png', '/images/craft-detail.png'],
     shortDescription:
       'Statement solid mahogany king bed featuring a hand-carved Kandyan floral headboard and heavy-duty hardwood slat base.',
     description:
@@ -455,8 +455,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Contemporary Living Collection',
     price: 145000,
     isDemoPrice: true,
-    image: '/images/product-console.webp',
-    gallery: ['/images/product-console.webp', '/images/card-living.webp', '/images/craft-grain.webp'],
+    image: '/images/product-console.png',
+    gallery: ['/images/product-console.png', '/images/card-living.png', '/images/craft-grain.png'],
     shortDescription:
       'Low architectural teak media console with vertical slatted sliding doors, concealed cable channels and brass legs.',
     description:
@@ -482,8 +482,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Modern Ceylon Collection',
     price: 95000,
     isDemoPrice: true,
-    image: '/images/product-accent-chair.webp',
-    gallery: ['/images/product-accent-chair.webp', '/images/hotel-villa.webp', '/images/card-living.webp'],
+    image: '/images/product-accent-chair.png',
+    gallery: ['/images/product-accent-chair.png', '/images/hotel-villa.png', '/images/card-living.png'],
     shortDescription:
       'Sculpted solid teak lounge chair with hand-woven natural rattan cane side panels and warm-ivory linen cushions.',
     description:
@@ -512,11 +512,11 @@ export const PRODUCTS: Product[] = [
     collection: 'Piyestra & Kingstar Melamine',
     price: 88500,
     isDemoPrice: true,
-    image: '/images/product-melamine-wardrobe.webp',
+    image: '/images/product-melamine-wardrobe.png',
     gallery: [
-      '/images/product-melamine-wardrobe.webp',
-      '/images/space-storage.webp',
-      '/images/card-bedroom.webp',
+      '/images/product-melamine-wardrobe.png',
+      '/images/space-storage.png',
+      '/images/card-bedroom.png',
     ],
     shortDescription:
       'Spacious 3-door Piyestra melamine wardrobe with full-length hanging space, lockable shelving and modern two-tone finish.',
@@ -544,11 +544,11 @@ export const PRODUCTS: Product[] = [
     collection: 'Piyestra & Kingstar Melamine',
     price: 54000,
     isDemoPrice: true,
-    image: '/images/space-office.webp',
+    image: '/images/space-office.png',
     gallery: [
-      '/images/space-office.webp',
-      '/images/product-melamine-wardrobe.webp',
-      '/images/space-storage.webp',
+      '/images/space-office.png',
+      '/images/product-melamine-wardrobe.png',
+      '/images/space-storage.png',
     ],
     shortDescription:
       'Durable Kingstar melamine study and executive table featuring lockable 3-drawer pedestal and cable grommet.',
@@ -576,11 +576,11 @@ export const PRODUCTS: Product[] = [
     collection: 'Piyestra & Kingstar Melamine',
     price: 62500,
     isDemoPrice: true,
-    image: '/images/space-storage.webp',
+    image: '/images/space-storage.png',
     gallery: [
-      '/images/space-storage.webp',
-      '/images/product-melamine-wardrobe.webp',
-      '/images/product-console.webp',
+      '/images/space-storage.png',
+      '/images/product-melamine-wardrobe.png',
+      '/images/product-console.png',
     ],
     shortDescription:
       'Versatile Piyestra melamine sideboard & pantry cabinet with adjustable shelves and concealed soft-close doors.',
@@ -608,8 +608,8 @@ export const PRODUCTS: Product[] = [
     subCategory: 'Mattresses',
     price: 85000,
     isDemoPrice: true,
-    image: '/images/cat-mattress.webp',
-    gallery: ['/images/cat-mattress.webp', '/images/product-mattress-foam.webp', '/images/card-bedroom.webp'],
+    image: '/images/cat-mattress.png',
+    gallery: ['/images/cat-mattress.png', '/images/product-mattress-foam.png', '/images/card-bedroom.png'],
     shortDescription:
       'Firm spinal-alignment orthopedic mattress with high-density bonded support core and breathable cotton quilting.',
     description:
@@ -634,8 +634,8 @@ export const PRODUCTS: Product[] = [
     subCategory: 'Mattresses',
     price: 115000,
     isDemoPrice: true,
-    image: '/images/product-mattress-foam.webp',
-    gallery: ['/images/product-mattress-foam.webp', '/images/cat-mattress.webp', '/images/card-bedroom.webp'],
+    image: '/images/product-mattress-foam.png',
+    gallery: ['/images/product-mattress-foam.png', '/images/cat-mattress.png', '/images/card-bedroom.png'],
     shortDescription:
       'Multi-layer cooling gel memory foam mattress that contours gently to pressure points while maintaining cool airflow.',
     description:
@@ -663,10 +663,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Washing Machines',
     price: 60250,
     isDemoPrice: false,
-    image: '/images/product-washing-machine.webp',
+    image: '/images/product-washing-machine.png',
     gallery: [
-      '/images/product-washing-machine.webp',
-      '/images/cat-electrical.webp',
+      '/images/product-washing-machine.png',
+      '/images/cat-electrical.png',
     ],
     shortDescription:
       'Innovex 6.5Kg Dream Wash semi-automatic top-load twin-tub washing machine with rust-proof body and dual waterfall wash.',
@@ -694,10 +694,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Kitchen Appliances',
     price: 9290,
     isDemoPrice: false,
-    image: '/images/product-rice-cooker.webp',
+    image: '/images/product-rice-cooker.png',
     gallery: [
-      '/images/product-rice-cooker.webp',
-      '/images/cat-electrical.webp',
+      '/images/product-rice-cooker.png',
+      '/images/cat-electrical.png',
     ],
     shortDescription:
       'Innovex 1.8L electric rice cooker with transparent glass steamer lid, non-stick inner pot and automatic keep-warm function.',
@@ -725,10 +725,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Kitchen Appliances',
     price: 8090,
     isDemoPrice: false,
-    image: '/images/product-rice-cooker.webp',
+    image: '/images/product-rice-cooker.png',
     gallery: [
-      '/images/product-rice-cooker.webp',
-      '/images/cat-electrical.webp',
+      '/images/product-rice-cooker.png',
+      '/images/cat-electrical.png',
     ],
     shortDescription:
       'Compact 1.0L Innovex rice cooker with tempered glass lid, cool-touch handles and automatic keep-warm indicator.',
@@ -756,10 +756,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Kitchen Appliances',
     price: 8890,
     isDemoPrice: false,
-    image: '/images/product-rice-cooker.webp',
+    image: '/images/product-rice-cooker.png',
     gallery: [
-      '/images/product-rice-cooker.webp',
-      '/images/cat-electrical.webp',
+      '/images/product-rice-cooker.png',
+      '/images/cat-electrical.png',
     ],
     shortDescription:
       'Sleek matte-black Innovex 1.8L rice cooker with single-touch switch, glass lid and non-stick aluminum inner pan.',
@@ -787,10 +787,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Kitchen Appliances',
     price: 8190,
     isDemoPrice: false,
-    image: '/images/cat-electrical.webp',
+    image: '/images/cat-electrical.png',
     gallery: [
-      '/images/cat-electrical.webp',
-      '/images/product-rice-cooker.webp',
+      '/images/cat-electrical.png',
+      '/images/product-rice-cooker.png',
     ],
     shortDescription:
       'Versatile 1.5L Innovex rice cooker paired with a stainless steel upper steamer compartment for healthy daily cooking.',
@@ -818,10 +818,10 @@ export const PRODUCTS: Product[] = [
     electricalCategory: 'Home Appliances',
     price: 16500,
     isDemoPrice: true,
-    image: '/images/cat-electrical.webp',
+    image: '/images/cat-electrical.png',
     gallery: [
-      '/images/cat-electrical.webp',
-      '/images/product-rice-cooker.webp',
+      '/images/cat-electrical.png',
+      '/images/product-rice-cooker.png',
     ],
     shortDescription:
       'Everyday Innovex kitchen appliance pair featuring a high-torque glass-jar blender and rapid-boil stainless electric kettle.',
@@ -851,8 +851,8 @@ export const PRODUCTS: Product[] = [
     powerToolCategory: 'Cordless Tools',
     price: 28500,
     isDemoPrice: true,
-    image: '/images/tool-drill.webp',
-    gallery: ['/images/tool-drill.webp', '/images/cat-powertools.webp'],
+    image: '/images/tool-drill.png',
+    gallery: ['/images/tool-drill.png', '/images/cat-powertools.png'],
     shortDescription:
       'Humhon brushless 20V cordless drill/driver engineered for joinery, cabinetry installation and hardwood fastening.',
     description:
@@ -878,8 +878,8 @@ export const PRODUCTS: Product[] = [
     powerToolCategory: 'Sanding & Finishing',
     price: 24500,
     isDemoPrice: true,
-    image: '/images/tool-sander-saw.webp',
-    gallery: ['/images/tool-sander-saw.webp', '/images/cat-powertools.webp'],
+    image: '/images/tool-sander-saw.png',
+    gallery: ['/images/tool-sander-saw.png', '/images/cat-powertools.png'],
     shortDescription:
       'SMT random orbital wood sander with low-vibration grip and dust extraction for smooth furniture finishing.',
     description:
@@ -905,8 +905,8 @@ export const PRODUCTS: Product[] = [
     powerToolCategory: 'Cutting Tools',
     price: 42000,
     isDemoPrice: true,
-    image: '/images/tool-sander-saw.webp',
-    gallery: ['/images/tool-sander-saw.webp', '/images/cat-powertools.webp'],
+    image: '/images/tool-sander-saw.png',
+    gallery: ['/images/tool-sander-saw.png', '/images/cat-powertools.png'],
     shortDescription:
       'Wipro heavy-duty 185mm circular saw with bevel scale and fine-tooth carbide blade for clean hardwood cuts.',
     description:
@@ -932,8 +932,8 @@ export const PRODUCTS: Product[] = [
     powerToolCategory: 'Woodworking Tools',
     price: 38500,
     isDemoPrice: true,
-    image: '/images/cat-powertools.webp',
-    gallery: ['/images/cat-powertools.webp', '/images/tool-drill.webp'],
+    image: '/images/cat-powertools.png',
+    gallery: ['/images/cat-powertools.png', '/images/tool-drill.png'],
     shortDescription:
       'Humhon dual-base plunge woodworking router with micro-depth adjustment for moldings, fluting and mortises.',
     description:
@@ -959,8 +959,8 @@ export const PRODUCTS: Product[] = [
     powerToolCategory: 'Workshop Accessories',
     price: 18500,
     isDemoPrice: true,
-    image: '/images/tool-drill.webp',
-    gallery: ['/images/tool-drill.webp', '/images/craft-grain.webp'],
+    image: '/images/tool-drill.png',
+    gallery: ['/images/tool-drill.png', '/images/craft-grain.png'],
     shortDescription:
       'Curated 48-piece brad-point hardwood drill bit, countersink and fastening kit for furniture workshops.',
     description:
@@ -985,7 +985,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'A serene master suite anchored by solid seasoned hardwood',
     priceLabel: 'From Rs. 545,000',
     isDemoPrice: true,
-    image: '/images/card-bedroom.webp',
+    image: '/images/card-bedroom.png',
     description:
       'Thoughtfully proportioned for master bedrooms, uniting Ivory Furnitures craftsmanship with tailored sleep comfort.',
     includes: [
@@ -1005,7 +1005,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'Architectural seating and warm timber presence',
     priceLabel: 'From Rs. 695,000',
     isDemoPrice: true,
-    image: '/images/card-living.webp',
+    image: '/images/card-living.png',
     description:
       'A complete living hall composition designed around natural light, generous seating and timeless Sri Lankan joinery.',
     includes: [
@@ -1024,7 +1024,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'Crafted for generations of Sri Lankan hospitality',
     priceLabel: 'From Rs. 560,000',
     isDemoPrice: true,
-    image: '/images/space-dining.webp',
+    image: '/images/space-dining.png',
     description:
       'Pairs our signature solid teak eight-seater dining table with matching sideboard storage for effortless entertaining.',
     includes: [
@@ -1042,7 +1042,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'An effortless, cohesive beginning for your new home',
     priceLabel: 'From Rs. 1,180,000',
     isDemoPrice: true,
-    image: '/images/space-storage.webp',
+    image: '/images/space-storage.png',
     description:
       'Our signature Dewadda ensemble coordinating your master bedroom, living room, dining space and essential Innovex home appliances.',
     includes: [
@@ -1061,7 +1061,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     category: 'Complete House Furniture Packages',
     tagline: 'A unified furniture & appliance package across every room',
     priceLabel: 'Custom Quotation',
-    image: '/images/card-interior.webp',
+    image: '/images/card-interior.png',
     description:
       'Designed with homeowners to furnish multi-bedroom residences with consistent wood tones, Piyestra/Kingstar storage and Innovex appliances.',
     includes: [
@@ -1080,7 +1080,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     category: 'Luxury Villa & Hotel Packages',
     tagline: 'Commercial-grade heritage craft for Sri Lankan hospitality',
     priceLabel: 'Custom Project Quotation',
-    image: '/images/hotel-villa.webp',
+    image: '/images/hotel-villa.png',
     description:
       'End-to-end furniture manufacturing and timber interior execution for boutique hotels, hill-country bungalows and villas.',
     includes: [
@@ -1098,7 +1098,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     category: 'Custom Interior Packages',
     tagline: 'Walls, staircases, pantry cupboards and doors shaped in timber',
     priceLabel: 'Custom Quotation',
-    image: '/images/interior-custom.webp',
+    image: '/images/interior-custom.png',
     description:
       'Complete custom woodwork fabricated at our Malpana, Kengalle workshop and installed with precision.',
     includes: [
@@ -1118,8 +1118,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Kandy Residence Living Hall',
     location: 'Kengalle, Kandy — Private Residence',
     category: 'Living Rooms',
-    image: '/images/card-living.webp',
-    gallery: ['/images/card-living.webp', '/images/product-accent-chair.webp', '/images/product-console.webp'],
+    image: '/images/card-living.png',
+    gallery: ['/images/card-living.png', '/images/product-accent-chair.png', '/images/product-console.png'],
     aspect: 'wide',
     framed: true,
     description:
@@ -1131,8 +1131,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Kandyan Heritage Master Suite',
     location: 'Kandy — Hill Country Home',
     category: 'Bedrooms',
-    image: '/images/card-bedroom.webp',
-    gallery: ['/images/card-bedroom.webp', '/images/craft-detail.webp', '/images/product-melamine-wardrobe.webp'],
+    image: '/images/card-bedroom.png',
+    gallery: ['/images/card-bedroom.png', '/images/craft-detail.png', '/images/product-melamine-wardrobe.png'],
     aspect: 'tall',
     description:
       'Hand-carved solid mahogany king bed and bespoke bedside cabinetry crafted by Ivory Furnitures and Wood Workers.',
@@ -1143,8 +1143,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Fluted Teak Staircase & Atrium',
     location: 'Central Province — Architectural Residence',
     category: 'Custom Interiors',
-    image: '/images/card-interior.webp',
-    gallery: ['/images/card-interior.webp', '/images/interior-custom.webp', '/images/craft-grain.webp'],
+    image: '/images/card-interior.png',
+    gallery: ['/images/card-interior.png', '/images/interior-custom.png', '/images/craft-grain.png'],
     aspect: 'tall',
     framed: true,
     description:
@@ -1156,8 +1156,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Eight-Seater Modern Ceylon Dining',
     location: 'Kandy — Family Residence',
     category: 'Dining Rooms',
-    image: '/images/space-dining.webp',
-    gallery: ['/images/space-dining.webp', '/images/space-storage.webp', '/images/craft-grain.webp'],
+    image: '/images/space-dining.png',
+    gallery: ['/images/space-dining.png', '/images/space-storage.png', '/images/craft-grain.png'],
     aspect: 'square',
     description:
       'Wide-plank teak dining table with gently curved chairs designed for long family gatherings.',
@@ -1168,8 +1168,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Carved Entrance Doors & Pantry',
     location: 'Malpana — Custom Woodwork',
     category: 'Custom Interiors',
-    image: '/images/interior-custom.webp',
-    gallery: ['/images/interior-custom.webp', '/images/card-interior.webp', '/images/craft-hands.webp'],
+    image: '/images/interior-custom.png',
+    gallery: ['/images/interior-custom.png', '/images/card-interior.png', '/images/craft-hands.png'],
     aspect: 'wide',
     description:
       'Bespoke carved mahogany double entrance doors, decorative timber screen partition and custom pantry cabinetry.',
@@ -1180,8 +1180,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Hill-Country Villa Verandah',
     location: 'Central Highlands — Hospitality Project',
     category: 'Hotels & Villas',
-    image: '/images/hotel-villa.webp',
-    gallery: ['/images/hotel-villa.webp', '/images/space-outdoor.webp', '/images/product-accent-chair.webp'],
+    image: '/images/hotel-villa.png',
+    gallery: ['/images/hotel-villa.png', '/images/space-outdoor.png', '/images/product-accent-chair.png'],
     aspect: 'square',
     framed: true,
     description:
@@ -1193,8 +1193,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Ivory Furnitures Artisan Relief Carving',
     location: 'Malpana, Kengalle — Workshop',
     category: 'Heritage Furniture',
-    image: '/images/craft-detail.webp',
-    gallery: ['/images/craft-detail.webp', '/images/craft-hands.webp', '/images/craft-grain.webp'],
+    image: '/images/craft-detail.png',
+    gallery: ['/images/craft-detail.png', '/images/craft-hands.png', '/images/craft-grain.png'],
     aspect: 'square',
     description:
       'Close study of traditional palapethi lotus petals and flowing foliage hand-carved into aged hardwood.',
@@ -1205,8 +1205,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Executive Private Study & Melamine Storage',
     location: 'Kandy — Home Office',
     category: 'Heritage Furniture',
-    image: '/images/space-office.webp',
-    gallery: ['/images/space-office.webp', '/images/product-melamine-wardrobe.webp', '/images/space-storage.webp'],
+    image: '/images/space-office.png',
+    gallery: ['/images/space-office.png', '/images/product-melamine-wardrobe.png', '/images/space-storage.png'],
     aspect: 'tall',
     description:
       'Custom solid mahogany executive desk paired with sleek storage shelving.',
@@ -1217,8 +1217,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Tropical Courtyard Teak Lounge',
     location: 'Kengalle — Garden Villa',
     category: 'Hotels & Villas',
-    image: '/images/space-outdoor.webp',
-    gallery: ['/images/space-outdoor.webp', '/images/hotel-villa.webp', '/images/card-living.webp'],
+    image: '/images/space-outdoor.png',
+    gallery: ['/images/space-outdoor.png', '/images/hotel-villa.png', '/images/card-living.png'],
     aspect: 'wide',
     description:
       'Sunlit outdoor verandah ensemble crafted from high-oil solid teak and weather-resistant cushions.',

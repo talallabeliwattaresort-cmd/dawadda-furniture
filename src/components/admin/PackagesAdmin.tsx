@@ -20,7 +20,7 @@ const createEmptyPackage = (): RoomPackage => ({
   category: 'Complete Bedroom Packages',
   tagline: '',
   priceLabel: 'Custom Quotation',
-  image: '/images/hero-bedroom.webp',
+  image: '/images/hero-bedroom.png',
   description: '',
   includes: ['King size solid wood bed', 'Two bedside tables'],
   recommendedTimber: ['Seasoned Mahogany', 'Grade-A Teak'],

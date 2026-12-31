@@ -214,8 +214,8 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     const urls: string[] = [
       ...content.siteText.mainCategories.map((c) => c.image),
-      '/images/craft-hands.webp',
-      '/images/craft-detail.webp',
+      '/images/craft-hands.png',
+      '/images/craft-detail.png',
       ...content.siteText.spaces.slice(0, 4).map((s) => s.image),
       ...content.siteText.collections.flatMap((c) => [c.image, c.accentImage]),
       ...signatureProducts.map((p) => p.image),
@@ -359,7 +359,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-4">
               <div className="aspect-[4/3] overflow-hidden img-stage bg-[#F2EADF] border border-[#D4AF37]/35">
                 <img
-                  src="/images/craft-hands.webp"
+                  src="/images/craft-hands.png"
                   alt="Ivory Furnitures and Wood Workers leadership and craftsmanship"
                   width={570}
                   height={760}
@@ -421,7 +421,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="aspect-[16/10] overflow-hidden img-stage bg-[#F2EADF] border border-[#D4AF37]/45">
                 <img
-                  src="/images/craft-detail.webp"
+                  src="/images/craft-detail.png"
                   alt="Ivory Furnitures woodworking heritage"
                   width={760}
                   height={570}

@@ -18,7 +18,7 @@ const createEmptyGalleryItem = (): GalleryProject => ({
   title: '',
   location: 'Colombo — Private Residence',
   category: 'Living Rooms',
-  image: '/images/hero-living.webp',
+  image: '/images/hero-living.png',
   aspect: 'wide',
   framed: false,
   description: '',

@@ -163,7 +163,7 @@ export const DEFAULT_SITE_CONTENT: FullSiteContent = {
       headingLine2: 'MADE TO YOUR VISION.',
       description:
         'Beyond our showroom range, Ivory Furnitures and Wood Workers manufactures customised furniture and woodwork orders at our Malpana, Kengalle workshop — send us a photo and your requirements to receive a tailored quotation.',
-      image: '/images/interior-custom.webp',
+      image: '/images/interior-custom.png',
       capabilities: [
         'Customised Furniture Orders',
         'Solid Wood Beds & Wardrobes',
@@ -184,9 +184,9 @@ export const DEFAULT_SITE_CONTENT: FullSiteContent = {
         'From hand-selected Sri Lankan mahogany and teak to precision finishing in our Malpana workshop, our woodworkers combine traditional Kandyan craftsmanship with everyday durability.',
       quote:
         '“Stylish, durable and affordable furniture crafted to enhance everyday living.”',
-      handsImage: '/images/craft-hands.webp',
-      detailImage: '/images/craft-detail.webp',
-      grainImage: '/images/craft-grain.webp',
+      handsImage: '/images/craft-hands.png',
+      detailImage: '/images/craft-detail.png',
+      grainImage: '/images/craft-grain.png',
     },
     about: {
       sinhala: 'අපේ උරුමය. අපේ නිර්මාණය.',
@@ -197,7 +197,7 @@ export const DEFAULT_SITE_CONTENT: FullSiteContent = {
         'Dewadda by Ivory Furnitures and Wood Workers operates both a dedicated woodworking workshop (No: 67, Ahaspokuna Mawatha, Malpana, Kengalle) and a welcoming showroom (No: 34, 11th Milepost, Malpana, Kengalle), serving families and businesses across Kandy and Sri Lanka.',
       storyParagraph2:
         'We offer all types of solid wooden furniture, customised made-to-order manufacturing, Piyestra & Kingstar melamine furniture, Innovex electrical & home appliances, and Humhon, SMT & Wipro power tools — with Visa and Mastercard payments accepted.',
-      heroImage: '/images/hero-living.webp',
+      heroImage: '/images/card-living.png',
       philosophyTitle: 'Our Vision',
       philosophyBody:
         'To be a trusted leader in furniture solutions, recognised for quality, innovation and customer satisfaction.',
@@ -265,11 +265,11 @@ function mergeSiteText(partial?: Partial<SiteTextData>): SiteTextData {
 
 function upgradeImagePaths<T>(value: T): T {
   if (typeof value === 'string') {
-    return (
-      value.startsWith('/images/') && value.endsWith('.jpg')
-        ? `${value.slice(0, -4)}.webp`
-        : value
-    ) as unknown as T;
+    if (value.startsWith('/images/')) {
+      if (value.endsWith('.jpg')) return `${value.slice(0, -4)}.png` as unknown as T;
+      if (value.endsWith('.webp')) return `${value.slice(0, -5)}.png` as unknown as T;
+    }
+    return value;
   }
   if (Array.isArray(value)) {
     return value.map(upgradeImagePaths) as unknown as T;

@@ -22,7 +22,7 @@ export const KadallaLogo: React.FC<LogoProps> = React.memo(({ light = false, cla
         }`}
       >
         <img
-          src="/images/dewadda-logo-cropped.webp"
+          src="/images/dewadda-logo-cropped.png"
           alt="Dewadda by Ivory Furniture"
           width={196}
           height={36}
