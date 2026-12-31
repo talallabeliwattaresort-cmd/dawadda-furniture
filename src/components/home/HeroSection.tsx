@@ -22,8 +22,8 @@ export const HeroSection: React.FC = () => {
   const slide = slides[activeSlide] ?? slides[0];
 
   return (
-    <section className="relative flex flex-col w-full bg-[#5A0C10]">
-      <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden bg-[#5A0C10]">
+    <section className="relative flex flex-col w-full bg-[#1C1816]">
+      <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden bg-[#1C1816]">
         {/* Pure GPU-Composited Opacity Crossfade */}
         <div className="absolute inset-0">
           {slides.map((s, idx) => (
@@ -41,13 +41,13 @@ export const HeroSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Royal Perahera Crimson Gradient Scrim */}
+        {/* Clean Neutral Editorial Gradient for Crisp Photography & Text Contrast */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#5A0C10]/90 via-[#8E161A]/55 to-[#5A0C10]/20"
+          className="absolute inset-0 bg-gradient-to-r from-[#181412]/72 via-[#181412]/28 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#5A0C10]/75 via-transparent to-[#5A0C10]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[#181412]/55 via-transparent to-[#181412]/25"
           aria-hidden="true"
         />
 

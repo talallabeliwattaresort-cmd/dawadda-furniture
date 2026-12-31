@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Upload } from 'lucide-react';
 import { KandyanCornerOrnament } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
 
@@ -9,10 +9,11 @@ export const CustomInteriorsShowcase: React.FC = () => {
   const data = content.siteText.customInteriors;
 
   return (
-    <section className="relative bg-[#FFFFFF] py-16 sm:py-24 overflow-hidden cv-auto">
-      <div className="mx-auto max-w-[1440px] px-0 sm:px-6 lg:px-10">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-8 aspect-[16/10] lg:aspect-[16/11] overflow-hidden bg-[#25211F]">
+    <section className="relative bg-[#FAF8F3] py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-0">
+          {/* Architectural Photograph: columns 1–7 on row 1 */}
+          <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 aspect-[16/10] lg:aspect-[16/11] overflow-hidden rounded-sm bg-[#25211F] border border-[#D4AF37]/30 shadow-[0_14px_34px_rgba(37,33,31,0.12)]">
             <img
               src={data.image}
               alt="Custom Sri Lankan wooden interiors — carved doors, timber partitions and pantry cabinetry"
@@ -22,41 +23,43 @@ export const CustomInteriorsShowcase: React.FC = () => {
             />
           </div>
 
-          <div className="relative z-10 lg:col-span-5 lg:-ml-24 mx-5 sm:mx-8 lg:mx-0 -mt-14 lg:mt-0 bg-[#F2EADF] p-8 sm:p-12 lg:p-14 border border-[#B28B68]/30 shadow-[0_18px_40px_rgba(37,33,31,0.08)]">
+          {/* Editorial Content Card: columns 7–12 on the exact same row (zero wrapping, zero overflow) */}
+          <div className="relative z-10 lg:col-start-7 lg:col-end-13 lg:row-start-1 mx-3 sm:mx-6 lg:mx-0 -mt-10 sm:-mt-14 lg:mt-0 bg-[#FFFFFF] p-7 sm:p-10 lg:p-12 border border-[#D4AF37]/45 border-t-4 border-t-[#8E161A] shadow-[0_18px_42px_rgba(90,12,16,0.1)]">
             <KandyanCornerOrnament
-              color="#75472F"
+              color="#8E161A"
               flipX
-              className="pointer-events-none absolute top-4 right-4 w-16 opacity-35"
+              className="pointer-events-none absolute top-3 right-3 w-14 opacity-25"
             />
 
-            <p className="label-editorial text-[#B91C20] mb-3">{data.eyebrow}</p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#25211F] leading-[1.08] tracking-[0.02em]">
+            <p className="label-editorial text-[#B91C20] mb-2.5">{data.eyebrow}</p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-[#25211F] leading-[1.08] tracking-[0.02em]">
               {data.headingLine1}
               <br />
               <span className="italic text-[#8E161A]">{data.headingLine2}</span>
             </h2>
 
-            <p className="text-sm text-[#25211F]/80 leading-relaxed mt-5">
+            <p className="text-sm text-[#25211F]/80 leading-relaxed mt-4">
               {data.description}
             </p>
 
-            <div className="mt-6 pt-6 border-t border-[#B28B68]/30 grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
+            <div className="mt-6 pt-5 border-t border-[#D4AF37]/30 grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4">
               {data.capabilities.map((cap) => (
                 <span
                   key={cap}
-                  className="text-xs text-[#8E161A] flex items-center gap-2"
+                  className="text-xs text-[#8E161A] font-medium flex items-center gap-2"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#B49361] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
                   {cap}
                 </span>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               <Link
                 to="/workshop"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors"
               >
+                <Upload className="w-3.5 h-3.5" />
                 {data.ctaLabel}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>

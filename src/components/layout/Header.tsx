@@ -81,7 +81,7 @@ export const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
           isTransparent
-            ? 'bg-gradient-to-b from-[#5A0C10]/85 via-[#7A1115]/45 to-transparent py-4'
+            ? 'bg-gradient-to-b from-[#181412]/60 via-[#181412]/20 to-transparent py-4'
             : 'bg-[#8E161A] py-3 shadow-[0_6px_24px_rgba(90,12,16,0.28)] border-b border-[#D4AF37]/45'
         }`}
       >
