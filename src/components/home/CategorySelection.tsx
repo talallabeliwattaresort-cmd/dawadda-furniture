@@ -16,10 +16,10 @@ export const CategorySelection: React.FC = () => {
         {/* Editorial Intro */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 sm:mb-20">
           <div className="max-w-xl">
-            <p className="label-editorial text-[#852E2A] mb-3">Our Core Divisions</p>
+            <p className="label-editorial text-[#B91C20] mb-3">Our Core Divisions</p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
               Three Worlds of{' '}
-              <span className="italic text-[#4B211A]">Home &amp; Craft</span>
+              <span className="italic text-[#8E161A]">Home &amp; Craft</span>
             </h2>
           </div>
           <p className="text-sm text-[#75472F] max-w-md leading-relaxed">
@@ -36,7 +36,7 @@ export const CategorySelection: React.FC = () => {
             >
               <Link to={cat.link} className="group block">
                 {/* Kandyan Arch Image Mask */}
-                <div className="relative aspect-[3/4] overflow-hidden kandyan-arch bg-[#F2EADF] shadow-[0_14px_32px_rgba(75,33,26,0.08)]">
+                <div className="relative aspect-[3/4] overflow-hidden kandyan-arch bg-[#F2EADF] shadow-[0_14px_32px_rgba(142,22,26,0.08)]">
                   <img
                     src={cat.image}
                     alt={cat.title}
@@ -62,7 +62,7 @@ export const CategorySelection: React.FC = () => {
                         {cat.title}
                       </h3>
                     </div>
-                    <span className="w-10 h-10 rounded-full border border-[#FAF8F3]/45 flex items-center justify-center group-hover:bg-[#FAF8F3] group-hover:text-[#4B211A] transition-all duration-400">
+                    <span className="w-10 h-10 rounded-full border border-[#FAF8F3]/45 flex items-center justify-center group-hover:bg-[#FAF8F3] group-hover:text-[#8E161A] transition-all duration-400">
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
@@ -70,7 +70,7 @@ export const CategorySelection: React.FC = () => {
 
                 {/* Below-arch Editorial Description */}
                 <div className="mt-5 px-2">
-                  <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.22em] text-[#852E2A] mb-2">
+                  <div className="flex items-center justify-between text-[0.65rem] uppercase tracking-[0.22em] text-[#B91C20] mb-2">
                     <span>0{index + 1}</span>
                     <span>{cat.count}</span>
                   </div>

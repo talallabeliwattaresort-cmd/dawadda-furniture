@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useSiteContent } from '../context/SiteContentContext';
-import { LiyawelaDivider } from '../components/kandyan/KandyanArtwork';
+import { PeraheraPageBanner } from '../components/kandyan/PeraheraPageBanner';
 import { PaymentBadges } from '../components/common/PaymentBadges';
 
 type EnquiryType = 'general' | 'furniture' | 'electrical' | 'tools';
@@ -78,29 +78,20 @@ export const ContactPage: React.FC = () => {
   }${woodOrScope ? `\nItem / Brand: ${woodOrScope}` : ''}\nMessage: ${message}`;
 
   return (
-    <div className="bg-[#FAF8F3] pt-28 sm:pt-36 pb-24 min-h-screen">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <p className="font-sinhala text-xs text-[#852E2A] mb-2">
-            අප හා සම්බන්ධ වන්න — මල්පන, කෙංගල්ල
-          </p>
-          <p className="label-editorial text-[#75472F] mb-3">
-            Showroom, Workshop &amp; Enquiries
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl text-[#25211F] leading-[1.06]">
-            Contact{' '}
-            <span className="italic text-[#4B211A]">Ivory Furnitures</span>
-          </h1>
-          <p className="text-sm text-[#75472F] mt-4 leading-relaxed max-w-2xl">
-            Visit our showroom or woodworking workshop in Malpana, Kengalle, message us directly on WhatsApp, or send your product inquiry below.
-          </p>
-        </div>
+    <div className="bg-[#FAF8F3] pb-24 min-h-screen">
+      <PeraheraPageBanner
+        sinhala="අප හා සම්බන්ධ වන්න — මල්පන, කෙංගල්ල"
+        eyebrow="Showroom, Workshop & Enquiries"
+        titleStart="Contact"
+        titleItalic="Ivory Furnitures"
+        subtitle="Visit our showroom or woodworking workshop in Malpana, Kengalle, message us directly on WhatsApp, or send your product inquiry below."
+        rightSlot={<PaymentBadges light compact />}
+      />
 
-        <LiyawelaDivider animate={false} className="my-10" />
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-12">
 
         {/* Custom Workshop Order & WhatsApp Banner */}
-        <div className="mb-14 bg-[#4B211A] text-[#FAF8F3] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mb-14 bg-[#8E161A] text-[#FAF8F3] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="label-editorial text-[#B49361] mb-2">
               Customised Manufacturing &amp; Direct Support
@@ -147,8 +138,8 @@ export const ContactPage: React.FC = () => {
                   }}
                   className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                     activeTab === tab.id
-                      ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                      : 'border-[#B28B68]/30 bg-[#FAF8F3] text-[#25211F]/80 hover:border-[#4B211A]'
+                      ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                      : 'border-[#B28B68]/30 bg-[#FAF8F3] text-[#25211F]/80 hover:border-[#8E161A]'
                   }`}
                 >
                   {tab.label}
@@ -165,7 +156,7 @@ export const ContactPage: React.FC = () => {
 
             {submitted ? (
               <div className="bg-[#FAF8F3] border border-[#B49361] p-8 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-[#4B211A] text-[#FAF8F3] flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-[#8E161A] text-[#FAF8F3] flex items-center justify-center mx-auto">
                   <Check className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-3xl text-[#25211F]">
@@ -173,7 +164,7 @@ export const ContactPage: React.FC = () => {
                 </h3>
                 <p className="text-sm text-[#75472F] max-w-md mx-auto leading-relaxed">
                   Your {currentTab.label.toLowerCase()} from{' '}
-                  <strong className="text-[#4B211A]">{name || 'Guest'}</strong> is ready. Send it immediately via WhatsApp or Email for the quickest response from our showroom team.
+                  <strong className="text-[#8E161A]">{name || 'Guest'}</strong> is ready. Send it immediately via WhatsApp or Email for the quickest response from our showroom team.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <a
@@ -191,7 +182,7 @@ export const ContactPage: React.FC = () => {
                     href={`mailto:${contact.email}?subject=${encodeURIComponent(
                       `${currentTab.label} — ${name}`
                     )}&body=${encodeURIComponent(whatsappSummary)}`}
-                    className="px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.18em] hover:bg-[#852E2A]"
+                    className="px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.18em] hover:bg-[#B91C20]"
                   >
                     Send via Email
                   </a>
@@ -201,7 +192,7 @@ export const ContactPage: React.FC = () => {
                       setSubmitted(false);
                       setMessage('');
                     }}
-                    className="px-5 py-2.5 border border-[#4B211A] text-[#4B211A] text-[0.7rem] uppercase tracking-[0.18em] cursor-pointer"
+                    className="px-5 py-2.5 border border-[#8E161A] text-[#8E161A] text-[0.7rem] uppercase tracking-[0.18em] cursor-pointer"
                   >
                     New Message
                   </button>
@@ -211,7 +202,7 @@ export const ContactPage: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Full Name *
                     </label>
                     <input
@@ -220,11 +211,11 @@ export const ContactPage: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Telephone / WhatsApp *
                     </label>
                     <input
@@ -233,14 +224,14 @@ export const ContactPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+94 7X XXX XXXX"
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Email Address
                     </label>
                     <input
@@ -248,11 +239,11 @@ export const ContactPage: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       {activeTab === 'tools'
                         ? 'Power Tool Brand / Model (Humhon / SMT / Wipro)'
                         : activeTab === 'electrical'
@@ -270,13 +261,13 @@ export const ContactPage: React.FC = () => {
                             ? 'e.g., Innovex Rice Cooker IRC1810, Washing Machine'
                             : 'e.g., Mahogany Bed, Piyestra Wardrobe'
                       }
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                     Project Details / Message *
                   </label>
                   <textarea
@@ -285,13 +276,13 @@ export const ContactPage: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share the product, quantity, custom dimensions or delivery location..."
-                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/30 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#4B211A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#8E161A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors cursor-pointer"
                 >
                   Send Enquiry <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -303,7 +294,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-[#F2EADF] border border-[#B28B68]/30 p-7 sm:p-9 space-y-6">
               <div>
-                <p className="label-editorial text-[#852E2A] mb-1">
+                <p className="label-editorial text-[#B91C20] mb-1">
                   Ivory Furnitures and Wood Workers
                 </p>
                 <h2 className="font-serif text-3xl text-[#25211F]">
@@ -313,9 +304,9 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-4 text-xs sm:text-sm text-[#25211F]/85">
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Showroom</p>
+                    <p className="font-medium text-[#8E161A]">Showroom</p>
                     <p className="text-[#75472F] mt-0.5 leading-relaxed">
                       {contact.showroomAddress}
                     </p>
@@ -323,9 +314,9 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Workshop</p>
+                    <p className="font-medium text-[#8E161A]">Workshop</p>
                     <p className="text-[#75472F] mt-0.5 leading-relaxed">
                       {contact.workshopAddress}
                     </p>
@@ -333,15 +324,15 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Phone className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <Phone className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Telephone</p>
+                    <p className="font-medium text-[#8E161A]">Telephone</p>
                     <div className="text-[#75472F] mt-0.5 space-y-0.5">
                       {contact.phones.map((num) => (
                         <a
                           key={num}
                           href={`tel:${num.replace(/\s+/g, '')}`}
-                          className="block hover:text-[#4B211A]"
+                          className="block hover:text-[#8E161A]"
                         >
                           {num}
                         </a>
@@ -351,12 +342,12 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Email</p>
+                    <p className="font-medium text-[#8E161A]">Email</p>
                     <a
                       href={`mailto:${contact.email}`}
-                      className="text-[#75472F] hover:text-[#4B211A] mt-0.5 block"
+                      className="text-[#75472F] hover:text-[#8E161A] mt-0.5 block"
                     >
                       {contact.email}
                     </a>
@@ -364,9 +355,9 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <ShieldCheck className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Business Registrations</p>
+                    <p className="font-medium text-[#8E161A]">Business Registrations</p>
                     {contact.regNumbers.map((reg) => (
                       <p key={reg} className="text-[#75472F] mt-0.5 text-xs">
                         Reg. No: {reg}
@@ -379,9 +370,9 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="w-4 h-4 text-[#852E2A] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#B91C20] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-[#4B211A]">Opening Hours</p>
+                    <p className="font-medium text-[#8E161A]">Opening Hours</p>
                     {contact.hours.map((h) => (
                       <p key={h.days} className="text-[#75472F] mt-0.5 text-xs">
                         {h.days}: {h.time}
@@ -420,7 +411,7 @@ export const ContactPage: React.FC = () => {
                   href={contact.googleProfileUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.18em] hover:bg-[#852E2A] transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.18em] hover:bg-[#B91C20] transition-colors"
                 >
                   Open Google Profile <ExternalLink className="w-3.5 h-3.5" />
                 </a>

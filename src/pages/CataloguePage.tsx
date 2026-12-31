@@ -9,7 +9,7 @@ import {
 } from '../data/kadallaData';
 import { useSiteContent } from '../context/SiteContentContext';
 import { ProductCard } from '../components/products/ProductCard';
-import { LiyawelaDivider } from '../components/kandyan/KandyanArtwork';
+import { PeraheraPageBanner } from '../components/kandyan/PeraheraPageBanner';
 import { PaymentBadges } from '../components/common/PaymentBadges';
 
 type PresetDivision = 'furniture' | 'electrical' | 'power-tools';
@@ -280,61 +280,51 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
         : ALL_TABS;
 
   return (
-    <div className="bg-[#FAF8F3] pt-24 sm:pt-32 pb-24 min-h-screen">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
-        {/* Breadcrumb Trail (matching screenshot 1) */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-[#75472F] mb-6"
-        >
-          <Link to="/" className="inline-flex items-center gap-1 hover:text-[#4B211A]">
-            <Home className="w-3.5 h-3.5" />
-            Home
-          </Link>
-          <span>&gt;</span>
-          <span className="text-[#852E2A] font-medium">{meta.breadcrumb}</span>
-          {activeTab !== 'All Products' &&
-            activeTab !== 'Furniture' &&
-            activeTab !== 'Electrical & Home Appliances' &&
-            activeTab !== 'Power Tools' && (
+    <div className="bg-[#FAF8F3] pb-24 min-h-screen">
+      <PeraheraPageBanner
+        breadcrumb={
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs text-[#F6E4B8]/85"
+          >
+            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#FFFFFF]">
+              <Home className="w-3.5 h-3.5" />
+              Home
+            </Link>
+            <span>&gt;</span>
+            <span className="text-[#D4AF37] font-medium">{meta.breadcrumb}</span>
+            {activeTab !== 'All Products' &&
+              activeTab !== 'Furniture' &&
+              activeTab !== 'Electrical & Home Appliances' &&
+              activeTab !== 'Power Tools' && (
+                <>
+                  <span>&gt;</span>
+                  <span className="text-[#FFFFFF]">{activeTab}</span>
+                </>
+              )}
+            {activeElectricalSub !== 'All Appliances' && (
               <>
                 <span>&gt;</span>
-                <span className="text-[#25211F]">{activeTab}</span>
+                <span className="text-[#FFFFFF]">{activeElectricalSub}</span>
               </>
             )}
-          {activeElectricalSub !== 'All Appliances' && (
-            <>
-              <span>&gt;</span>
-              <span className="text-[#25211F]">{activeElectricalSub}</span>
-            </>
-          )}
-          {activeToolSub !== 'All Tools' && (
-            <>
-              <span>&gt;</span>
-              <span className="text-[#25211F]">{activeToolSub}</span>
-            </>
-          )}
-        </nav>
+            {activeToolSub !== 'All Tools' && (
+              <>
+                <span>&gt;</span>
+                <span className="text-[#FFFFFF]">{activeToolSub}</span>
+              </>
+            )}
+          </nav>
+        }
+        sinhala={meta.sinhala}
+        eyebrow={meta.eyebrow}
+        titleStart={meta.headingStart}
+        titleItalic={meta.headingItalic}
+        subtitle={meta.subtitle}
+        rightSlot={<PaymentBadges light compact />}
+      />
 
-        {/* Page Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <p className="font-sinhala text-xs text-[#852E2A] mb-2">{meta.sinhala}</p>
-            <p className="label-editorial text-[#75472F] mb-2">{meta.eyebrow}</p>
-            <h1 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.08]">
-              {meta.headingStart}{' '}
-              <span className="italic text-[#4B211A]">{meta.headingItalic}</span>
-            </h1>
-            <p className="text-xs sm:text-sm text-[#75472F] mt-3 leading-relaxed max-w-2xl">
-              {meta.subtitle}
-            </p>
-          </div>
-          <div className="shrink-0">
-            <PaymentBadges compact />
-          </div>
-        </div>
-
-        <LiyawelaDivider animate={false} className="my-8" />
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12 pt-10">
 
         {/* Category Tabs (when on Furniture or All Catalogue) */}
         {visibleTabs && (
@@ -354,8 +344,8 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
                   onClick={() => handleTabChange(tab)}
                   className={`shrink-0 px-4 py-2 text-[0.68rem] uppercase tracking-[0.18em] transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#4B211A] text-[#FAF8F3]'
-                      : 'bg-transparent text-[#25211F]/75 hover:bg-[#F2EADF] hover:text-[#4B211A]'
+                      ? 'bg-[#8E161A] text-[#FAF8F3]'
+                      : 'bg-transparent text-[#25211F]/75 hover:bg-[#F2EADF] hover:text-[#8E161A]'
                   }`}
                 >
                   {tab === 'Furniture' && presetDivision === 'furniture'
@@ -371,7 +361,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
         {activeTab === 'Electrical & Home Appliances' && (
           <div className="mt-4 p-4 sm:p-5 bg-[#FFFFFF] border border-[#B28B68]/25">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-              <p className="label-editorial text-[#4B211A]">
+              <p className="label-editorial text-[#8E161A]">
                 Innovex Electrical &amp; Home Appliances
               </p>
               <span className="text-xs text-[#75472F]">
@@ -386,8 +376,8 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
                   onClick={() => setActiveElectricalSub(sub)}
                   className={`px-3.5 py-1.5 text-[0.68rem] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                     activeElectricalSub === sub
-                      ? 'border-[#852E2A] bg-[#852E2A] text-[#FAF8F3]'
-                      : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#4B211A]'
+                      ? 'border-[#B91C20] bg-[#B91C20] text-[#FAF8F3]'
+                      : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#8E161A]'
                   }`}
                 >
                   {sub}
@@ -401,7 +391,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
         {activeTab === 'Power Tools' && (
           <div className="mt-4 p-4 sm:p-5 bg-[#FFFFFF] border border-[#B28B68]/25">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-              <p className="label-editorial text-[#4B211A]">
+              <p className="label-editorial text-[#8E161A]">
                 Humhon, SMT &amp; Wipro Power Tools — Filter by Discipline
               </p>
               <span className="text-xs text-[#75472F]">
@@ -416,8 +406,8 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
                   onClick={() => setActiveToolSub(sub)}
                   className={`px-3.5 py-1.5 text-[0.68rem] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                     activeToolSub === sub
-                      ? 'border-[#852E2A] bg-[#852E2A] text-[#FAF8F3]'
-                      : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#4B211A]'
+                      ? 'border-[#B91C20] bg-[#B91C20] text-[#FAF8F3]'
+                      : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#8E161A]'
                   }`}
                 >
                   {sub}
@@ -440,8 +430,8 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
                 onClick={() => setActiveBrand(brand)}
                 className={`px-3 py-1 text-[0.68rem] uppercase tracking-[0.14em] rounded-full border transition-colors cursor-pointer ${
                   activeBrand === brand
-                    ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                    : 'border-[#B28B68]/35 bg-[#FFFFFF] text-[#25211F] hover:border-[#4B211A]'
+                    ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                    : 'border-[#B28B68]/35 bg-[#FFFFFF] text-[#25211F] hover:border-[#8E161A]'
                 }`}
               >
                 {brand}
@@ -463,14 +453,14 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by item name, brand, SKU, or material..."
               aria-label="Search products"
-              className="w-full bg-[#FFFFFF] border border-[#B28B68]/30 pl-10 pr-9 py-2.5 text-xs text-[#25211F] placeholder:text-[#75472F]/60 focus:outline-none focus:border-[#4B211A]"
+              className="w-full bg-[#FFFFFF] border border-[#B28B68]/30 pl-10 pr-9 py-2.5 text-xs text-[#25211F] placeholder:text-[#75472F]/60 focus:outline-none focus:border-[#8E161A]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#75472F] hover:text-[#8E161A] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -480,7 +470,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FFFFFF] border border-[#B28B68]/35 text-xs uppercase tracking-[0.18em] text-[#4B211A]"
+            className="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FFFFFF] border border-[#B28B68]/35 text-xs uppercase tracking-[0.18em] text-[#8E161A]"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             {mobileFiltersOpen ? 'Hide Filters' : 'Price & Sort Filters'}
@@ -495,7 +485,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
               aria-label="Filter by price range"
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value as PriceRange)}
-              className="bg-[#FFFFFF] border border-[#B28B68]/30 px-3.5 py-2.5 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+              className="bg-[#FFFFFF] border border-[#B28B68]/30 px-3.5 py-2.5 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
             >
               <option value="all">All Prices (LKR)</option>
               <option value="under-20k">Under Rs. 20,000</option>
@@ -508,7 +498,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
               aria-label="Sort products"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-[#FFFFFF] border border-[#B28B68]/30 px-3.5 py-2.5 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+              className="bg-[#FFFFFF] border border-[#B28B68]/30 px-3.5 py-2.5 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -522,7 +512,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
         <div className="mt-5 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#75472F]">
           <span>
             Showing{' '}
-            <strong className="text-[#4B211A] font-medium">
+            <strong className="text-[#8E161A] font-medium">
               {filteredProducts.length}
             </strong>{' '}
             {filteredProducts.length === 1 ? 'product' : 'products'}
@@ -544,7 +534,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({ presetDivision }) 
             <button
               type="button"
               onClick={resetFilters}
-              className="px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+              className="px-6 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
             >
               Reset All Filters
             </button>

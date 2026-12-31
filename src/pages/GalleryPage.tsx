@@ -4,10 +4,8 @@ import { ChevronLeft, ChevronRight, Images, X, ZoomIn, ZoomOut } from 'lucide-re
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { type GalleryProject } from '../data/kadallaData';
 import { useSiteContent } from '../context/SiteContentContext';
-import {
-  KandyanCornerOrnament,
-  LiyawelaDivider,
-} from '../components/kandyan/KandyanArtwork';
+import { KandyanCornerOrnament } from '../components/kandyan/KandyanArtwork';
+import { PeraheraPageBanner } from '../components/kandyan/PeraheraPageBanner';
 
 const GALLERY_CATEGORIES = [
   'All Projects',
@@ -86,26 +84,16 @@ export const GalleryPage: React.FC = () => {
   }, [lightboxIndex, projectPhotos.length, visibleProjects.length, zoomed]);
 
   return (
-    <div className="bg-[#FAF8F3] pt-28 sm:pt-36 pb-24 min-h-screen">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <p className="font-sinhala text-xs text-[#852E2A] mb-2">
-            නිර්මාණ එකතුව සහ ව්‍යාපෘති — ඡායාරූප ක්ලික් කර තවත් ඡායාරූප බලන්න
-          </p>
-          <p className="label-editorial text-[#75472F] mb-3">
-            Dewadda Project Gallery
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl text-[#25211F] leading-[1.06]">
-            Crafted Pieces &amp;{' '}
-            <span className="italic text-[#4B211A]">Completed Spaces</span>
-          </h1>
-          <p className="text-sm text-[#75472F] mt-4 leading-relaxed max-w-2xl">
-            Click any project photo below to open multiple views, zoom in on timber details, and explore craftsmanship by Ivory Furnitures and Wood Workers.
-          </p>
-        </div>
+    <div className="bg-[#FAF8F3] pb-24 min-h-screen">
+      <PeraheraPageBanner
+        sinhala="නිර්මාණ එකතුව සහ ව්‍යාපෘති — ඡායාරූප ක්ලික් කර තවත් ඡායාරූප බලන්න"
+        eyebrow="Dewadda Project Gallery"
+        titleStart="Crafted Pieces &"
+        titleItalic="Completed Spaces"
+        subtitle="Click any project photo below to open multiple views, zoom in on timber details, and explore craftsmanship by Ivory Furnitures and Wood Workers."
+      />
 
-        <LiyawelaDivider animate={false} className="my-10" />
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-12">
 
         {/* Category Filters */}
         <div className="flex flex-wrap gap-2 mb-12">
@@ -119,8 +107,8 @@ export const GalleryPage: React.FC = () => {
               }}
               className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                  : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]/80 hover:border-[#4B211A]'
+                  ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                  : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]/80 hover:border-[#8E161A]'
               }`}
             >
               {cat}
@@ -184,7 +172,7 @@ export const GalleryPage: React.FC = () => {
 
                 <figcaption className="mt-3 flex items-baseline justify-between gap-3 px-1">
                   <div>
-                    <h3 className="font-serif text-lg text-[#25211F] group-hover:text-[#852E2A] transition-colors">
+                    <h3 className="font-serif text-lg text-[#25211F] group-hover:text-[#B91C20] transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-[0.68rem] text-[#75472F]">{project.location}</p>

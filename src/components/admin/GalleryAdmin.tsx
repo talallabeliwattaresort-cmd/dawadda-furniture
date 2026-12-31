@@ -68,7 +68,7 @@ export const GalleryAdmin: React.FC = () => {
             setEditing(createEmptyGalleryItem());
             setIsNew(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" /> Add Project
         </button>
@@ -80,13 +80,13 @@ export const GalleryAdmin: React.FC = () => {
           className="bg-[#FFFFFF] border border-[#B49361] p-6 sm:p-8 space-y-5 shadow-lg"
         >
           <div className="flex items-center justify-between border-b border-[#B28B68]/20 pb-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               {isNew ? 'Add Gallery Project' : `Editing: ${editing.title}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+              className="text-[#75472F] hover:text-[#8E161A] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -94,7 +94,7 @@ export const GalleryAdmin: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Project Title *
               </label>
               <input
@@ -107,7 +107,7 @@ export const GalleryAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Location / Subtitle
               </label>
               <input
@@ -119,7 +119,7 @@ export const GalleryAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Category
               </label>
               <select
@@ -141,7 +141,7 @@ export const GalleryAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Masonry Aspect Style
               </label>
               <select
@@ -166,13 +166,13 @@ export const GalleryAdmin: React.FC = () => {
               type="checkbox"
               checked={Boolean(editing.framed)}
               onChange={(e) => setEditing({ ...editing, framed: e.target.checked })}
-              className="accent-[#4B211A]"
+              className="accent-[#8E161A]"
             />
             Add Kandyan Ornamental Corner Filigree Overlay
           </label>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Materials & Finishes
             </label>
             <input
@@ -184,7 +184,7 @@ export const GalleryAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Project Description
             </label>
             <textarea
@@ -213,7 +213,7 @@ export const GalleryAdmin: React.FC = () => {
           {/* Additional Photos when Clicked */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[0.66rem] uppercase tracking-[0.2em] text-[#4B211A] font-medium">
+              <span className="text-[0.66rem] uppercase tracking-[0.2em] text-[#8E161A] font-medium">
                 Project Photo Set ({(editing.gallery ?? [editing.image]).length})
               </span>
               <button
@@ -224,7 +224,7 @@ export const GalleryAdmin: React.FC = () => {
                     gallery: [...(editing.gallery ?? [editing.image]), ''],
                   })
                 }
-                className="text-[0.66rem] uppercase tracking-[0.18em] text-[#852E2A] hover:underline cursor-pointer"
+                className="text-[0.66rem] uppercase tracking-[0.18em] text-[#B91C20] hover:underline cursor-pointer"
               >
                 + Add Photo
               </button>
@@ -256,7 +256,7 @@ export const GalleryAdmin: React.FC = () => {
                         gallery: (editing.gallery ?? []).filter((_, i) => i !== idx),
                       })
                     }
-                    className="p-2 text-[#852E2A] hover:bg-[#F2EADF] cursor-pointer"
+                    className="p-2 text-[#B91C20] hover:bg-[#F2EADF] cursor-pointer"
                     aria-label="Remove project photo"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -277,7 +277,7 @@ export const GalleryAdmin: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#B91C20] disabled:opacity-60 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Save to Firestore'}
@@ -301,7 +301,7 @@ export const GalleryAdmin: React.FC = () => {
             </div>
             <div className="p-4 flex-1 flex flex-col justify-between">
               <div>
-                <p className="text-[0.62rem] uppercase tracking-[0.18em] text-[#852E2A]">
+                <p className="text-[0.62rem] uppercase tracking-[0.18em] text-[#B91C20]">
                   {item.category}
                 </p>
                 <h4 className="font-serif text-lg text-[#25211F] mt-0.5">
@@ -316,7 +316,7 @@ export const GalleryAdmin: React.FC = () => {
                     setEditing({ ...item });
                     setIsNew(false);
                   }}
-                  className="p-2 border border-[#B28B68]/30 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                  className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                   aria-label={`Edit ${item.title}`}
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -324,7 +324,7 @@ export const GalleryAdmin: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleDelete(item.id)}
-                  className="p-2 border border-[#B28B68]/30 text-[#852E2A] hover:bg-[#852E2A] hover:text-[#FAF8F3] cursor-pointer"
+                  className="p-2 border border-[#B28B68]/30 text-[#B91C20] hover:bg-[#B91C20] hover:text-[#FAF8F3] cursor-pointer"
                   aria-label={`Delete ${item.title}`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />

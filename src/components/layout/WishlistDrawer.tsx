@@ -42,14 +42,14 @@ export const WishlistDrawer: React.FC = () => {
           >
             <div className="px-6 py-5 border-b border-[#B28B68]/20 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Heart className="w-4 h-4 text-[#852E2A]" strokeWidth={1.5} />
+                <Heart className="w-4 h-4 text-[#B91C20]" strokeWidth={1.5} />
                 <h2 className="font-serif text-xl tracking-[0.05em]">Saved Pieces</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setWishlistOpen(false)}
                 aria-label="Close Wishlist"
-                className="p-1.5 text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+                className="p-1.5 text-[#75472F] hover:text-[#8E161A] cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
@@ -94,7 +94,7 @@ export const WishlistDrawer: React.FC = () => {
                             setWishlistOpen(false);
                             setActiveProduct(product);
                           }}
-                          className="text-left font-serif text-base text-[#25211F] hover:text-[#852E2A] cursor-pointer"
+                          className="text-left font-serif text-base text-[#25211F] hover:text-[#B91C20] cursor-pointer"
                         >
                           {product.name}
                         </button>
@@ -102,12 +102,12 @@ export const WishlistDrawer: React.FC = () => {
                           type="button"
                           onClick={() => toggleWishlist(product.id)}
                           aria-label={`Remove ${product.name} from wishlist`}
-                          className="text-[#75472F] hover:text-[#852E2A] cursor-pointer"
+                          className="text-[#75472F] hover:text-[#B91C20] cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <p className="text-xs text-[#4B211A] mt-1">
+                      <p className="text-xs text-[#8E161A] mt-1">
                         {formatLKR(product.price)}{' '}
                         <span className="text-[0.65rem] text-[#75472F]">(Demo)</span>
                       </p>
@@ -117,7 +117,7 @@ export const WishlistDrawer: React.FC = () => {
                           addToCart(product);
                           setWishlistOpen(false);
                         }}
-                        className="mt-3 inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] hover:text-[#852E2A] cursor-pointer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] hover:text-[#B91C20] cursor-pointer"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         Add to Bag

@@ -49,7 +49,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="block text-[0.66rem] uppercase tracking-[0.2em] text-[#4B211A] font-medium">
+        <label className="block text-[0.66rem] uppercase tracking-[0.2em] text-[#8E161A] font-medium">
           {label}
         </label>
       )}
@@ -90,7 +90,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#4B211A] text-[#FAF8F3] text-[0.66rem] uppercase tracking-[0.18em] hover:bg-[#852E2A] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#8E161A] text-[#FAF8F3] text-[0.66rem] uppercase tracking-[0.18em] hover:bg-[#B91C20] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {uploading ? (
                 <>
@@ -112,16 +112,16 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             onChange={(e) => onChange(e.target.value)}
             placeholder="https://images.yourdomain.com/... or /images/..."
             aria-label={label ? `${label} URL` : 'Image URL'}
-            className="w-full bg-[#FFFFFF] border border-[#B28B68]/30 px-3 py-1.5 text-[0.72rem] text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+            className="w-full bg-[#FFFFFF] border border-[#B28B68]/30 px-3 py-1.5 text-[0.72rem] text-[#25211F] focus:outline-none focus:border-[#8E161A]"
           />
 
           {statusMsg && (
-            <p className="inline-flex items-center gap-1.5 text-[0.68rem] text-[#4B211A]">
-              <Check className="w-3 h-3 text-[#852E2A]" />
+            <p className="inline-flex items-center gap-1.5 text-[0.68rem] text-[#8E161A]">
+              <Check className="w-3 h-3 text-[#B91C20]" />
               {statusMsg}
             </p>
           )}
-          {errorMsg && <p className="text-[0.68rem] text-[#852E2A]">{errorMsg}</p>}
+          {errorMsg && <p className="text-[0.68rem] text-[#B91C20]">{errorMsg}</p>}
         </div>
       </div>
     </div>

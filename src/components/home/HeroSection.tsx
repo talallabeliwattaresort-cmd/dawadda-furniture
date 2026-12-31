@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
-import { KandyanCornerOrnament } from '../kandyan/KandyanArtwork';
+import {
+  KandyanCornerOrnament,
+  PeraheraProcessionBorder,
+} from '../kandyan/KandyanArtwork';
 
 export const HeroSection: React.FC = () => {
   const { content } = useSiteContent();
@@ -19,126 +22,131 @@ export const HeroSection: React.FC = () => {
   const slide = slides[activeSlide] ?? slides[0];
 
   return (
-    <section className="relative h-screen min-h-[620px] max-h-[980px] w-full overflow-hidden bg-[#25211F]">
-      {/* Pure GPU-Composited Opacity Crossfade (Zero Scroll Parallax Reflow) */}
-      <div className="absolute inset-0">
-        {slides.map((s, idx) => (
-          <img
-            key={s.id}
-            src={s.image}
-            alt={s.categoryLabel}
-            loading={idx === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            fetchPriority={idx === 0 ? 'high' : 'low'}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
-              idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
-            }`}
-          />
-        ))}
-      </div>
-
-      {/* Layered Left Gradient for Readability */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-[#25211F]/78 via-[#25211F]/38 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-[#25211F]/55 via-transparent to-[#25211F]/30"
-        aria-hidden="true"
-      />
-
-      {/* Corner Ornaments */}
-      <KandyanCornerOrnament
-        color="#B49361"
-        flipX
-        className="pointer-events-none absolute top-24 right-6 sm:right-10 w-20 sm:w-28 opacity-55 hidden sm:block"
-      />
-      <KandyanCornerOrnament
-        color="#B49361"
-        flipX
-        flipY
-        className="pointer-events-none absolute bottom-10 right-6 sm:right-10 w-20 sm:w-28 opacity-45 hidden sm:block"
-      />
-
-      {/* Hero Editorial Content */}
-      <div className="relative z-10 h-full mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 flex flex-col justify-between pt-28 pb-10">
-        <div />
-
-        <div className="max-w-2xl">
-          <div key={slide.id} className="animate-[fadeInUp_0.45s_ease-out]">
-            <div className="flex items-center gap-4 mb-5">
-              <span className="h-[1px] w-10 bg-[#B49361]" />
-              <span className="font-sinhala text-xs sm:text-sm text-[#FAF8F3]/90 tracking-wide">
-                {slide.sinhala}
-              </span>
-            </div>
-
-            <p className="label-editorial text-[#B49361] mb-4">{slide.eyebrow}</p>
-
-            <h1 className="font-serif text-[2.65rem] sm:text-[3.75rem] lg:text-[4.6rem] leading-[1.04] tracking-[0.04em] text-[#FAF8F3] font-light">
-              {slide.titleLine1}
-              <br />
-              <span className="italic font-light text-[#F2EADF]">{slide.titleLine2}</span>
-            </h1>
-
-            <p className="mt-6 text-sm sm:text-[0.95rem] text-[#FAF8F3]/85 max-w-lg leading-relaxed font-light">
-              {slide.subtitle}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
-              <Link
-                to={slide.ctaLink}
-                className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#FAF8F3] text-[#25211F] text-[0.7rem] uppercase tracking-[0.22em] font-medium hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors duration-200"
-              >
-                Explore Collection
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-[#FAF8F3]/45 text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:border-[#B49361] hover:bg-[#FAF8F3]/10 transition-colors duration-200"
-              >
-                Discover Our Story
-              </Link>
-            </div>
-          </div>
+    <section className="relative flex flex-col w-full bg-[#5A0C10]">
+      <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden bg-[#5A0C10]">
+        {/* Pure GPU-Composited Opacity Crossfade */}
+        <div className="absolute inset-0">
+          {slides.map((s, idx) => (
+            <img
+              key={s.id}
+              src={s.image}
+              alt={s.categoryLabel}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'low'}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+                idx === activeSlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          ))}
         </div>
 
-        {/* Bottom Bar: Slide Selector & Scroll Indicator */}
-        <div className="flex items-end justify-between gap-6 border-t border-[#FAF8F3]/15 pt-5">
-          <div className="flex flex-wrap items-center gap-6">
-            {slides.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setActiveSlide(idx)}
-                className={`text-left transition-colors duration-200 cursor-pointer ${
-                  activeSlide === idx
-                    ? 'text-[#FAF8F3]'
-                    : 'text-[#FAF8F3]/50 hover:text-[#FAF8F3]/80'
-                }`}
-              >
-                <span className="block text-[0.65rem] uppercase tracking-[0.2em]">
-                  {s.categoryLabel}
+        {/* Royal Perahera Crimson Gradient Scrim */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#5A0C10]/90 via-[#8E161A]/55 to-[#5A0C10]/20"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#5A0C10]/75 via-transparent to-[#5A0C10]/35"
+          aria-hidden="true"
+        />
+
+        {/* Gold Kandyan Corner Ornaments */}
+        <KandyanCornerOrnament
+          color="#D4AF37"
+          flipX
+          className="pointer-events-none absolute top-24 right-6 sm:right-10 w-20 sm:w-28 opacity-70 hidden sm:block"
+        />
+        <KandyanCornerOrnament
+          color="#D4AF37"
+          flipX
+          flipY
+          className="pointer-events-none absolute bottom-10 right-6 sm:right-10 w-20 sm:w-28 opacity-60 hidden sm:block"
+        />
+
+        {/* Hero Editorial Content */}
+        <div className="relative z-10 h-full mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 flex flex-col justify-between pt-28 pb-10">
+          <div />
+
+          <div className="max-w-2xl">
+            <div key={slide.id} className="animate-[fadeInUp_0.45s_ease-out]">
+              <div className="flex items-center gap-4 mb-5">
+                <span className="h-[1.5px] w-10 bg-[#D4AF37]" />
+                <span className="font-sinhala text-xs sm:text-sm text-[#FAF8F3]/95 tracking-wide">
+                  {slide.sinhala}
                 </span>
-                <span
-                  className={`block h-[1px] mt-1.5 transition-all duration-300 ${
-                    activeSlide === idx ? 'w-full bg-[#B49361]' : 'w-6 bg-[#FAF8F3]/25'
-                  }`}
-                />
-              </button>
-            ))}
+              </div>
+
+              <p className="label-editorial text-[#D4AF37] mb-4">{slide.eyebrow}</p>
+
+              <h1 className="font-serif text-[2.65rem] sm:text-[3.75rem] lg:text-[4.6rem] leading-[1.04] tracking-[0.04em] text-[#FAF8F3] font-light">
+                {slide.titleLine1}
+                <br />
+                <span className="italic font-light text-[#F6E4B8]">{slide.titleLine2}</span>
+              </h1>
+
+              <p className="mt-6 text-sm sm:text-[0.95rem] text-[#FAF8F3]/90 max-w-lg leading-relaxed font-light">
+                {slide.subtitle}
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+                <Link
+                  to={slide.ctaLink}
+                  className="group inline-flex items-center gap-3 px-7 py-3.5 bg-[#FAF8F3] text-[#8E161A] text-[0.7rem] uppercase tracking-[0.22em] font-semibold hover:bg-[#D4AF37] hover:text-[#4A090C] transition-colors duration-200"
+                >
+                  Explore Collection
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/workshop"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-[#D4AF37]/75 text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#D4AF37]/20 transition-colors duration-200"
+                >
+                  Custom Workshop Order
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <a
-            href="#introduction"
-            aria-label="Scroll to introduction"
-            className="hidden md:flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.26em] text-[#FAF8F3]/75 hover:text-[#FAF8F3] transition-colors"
-          >
-            <span>Scroll</span>
-            <span className="h-8 w-[1px] bg-[#B49361]" />
-          </a>
+          {/* Bottom Bar: Slide Selector & Scroll Indicator */}
+          <div className="flex items-end justify-between gap-6 border-t border-[#D4AF37]/30 pt-5">
+            <div className="flex flex-wrap items-center gap-6">
+              {slides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  className={`text-left transition-colors duration-200 cursor-pointer ${
+                    activeSlide === idx
+                      ? 'text-[#FAF8F3]'
+                      : 'text-[#FAF8F3]/55 hover:text-[#FAF8F3]/85'
+                  }`}
+                >
+                  <span className="block text-[0.65rem] uppercase tracking-[0.2em]">
+                    {s.categoryLabel}
+                  </span>
+                  <span
+                    className={`block h-[1.5px] mt-1.5 transition-all duration-300 ${
+                      activeSlide === idx ? 'w-full bg-[#D4AF37]' : 'w-6 bg-[#FAF8F3]/30'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <a
+              href="#introduction"
+              aria-label="Scroll to introduction"
+              className="hidden md:flex items-center gap-3 text-[0.65rem] uppercase tracking-[0.26em] text-[#D4AF37] hover:text-[#FAF8F3] transition-colors"
+            >
+              <span>Scroll</span>
+              <span className="h-8 w-[1px] bg-[#D4AF37]" />
+            </a>
+          </div>
         </div>
       </div>
+
+      {/* Authentic Kandy Perahera Tusker, Sesatha & Torch Procession Frieze */}
+      <PeraheraProcessionBorder />
     </section>
   );
 };

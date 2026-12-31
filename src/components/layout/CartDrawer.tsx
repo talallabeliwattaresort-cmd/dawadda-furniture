@@ -50,14 +50,14 @@ export const CartDrawer: React.FC = () => {
             {/* Header */}
             <div className="px-6 py-5 border-b border-[#B28B68]/20 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="w-4 h-4 text-[#4B211A]" strokeWidth={1.5} />
+                <ShoppingBag className="w-4 h-4 text-[#8E161A]" strokeWidth={1.5} />
                 <h2 className="font-serif text-xl tracking-[0.05em]">Your Selection</h2>
               </div>
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
                 aria-label="Close Shopping Bag"
-                className="p-1.5 text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+                className="p-1.5 text-[#75472F] hover:text-[#8E161A] cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
@@ -77,7 +77,7 @@ export const CartDrawer: React.FC = () => {
                   <Link
                     to="/catalogue"
                     onClick={() => setCartOpen(false)}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors"
                   >
                     Explore Catalogue
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export const CartDrawer: React.FC = () => {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="text-[#75472F]/70 hover:text-[#852E2A] p-0.5 cursor-pointer"
+                          className="text-[#75472F]/70 hover:text-[#B91C20] p-0.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -117,7 +117,7 @@ export const CartDrawer: React.FC = () => {
                             type="button"
                             onClick={() => updateQuantity(product.id, quantity - 1)}
                             aria-label="Decrease quantity"
-                            className="px-2 py-1 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                            className="px-2 py-1 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -126,12 +126,12 @@ export const CartDrawer: React.FC = () => {
                             type="button"
                             onClick={() => updateQuantity(product.id, quantity + 1)}
                             aria-label="Increase quantity"
-                            className="px-2 py-1 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                            className="px-2 py-1 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
-                        <span className="text-xs font-medium text-[#4B211A]">
+                        <span className="text-xs font-medium text-[#8E161A]">
                           {formatLKR(product.price * quantity)}
                         </span>
                       </div>
@@ -148,7 +148,7 @@ export const CartDrawer: React.FC = () => {
                   <span className="text-[0.72rem] uppercase tracking-[0.2em] text-[#75472F]">
                     Estimated Total
                   </span>
-                  <span className="font-serif text-2xl text-[#4B211A]">
+                  <span className="font-serif text-2xl text-[#8E161A]">
                     {formatLKR(cartSubtotal)}
                   </span>
                 </div>
@@ -157,7 +157,7 @@ export const CartDrawer: React.FC = () => {
                 </p>
 
                 {enquirySent ? (
-                  <div className="p-3.5 bg-[#4B211A] text-[#FAF8F3] text-xs leading-relaxed">
+                  <div className="p-3.5 bg-[#8E161A] text-[#FAF8F3] text-xs leading-relaxed">
                     Your selection summary is prepared. You may also send custom notes via our Workshop or Contact page.
                   </div>
                 ) : (
@@ -181,7 +181,7 @@ export const CartDrawer: React.FC = () => {
                     <Link
                       to="/contact?type=furniture"
                       onClick={() => setCartOpen(false)}
-                      className="w-full py-3 px-5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors flex items-center justify-center gap-2"
+                      className="w-full py-3 px-5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors flex items-center justify-center gap-2"
                     >
                       Request Showroom Quotation
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -190,14 +190,14 @@ export const CartDrawer: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleRequestQuote}
-                        className="text-[0.68rem] uppercase tracking-[0.18em] text-[#4B211A] hover:underline cursor-pointer"
+                        className="text-[0.68rem] uppercase tracking-[0.18em] text-[#8E161A] hover:underline cursor-pointer"
                       >
                         Save Selection Summary
                       </button>
                       <button
                         type="button"
                         onClick={clearCart}
-                        className="text-[0.68rem] uppercase tracking-[0.18em] text-[#75472F] hover:text-[#852E2A] cursor-pointer"
+                        className="text-[0.68rem] uppercase tracking-[0.18em] text-[#75472F] hover:text-[#B91C20] cursor-pointer"
                       >
                         Clear Bag
                       </button>

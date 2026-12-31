@@ -62,14 +62,14 @@ export const SearchOverlay: React.FC = () => {
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close Search"
-                className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A] cursor-pointer"
+                className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20] cursor-pointer"
               >
                 <span>Close</span>
                 <X className="w-5 h-5" strokeWidth={1.4} />
               </button>
             </div>
 
-            <div className="relative border-b border-[#4B211A]/30 pb-3 mb-8">
+            <div className="relative border-b border-[#8E161A]/30 pb-3 mb-8">
               <Search
                 className="w-5 h-5 text-[#75472F] absolute left-0 top-1/2 -translate-y-1/2"
                 strokeWidth={1.4}
@@ -90,7 +90,7 @@ export const SearchOverlay: React.FC = () => {
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="px-4 py-1.5 rounded-full border border-[#B28B68]/40 text-[0.7rem] uppercase tracking-[0.18em] text-[#4B211A] hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors cursor-pointer"
+                  className="px-4 py-1.5 rounded-full border border-[#B28B68]/40 text-[0.7rem] uppercase tracking-[0.18em] text-[#8E161A] hover:bg-[#8E161A] hover:text-[#FAF8F3] transition-colors cursor-pointer"
                 >
                   {term}
                 </button>
@@ -104,7 +104,7 @@ export const SearchOverlay: React.FC = () => {
               <Link
                 to="/catalogue"
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex items-center gap-1.5 text-[0.7rem] uppercase tracking-[0.2em] text-[#4B211A] hover:text-[#852E2A]"
+                className="inline-flex items-center gap-1.5 text-[0.7rem] uppercase tracking-[0.2em] text-[#8E161A] hover:text-[#B91C20]"
               >
                 View Full Catalogue <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -136,10 +136,10 @@ export const SearchOverlay: React.FC = () => {
                     <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#75472F]">
                       {product.subCategory}
                     </p>
-                    <h3 className="font-serif text-lg text-[#25211F] mt-0.5 group-hover:text-[#852E2A] transition-colors">
+                    <h3 className="font-serif text-lg text-[#25211F] mt-0.5 group-hover:text-[#B91C20] transition-colors">
                       {product.name}
                     </h3>
-                    <p className="text-xs text-[#4B211A] mt-1">
+                    <p className="text-xs text-[#8E161A] mt-1">
                       {formatLKR(product.price)}
                     </p>
                   </button>

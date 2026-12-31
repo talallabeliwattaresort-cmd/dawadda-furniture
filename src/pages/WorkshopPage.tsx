@@ -15,7 +15,7 @@ import {
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useSiteContent } from '../context/SiteContentContext';
 import { uploadImageToR2 } from '../lib/r2Upload';
-import { LiyawelaDivider } from '../components/kandyan/KandyanArtwork';
+import { PeraheraPageBanner } from '../components/kandyan/PeraheraPageBanner';
 import { PaymentBadges } from '../components/common/PaymentBadges';
 
 interface UploadedPhoto {
@@ -144,38 +144,29 @@ export const WorkshopPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF8F3] pt-28 sm:pt-36 pb-24 min-h-screen">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        {/* Page Header */}
-        <div className="max-w-3xl">
-          <p className="font-sinhala text-xs text-[#852E2A] mb-2">
-            වැඩපොළ සහ විශේෂ ඇණවුම් — ඡායාරූපයක් අමුණා විස්තරය එවන්න
-          </p>
-          <p className="label-editorial text-[#75472F] mb-3">
-            Workshop · Custom Order Placement
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl text-[#25211F] leading-[1.06]">
-            Upload a Photo &amp; Order Your{' '}
-            <span className="italic text-[#4B211A]">Customised Furniture</span>
-          </h1>
-          <p className="text-sm text-[#75472F] mt-4 leading-relaxed max-w-2xl">
-            At Ivory Furnitures and Wood Workers, we manufacture customised furniture orders directly in our Malpana, Kengalle workshop. Upload a reference photo of the design you have in mind, write your requirements and measurements below, and send it straight to our craftsmen.
-          </p>
-        </div>
+    <div className="bg-[#FAF8F3] pb-24 min-h-screen">
+      <PeraheraPageBanner
+        sinhala="වැඩපොළ සහ විශේෂ ඇණවුම් — ඡායාරූපයක් අමුණා විස්තරය එවන්න"
+        eyebrow="Workshop · Custom Order Placement"
+        titleStart="Upload a Photo & Order Your"
+        titleItalic="Customised Furniture"
+        subtitle="At Ivory Furnitures and Wood Workers, we manufacture customised furniture orders directly in our Malpana, Kengalle workshop. Upload a reference photo of the design you have in mind, write your requirements and measurements below, and send it straight to our craftsmen."
+        rightSlot={<PaymentBadges light compact />}
+      />
 
-        <LiyawelaDivider animate={false} className="my-10" />
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-12">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: Photo Upload & Custom Order Placement Form */}
-          <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#B28B68]/25 p-6 sm:p-10 shadow-[0_14px_40px_rgba(75,33,26,0.04)]">
+          <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#B28B68]/25 p-6 sm:p-10 shadow-[0_14px_40px_rgba(142,22,26,0.04)]">
             {submittedRef ? (
               <div className="bg-[#FAF8F3] border border-[#B49361] p-7 sm:p-10 space-y-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#4B211A] text-[#FAF8F3] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#8E161A] text-[#FAF8F3] flex items-center justify-center shrink-0">
                     <Check className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-[0.68rem] uppercase tracking-[0.22em] text-[#852E2A]">
+                    <p className="text-[0.68rem] uppercase tracking-[0.22em] text-[#B91C20]">
                       Order Reference · #{submittedRef}
                     </p>
                     <h2 className="font-serif text-3xl text-[#25211F]">
@@ -213,7 +204,7 @@ export const WorkshopPage: React.FC = () => {
 
                 {photos.length > 0 && (
                   <div>
-                    <p className="text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2.5">
+                    <p className="text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2.5">
                       Uploaded Reference Photo{photos.length > 1 ? 's' : ''} ({photos.length})
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -249,14 +240,14 @@ export const WorkshopPage: React.FC = () => {
                     href={`mailto:${contact.email}?subject=${encodeURIComponent(
                       `Custom Workshop Order #${submittedRef} — ${itemType}`
                     )}&body=${encodeURIComponent(buildWhatsAppMessage(submittedRef))}`}
-                    className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#4B211A] text-[#4B211A] text-[0.72rem] uppercase tracking-[0.2em] hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#8E161A] text-[#8E161A] text-[0.72rem] uppercase tracking-[0.2em] hover:bg-[#8E161A] hover:text-[#FAF8F3] transition-colors"
                   >
                     Send via Email
                   </a>
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="px-4 py-3 text-xs uppercase tracking-[0.18em] text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+                    className="px-4 py-3 text-xs uppercase tracking-[0.18em] text-[#75472F] hover:text-[#8E161A] cursor-pointer"
                   >
                     Place Another Order
                   </button>
@@ -275,7 +266,7 @@ export const WorkshopPage: React.FC = () => {
 
                 {/* Photo Upload Dropzone */}
                 <div>
-                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                     Upload Design / Reference Photo (Up to 6 Photos) *
                   </label>
                   <div
@@ -284,7 +275,7 @@ export const WorkshopPage: React.FC = () => {
                       e.preventDefault();
                       void handleFilesSelected(e.dataTransfer.files);
                     }}
-                    className="border-2 border-dashed border-[#B28B68]/50 bg-[#FAF8F3] p-6 sm:p-8 text-center hover:border-[#4B211A] transition-colors"
+                    className="border-2 border-dashed border-[#B28B68]/50 bg-[#FAF8F3] p-6 sm:p-8 text-center hover:border-[#8E161A] transition-colors"
                   >
                     <input
                       ref={fileInputRef}
@@ -294,7 +285,7 @@ export const WorkshopPage: React.FC = () => {
                       className="hidden"
                       onChange={(e) => void handleFilesSelected(e.target.files)}
                     />
-                    <div className="w-12 h-12 rounded-full bg-[#F2EADF] text-[#4B211A] flex items-center justify-center mx-auto mb-3">
+                    <div className="w-12 h-12 rounded-full bg-[#F2EADF] text-[#8E161A] flex items-center justify-center mx-auto mb-3">
                       {uploading ? (
                         <Loader2 className="w-5 h-5 animate-spin" />
                       ) : (
@@ -313,7 +304,7 @@ export const WorkshopPage: React.FC = () => {
                       type="button"
                       disabled={uploading || photos.length >= 6}
                       onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-50 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] disabled:opacity-50 transition-colors cursor-pointer"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       Choose Photo{photos.length > 0 ? 's' : ''}
@@ -321,7 +312,7 @@ export const WorkshopPage: React.FC = () => {
                   </div>
 
                   {uploadError && (
-                    <p className="text-xs text-[#852E2A] mt-2">{uploadError}</p>
+                    <p className="text-xs text-[#B91C20] mt-2">{uploadError}</p>
                   )}
 
                   {/* Uploaded Photo Previews */}
@@ -341,7 +332,7 @@ export const WorkshopPage: React.FC = () => {
                             type="button"
                             onClick={() => removePhoto(photo.id)}
                             aria-label={`Remove ${photo.name}`}
-                            className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#25211F]/80 text-white flex items-center justify-center hover:bg-[#852E2A] transition-colors cursor-pointer"
+                            className="absolute top-2 right-2 w-7 h-7 rounded-full bg-[#25211F]/80 text-white flex items-center justify-center hover:bg-[#B91C20] transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -357,7 +348,7 @@ export const WorkshopPage: React.FC = () => {
                 {/* Customer Info */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Your Full Name *
                     </label>
                     <input
@@ -366,11 +357,11 @@ export const WorkshopPage: React.FC = () => {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Enter your name"
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Telephone / WhatsApp Number *
                     </label>
                     <input
@@ -379,7 +370,7 @@ export const WorkshopPage: React.FC = () => {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+94 7X XXX XXXX"
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
                 </div>
@@ -387,13 +378,13 @@ export const WorkshopPage: React.FC = () => {
                 {/* Item & Timber */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Furniture / Order Type
                     </label>
                     <select
                       value={itemType}
                       onChange={(e) => setItemType(e.target.value)}
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     >
                       {ITEM_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -403,13 +394,13 @@ export const WorkshopPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Preferred Timber / Material
                     </label>
                     <select
                       value={timber}
                       onChange={(e) => setTimber(e.target.value)}
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     >
                       {TIMBER_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -421,7 +412,7 @@ export const WorkshopPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                     Approximate Dimensions / Quantity (Optional)
                   </label>
                   <input
@@ -429,13 +420,13 @@ export const WorkshopPage: React.FC = () => {
                     value={dimensions}
                     onChange={(e) => setDimensions(e.target.value)}
                     placeholder="e.g., 6ft × 6.5ft King Bed, 3-Door Wardrobe 4ft wide, or Quantity: 2"
-                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                   />
                 </div>
 
                 {/* Written Description / Details */}
                 <div>
-                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                  <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                     Order Description &amp; Special Details (විස්තරය) *
                   </label>
                   <textarea
@@ -444,14 +435,14 @@ export const WorkshopPage: React.FC = () => {
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
                     placeholder="Describe the colour, polish finish, carvings, fabric shade, delivery town or any special customisation details..."
-                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                    className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#4B211A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#8E161A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors cursor-pointer"
                   >
                     Submit Custom Order <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -463,7 +454,7 @@ export const WorkshopPage: React.FC = () => {
 
           {/* Right: Workshop Details & Credentials */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="bg-[#4B211A] text-[#FAF8F3] p-7 space-y-5">
+            <div className="bg-[#8E161A] text-[#FAF8F3] p-7 space-y-5">
               <div className="flex items-center gap-2.5 text-[#B49361]">
                 <Hammer className="w-4 h-4" />
                 <span className="label-editorial">Our Manufacturing Workshop</span>
@@ -517,7 +508,7 @@ export const WorkshopPage: React.FC = () => {
             </div>
 
             <div className="bg-[#F2EADF] border border-[#B28B68]/30 p-6 space-y-3">
-              <p className="label-editorial text-[#852E2A]">How Custom Orders Work</p>
+              <p className="label-editorial text-[#B91C20]">How Custom Orders Work</p>
               <ol className="space-y-2.5 text-xs text-[#25211F]/85 list-decimal list-inside leading-relaxed">
                 <li>Upload one or more photos of the furniture design you want.</li>
                 <li>Write your preferred timber, size, finish and delivery details.</li>

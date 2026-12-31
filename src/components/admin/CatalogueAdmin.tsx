@@ -122,7 +122,7 @@ export const CatalogueAdmin: React.FC = () => {
             setEditing(createEmptyProduct());
             setIsNew(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" /> Add Product
         </button>
@@ -137,7 +137,7 @@ export const CatalogueAdmin: React.FC = () => {
             onClick={() => setFilter(cat)}
             className={`px-3.5 py-1.5 text-[0.68rem] uppercase tracking-[0.18em] border cursor-pointer ${
               filter === cat
-                ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
+                ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
                 : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]'
             }`}
           >
@@ -153,13 +153,13 @@ export const CatalogueAdmin: React.FC = () => {
           className="bg-[#FFFFFF] border border-[#B49361] p-6 sm:p-8 space-y-5 shadow-lg"
         >
           <div className="flex items-center justify-between border-b border-[#B28B68]/20 pb-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               {isNew ? 'Create New Product' : `Editing: ${editing.name}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+              className="text-[#75472F] hover:text-[#8E161A] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -167,7 +167,7 @@ export const CatalogueAdmin: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Product Name *
               </label>
               <input
@@ -179,7 +179,7 @@ export const CatalogueAdmin: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Sinhala Subtitle
               </label>
               <input
@@ -193,7 +193,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Main Category
               </label>
               <select
@@ -215,7 +215,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Catalogue Tab
               </label>
               <select
@@ -237,7 +237,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Brand (e.g. Ivory Furnitures, Piyestra, Kingstar, Innovex, Humhon, SMT, Wipro)
               </label>
               <input
@@ -250,7 +250,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 SKU / Model Code
               </label>
               <input
@@ -264,7 +264,7 @@ export const CatalogueAdmin: React.FC = () => {
 
             {editing.mainCategory === 'Electrical & Home Appliances' && (
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                   Appliance Category
                 </label>
                 <select
@@ -288,7 +288,7 @@ export const CatalogueAdmin: React.FC = () => {
 
             {editing.mainCategory === 'Power Tools' && (
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                   Power Tool Discipline
                 </label>
                 <select
@@ -311,7 +311,7 @@ export const CatalogueAdmin: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Price (LKR) *
               </label>
               <input
@@ -327,7 +327,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Timber / Material
               </label>
               <input
@@ -341,7 +341,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Dimensions / Rating
               </label>
               <input
@@ -355,7 +355,7 @@ export const CatalogueAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Badge (optional)
               </label>
               <input
@@ -369,7 +369,7 @@ export const CatalogueAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Short Card Description
             </label>
             <textarea
@@ -383,7 +383,7 @@ export const CatalogueAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Full Editorial Description
             </label>
             <textarea
@@ -413,7 +413,7 @@ export const CatalogueAdmin: React.FC = () => {
           {/* Additional Gallery Images */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[0.66rem] uppercase tracking-[0.2em] text-[#4B211A] font-medium">
+              <span className="text-[0.66rem] uppercase tracking-[0.2em] text-[#8E161A] font-medium">
                 Product Gallery Images ({editing.gallery.length})
               </span>
               <button
@@ -421,7 +421,7 @@ export const CatalogueAdmin: React.FC = () => {
                 onClick={() =>
                   setEditing({ ...editing, gallery: [...editing.gallery, ''] })
                 }
-                className="text-[0.66rem] uppercase tracking-[0.18em] text-[#852E2A] hover:underline cursor-pointer"
+                className="text-[0.66rem] uppercase tracking-[0.18em] text-[#B91C20] hover:underline cursor-pointer"
               >
                 + Add Gallery Slot
               </button>
@@ -453,7 +453,7 @@ export const CatalogueAdmin: React.FC = () => {
                         gallery: editing.gallery.filter((_, i) => i !== idx),
                       })
                     }
-                    className="p-2 text-[#852E2A] hover:bg-[#F2EADF] cursor-pointer"
+                    className="p-2 text-[#B91C20] hover:bg-[#F2EADF] cursor-pointer"
                     aria-label="Remove gallery image"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -474,7 +474,7 @@ export const CatalogueAdmin: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#B91C20] disabled:opacity-60 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Save to Firestore'}
@@ -502,7 +502,7 @@ export const CatalogueAdmin: React.FC = () => {
               <h4 className="font-serif text-lg text-[#25211F] truncate">
                 {product.name}
               </h4>
-              <p className="text-xs font-medium text-[#4B211A] mt-0.5">
+              <p className="text-xs font-medium text-[#8E161A] mt-0.5">
                 {formatLKR(product.price)}
               </p>
             </div>
@@ -514,7 +514,7 @@ export const CatalogueAdmin: React.FC = () => {
                   setIsNew(false);
                 }}
                 aria-label={`Edit ${product.name}`}
-                className="p-2 border border-[#B28B68]/30 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -522,7 +522,7 @@ export const CatalogueAdmin: React.FC = () => {
                 type="button"
                 onClick={() => void handleDelete(product.id)}
                 aria-label={`Delete ${product.name}`}
-                className="p-2 border border-[#B28B68]/30 text-[#852E2A] hover:bg-[#852E2A] hover:text-[#FAF8F3] cursor-pointer"
+                className="p-2 border border-[#B28B68]/30 text-[#B91C20] hover:bg-[#B91C20] hover:text-[#FAF8F3] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

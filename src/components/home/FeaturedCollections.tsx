@@ -11,15 +11,15 @@ export const FeaturedCollections: React.FC = () => {
       <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
-            <p className="label-editorial text-[#852E2A] mb-3">Signature Collections</p>
+            <p className="label-editorial text-[#B91C20] mb-3">Signature Collections</p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
               Curated Chapters of{' '}
-              <span className="italic text-[#4B211A]">Sri Lankan Design</span>
+              <span className="italic text-[#8E161A]">Sri Lankan Design</span>
             </h2>
           </div>
           <Link
             to="/furniture"
-            className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A]"
+            className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20]"
           >
             View Complete Catalogue <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -56,7 +56,7 @@ export const FeaturedCollections: React.FC = () => {
                 <p className="text-[0.65rem] uppercase tracking-[0.22em] text-[#75472F]">
                   {col.timber}
                 </p>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#25211F] mt-1.5 group-hover:text-[#852E2A] transition-colors">
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#25211F] mt-1.5 group-hover:text-[#B91C20] transition-colors">
                   {col.name}
                 </h3>
                 <p className="font-serif italic text-base text-[#75472F] mt-1">
@@ -67,7 +67,7 @@ export const FeaturedCollections: React.FC = () => {
                 </p>
                 <Link
                   to="/furniture"
-                  className="mt-5 inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A] transition-colors"
+                  className="mt-5 inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20] transition-colors"
                 >
                   Discover Collection <ArrowRight className="w-3.5 h-3.5" />
                 </Link>

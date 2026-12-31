@@ -18,7 +18,7 @@ export const ShopBySpace: React.FC = () => {
           <p className="label-editorial text-[#75472F] mb-3">Shop by Space</p>
           <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
             Complete Rooms,{' '}
-            <span className="italic text-[#4B211A]">Thoughtfully Composed</span>
+            <span className="italic text-[#8E161A]">Thoughtfully Composed</span>
           </h2>
           <p className="mt-4 text-sm text-[#75472F] leading-relaxed">
             Explore full Sri Lankan residential interiors — each room styled with coordinated solid timber joinery, soft natural textiles and serene architectural light.
@@ -54,7 +54,7 @@ export const ShopBySpace: React.FC = () => {
                     reversed ? 'lg:order-1 lg:pr-6' : 'lg:pl-6'
                   }`}
                 >
-                  <span className="font-sinhala text-xs text-[#852E2A]">
+                  <span className="font-sinhala text-xs text-[#B91C20]">
                     {space.sinhala}
                   </span>
                   <p className="label-editorial text-[#75472F] mt-2 mb-3">
@@ -72,7 +72,7 @@ export const ShopBySpace: React.FC = () => {
                   <div className="mt-7">
                     <Link
                       to={`/catalogue?tab=${encodeURIComponent(space.catalogueFilter)}`}
-                      className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A]"
+                      className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20]"
                     >
                       Explore {space.name}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -97,14 +97,14 @@ export const ShopBySpace: React.FC = () => {
                     onClick={() => setActiveIndex(idx)}
                     className={`w-full text-left py-4 px-5 border-b border-[#B28B68]/20 transition-colors duration-200 flex items-center justify-between cursor-pointer ${
                       isActive
-                        ? 'bg-[#FAF8F3] border-l-2 border-l-[#852E2A]'
+                        ? 'bg-[#FAF8F3] border-l-2 border-l-[#B91C20]'
                         : 'hover:bg-[#FAF8F3]/60'
                     }`}
                   >
                     <div>
                       <h4
                         className={`font-serif text-2xl transition-colors ${
-                          isActive ? 'text-[#4B211A]' : 'text-[#25211F]/70'
+                          isActive ? 'text-[#8E161A]' : 'text-[#25211F]/70'
                         }`}
                       >
                         {space.name}
@@ -135,7 +135,7 @@ export const ShopBySpace: React.FC = () => {
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div className="max-w-lg">
-                    <p className="label-editorial text-[#852E2A] mb-1">
+                    <p className="label-editorial text-[#B91C20] mb-1">
                       {selectedRemaining.itemCount}
                     </p>
                     <h4 className="font-serif text-2xl text-[#25211F]">
@@ -147,7 +147,7 @@ export const ShopBySpace: React.FC = () => {
                   </div>
                   <Link
                     to={`/catalogue?tab=${encodeURIComponent(selectedRemaining.catalogueFilter)}`}
-                    className="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-[#4B211A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] transition-colors"
+                    className="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors"
                   >
                     View Pieces <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

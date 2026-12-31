@@ -129,14 +129,14 @@ export const AdminPage: React.FC = () => {
             <div className="flex justify-center">
               <KadallaLogo />
             </div>
-            <p className="label-editorial text-[#852E2A]">Atelier CMS Access</p>
+            <p className="label-editorial text-[#B91C20]">Atelier CMS Access</p>
             <h1 className="font-serif text-3xl text-[#25211F]">Admin Sign In</h1>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             {isFirebaseConfigured && (
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.2em] text-[#4B211A] mb-1.5">
+                <label className="block text-[0.65rem] uppercase tracking-[0.2em] text-[#8E161A] mb-1.5">
                   Admin Email (Firebase Auth)
                 </label>
                 <input
@@ -144,13 +144,13 @@ export const AdminPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="bnalaka017@gmail.com"
-                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#4B211A]"
+                  className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.2em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.2em] text-[#8E161A] mb-1.5">
                 {isFirebaseConfigured ? 'Password / Passcode' : 'Admin Passcode'}
               </label>
               <input
@@ -159,12 +159,12 @@ export const AdminPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter passcode"
-                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#4B211A]"
+                className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#8E161A]"
               />
             </div>
 
             {authError && (
-              <p className="text-xs text-[#852E2A] bg-[#852E2A]/10 px-3 py-2">
+              <p className="text-xs text-[#B91C20] bg-[#B91C20]/10 px-3 py-2">
                 {authError}
               </p>
             )}
@@ -172,7 +172,7 @@ export const AdminPage: React.FC = () => {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full py-3 bg-[#4B211A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
               {authLoading ? 'Verifying...' : 'Enter Admin Panel'}
@@ -181,7 +181,7 @@ export const AdminPage: React.FC = () => {
 
           {!isFirebaseConfigured && (
             <p className="text-[0.7rem] text-[#75472F] text-center leading-relaxed border-t border-[#F2EADF] pt-4">
-              Local development default passcode: <code className="bg-[#F2EADF] px-1.5 py-0.5 text-[#4B211A]">kadalla-admin</code>
+              Local development default passcode: <code className="bg-[#F2EADF] px-1.5 py-0.5 text-[#8E161A]">kadalla-admin</code>
               <br />
               Configure <code className="bg-[#F2EADF] px-1">.env.local</code> to enable Firebase Auth & Firestore.
             </p>
@@ -190,7 +190,7 @@ export const AdminPage: React.FC = () => {
           <div className="text-center">
             <Link
               to="/"
-              className="text-[0.68rem] uppercase tracking-[0.2em] text-[#75472F] hover:text-[#4B211A]"
+              className="text-[0.68rem] uppercase tracking-[0.2em] text-[#75472F] hover:text-[#8E161A]"
             >
               ← Return to Live Website
             </Link>
@@ -203,7 +203,7 @@ export const AdminPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-[#25211F] flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="lg:w-72 bg-[#4B211A] text-[#FAF8F3] flex flex-col justify-between shrink-0">
+      <aside className="lg:w-72 bg-[#8E161A] text-[#FAF8F3] flex flex-col justify-between shrink-0">
         <div>
           <div className="p-6 border-b border-[#FAF8F3]/15">
             <KadallaLogo light />
@@ -229,7 +229,7 @@ export const AdminPage: React.FC = () => {
                   onClick={() => setActiveTab(item.id as AdminTab)}
                   className={`w-full flex items-center gap-3 px-4 py-3 text-xs tracking-[0.14em] uppercase transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#FAF8F3] text-[#4B211A] font-medium'
+                      ? 'bg-[#FAF8F3] text-[#8E161A] font-medium'
                       : 'text-[#FAF8F3]/80 hover:bg-[#FAF8F3]/10'
                   }`}
                 >
@@ -280,7 +280,7 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="w-full py-2 px-3 border border-[#FAF8F3]/20 hover:bg-[#852E2A] text-center uppercase tracking-[0.18em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2 px-3 border border-[#FAF8F3]/20 hover:bg-[#B91C20] text-center uppercase tracking-[0.18em] inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <LogOut className="w-3 h-3" /> Sign Out
             </button>
@@ -295,12 +295,12 @@ export const AdminPage: React.FC = () => {
           <div
             className={`mb-6 px-4 py-3 text-xs flex items-center justify-between border ${
               saveStatus === 'error'
-                ? 'bg-[#852E2A]/10 border-[#852E2A] text-[#852E2A]'
-                : 'bg-[#FFFFFF] border-[#B49361] text-[#4B211A]'
+                ? 'bg-[#B91C20]/10 border-[#B91C20] text-[#B91C20]'
+                : 'bg-[#FFFFFF] border-[#B49361] text-[#8E161A]'
             }`}
           >
             <span className="inline-flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#852E2A]" />
+              <CheckCircle2 className="w-4 h-4 text-[#B91C20]" />
               {saveStatus === 'saving'
                 ? 'Saving changes...'
                 : lastSavedMessage}
@@ -328,7 +328,7 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-              <h3 className="font-serif text-2xl text-[#4B211A]">
+              <h3 className="font-serif text-2xl text-[#8E161A]">
                 1. Firebase Firestore (Text, Catalogue, Packages, Gallery)
               </h3>
               <p className="text-xs text-[#25211F]/80 leading-relaxed">
@@ -341,7 +341,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void seedDefaults()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
                 >
                   <Database className="w-3.5 h-3.5" />
                   Seed / Reset Defaults to Firestore
@@ -349,7 +349,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void reloadFromBackend()}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#4B211A]/35 text-[#4B211A] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#F2EADF] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#8E161A]/35 text-[#8E161A] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#F2EADF] cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Reload from Firestore
@@ -358,7 +358,7 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-              <h3 className="font-serif text-2xl text-[#4B211A]">
+              <h3 className="font-serif text-2xl text-[#8E161A]">
                 2. Cloudflare R2 Image Uploads
               </h3>
               <p className="text-xs text-[#25211F]/80 leading-relaxed">

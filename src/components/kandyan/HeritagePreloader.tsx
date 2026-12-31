@@ -47,7 +47,7 @@ export const HeritagePreloader: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="rounded-sm overflow-hidden shadow-md ring-1 ring-[#4B211A]/15 mb-4"
+            className="rounded-sm overflow-hidden shadow-md ring-1 ring-[#8E161A]/15 mb-4"
           >
             <img
               src="/images/dewadda-logo-cropped.jpg"
@@ -59,7 +59,7 @@ export const HeritagePreloader: React.FC = () => {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.45 }}
-            className="text-[0.68rem] uppercase tracking-[0.28em] text-[#4B211A]"
+            className="text-[0.68rem] uppercase tracking-[0.28em] text-[#8E161A]"
           >
             Ivory Furnitures &amp; Wood Workers
           </motion.span>

@@ -135,7 +135,7 @@ export const ProductModal: React.FC = () => {
               type="button"
               onClick={() => setActiveProduct(null)}
               aria-label="Close product details"
-              className="shrink-0 w-8 h-8 rounded-full bg-[#FAF8F3] text-[#4B211A] hover:bg-[#4B211A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
+              className="shrink-0 w-8 h-8 rounded-full bg-[#FAF8F3] text-[#8E161A] hover:bg-[#8E161A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -161,7 +161,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-[#FFFFFF]/92 shadow-md border border-[#B28B68]/25 text-[#25211F] hover:bg-[#4B211A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-[#FFFFFF]/92 shadow-md border border-[#B28B68]/25 text-[#25211F] hover:bg-[#8E161A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -169,7 +169,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={handleNext}
                       aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-[#FFFFFF]/92 shadow-md border border-[#B28B68]/25 text-[#25211F] hover:bg-[#4B211A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md bg-[#FFFFFF]/92 shadow-md border border-[#B28B68]/25 text-[#25211F] hover:bg-[#8E161A] hover:text-[#FAF8F3] flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -186,7 +186,7 @@ export const ProductModal: React.FC = () => {
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
                   aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
-                  className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#25211F]/75 text-[#FAF8F3] hover:bg-[#4B211A] flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                  className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-[#25211F]/75 text-[#FAF8F3] hover:bg-[#8E161A] flex items-center justify-center shadow-md transition-colors cursor-pointer"
                 >
                   {zoomed ? (
                     <ZoomOut className="w-4 h-4" />
@@ -212,7 +212,7 @@ export const ProductModal: React.FC = () => {
                       }}
                       className={`w-20 h-16 sm:w-24 sm:h-20 shrink-0 overflow-hidden rounded-md border-2 transition-all cursor-pointer bg-[#FAF8F3] ${
                         selectedImage === idx
-                          ? 'border-[#4B211A] shadow-sm'
+                          ? 'border-[#8E161A] shadow-sm'
                           : 'border-[#B28B68]/25 opacity-75 hover:opacity-100'
                       }`}
                     >
@@ -232,7 +232,7 @@ export const ProductModal: React.FC = () => {
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-[#75472F]">
                   {activeProduct.brand && (
-                    <span className="px-2 py-0.5 bg-[#4B211A] text-[#FAF8F3]">
+                    <span className="px-2 py-0.5 bg-[#8E161A] text-[#FAF8F3]">
                       {activeProduct.brand}
                     </span>
                   )}
@@ -256,7 +256,7 @@ export const ProductModal: React.FC = () => {
                 )}
 
                 <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                  <span className="font-serif text-3xl font-medium text-[#852E2A]">
+                  <span className="font-serif text-3xl font-medium text-[#B91C20]">
                     {formatLKR(activeProduct.price)}
                   </span>
                 </div>
@@ -279,8 +279,8 @@ export const ProductModal: React.FC = () => {
                           onClick={() => setSelectedFinish(opt)}
                           className={`px-3 py-1.5 text-xs border transition-colors cursor-pointer ${
                             selectedFinish === opt
-                              ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                              : 'border-[#B28B68]/40 bg-[#FFFFFF] text-[#25211F] hover:border-[#4B211A]'
+                              ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                              : 'border-[#B28B68]/40 bg-[#FFFFFF] text-[#25211F] hover:border-[#8E161A]'
                           }`}
                         >
                           {opt}
@@ -318,7 +318,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
-                      className="px-3 py-2.5 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                      className="px-3 py-2.5 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -327,7 +327,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={() => setQuantity((q) => q + 1)}
                       aria-label="Increase quantity"
-                      className="px-3 py-2.5 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                      className="px-3 py-2.5 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -336,7 +336,7 @@ export const ProductModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleAdd}
-                    className="flex-1 py-3 px-5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 py-3 px-5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {addedFeedback ? (
                       <>
@@ -355,8 +355,8 @@ export const ProductModal: React.FC = () => {
                     aria-label="Toggle Wishlist"
                     className={`p-3 border transition-colors cursor-pointer ${
                       saved
-                        ? 'border-[#852E2A] bg-[#852E2A] text-[#FAF8F3]'
-                        : 'border-[#B28B68]/40 bg-[#FFFFFF] text-[#4B211A] hover:border-[#4B211A]'
+                        ? 'border-[#B91C20] bg-[#B91C20] text-[#FAF8F3]'
+                        : 'border-[#B28B68]/40 bg-[#FFFFFF] text-[#8E161A] hover:border-[#8E161A]'
                     }`}
                   >
                     <Heart className="w-4 h-4" fill={saved ? 'currentColor' : 'none'} strokeWidth={1.5} />

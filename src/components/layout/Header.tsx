@@ -81,8 +81,8 @@ export const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
           isTransparent
-            ? 'bg-gradient-to-b from-[#25211F]/65 via-[#25211F]/25 to-transparent py-4'
-            : 'bg-[#FAF8F3] py-3 shadow-[0_4px_20px_rgba(37,33,31,0.06)] border-b border-[#B28B68]/20'
+            ? 'bg-gradient-to-b from-[#5A0C10]/85 via-[#7A1115]/45 to-transparent py-4'
+            : 'bg-[#8E161A] py-3 shadow-[0_6px_24px_rgba(90,12,16,0.28)] border-b border-[#D4AF37]/45'
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
@@ -90,9 +90,9 @@ export const Header: React.FC = () => {
           <Link
             to="/"
             aria-label="Dewadda by Ivory Furnitures Home"
-            className="shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#B49361] rounded"
+            className="shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] rounded"
           >
-            <KadallaLogo light={isTransparent} />
+            <KadallaLogo light />
           </Link>
 
           {/* Desktop 7-Tab Navigation */}
@@ -116,36 +116,28 @@ export const Header: React.FC = () => {
                   >
                     <Link
                       to={item.to}
-                      className={`relative inline-flex items-center gap-1 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] font-normal transition-colors duration-200 py-1.5 ${
-                        isTransparent
-                          ? active
-                            ? 'text-[#FAF8F3]'
-                            : 'text-[#FAF8F3]/85 hover:text-[#FAF8F3]'
-                          : active
-                            ? 'text-[#4B211A] font-medium'
-                            : 'text-[#25211F]/80 hover:text-[#4B211A]'
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-200 py-1.5 ${
+                        active
+                          ? 'text-[#FFFFFF] font-medium'
+                          : 'text-[#FAF8F3]/85 hover:text-[#D4AF37]'
                       }`}
                     >
                       {item.label}
-                      <ChevronDown className="w-3 h-3 opacity-75" />
+                      <ChevronDown className="w-3 h-3 opacity-80" />
                       {active && (
-                        <span
-                          className={`absolute left-0 right-0 -bottom-0.5 h-[1px] ${
-                            isTransparent ? 'bg-[#B49361]' : 'bg-[#852E2A]'
-                          }`}
-                        />
+                        <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D4AF37]" />
                       )}
                     </Link>
 
                     {homeDropdownOpen && (
                       <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                        <div className="bg-[#FAF8F3] border border-[#B28B68]/30 shadow-xl py-2">
+                        <div className="bg-[#FAF8F3] border border-[#D4AF37]/60 shadow-xl py-2">
                           {HOME_SUB_LINKS.map((sub) => (
                             <button
                               key={sub.hash}
                               type="button"
                               onClick={() => handleHomeSectionJump(sub.hash)}
-                              className="w-full text-left px-4 py-2 text-[0.68rem] uppercase tracking-[0.15em] text-[#25211F]/85 hover:bg-[#F2EADF] hover:text-[#4B211A] transition-colors cursor-pointer"
+                              className="w-full text-left px-4 py-2 text-[0.68rem] uppercase tracking-[0.15em] text-[#25211F]/85 hover:bg-[#8E161A] hover:text-[#FAF8F3] transition-colors cursor-pointer"
                             >
                               {sub.label}
                             </button>
@@ -161,23 +153,15 @@ export const Header: React.FC = () => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`relative whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] font-normal transition-colors duration-200 py-1.5 ${
-                    isTransparent
-                      ? active
-                        ? 'text-[#FAF8F3]'
-                        : 'text-[#FAF8F3]/85 hover:text-[#FAF8F3]'
-                      : active
-                        ? 'text-[#4B211A] font-medium'
-                        : 'text-[#25211F]/80 hover:text-[#4B211A]'
+                  className={`relative whitespace-nowrap text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-200 py-1.5 ${
+                    active
+                      ? 'text-[#FFFFFF] font-medium'
+                      : 'text-[#FAF8F3]/85 hover:text-[#D4AF37]'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1px] ${
-                        isTransparent ? 'bg-[#B49361]' : 'bg-[#852E2A]'
-                      }`}
-                    />
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D4AF37]" />
                   )}
                 </Link>
               );
@@ -190,11 +174,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search Catalogue"
-              className={`p-1.5 transition-colors duration-300 cursor-pointer ${
-                isTransparent
-                  ? 'text-[#FAF8F3]/90 hover:text-[#FAF8F3]'
-                  : 'text-[#25211F]/80 hover:text-[#4B211A]'
-              }`}
+              className="p-1.5 text-[#FAF8F3]/90 hover:text-[#D4AF37] transition-colors duration-200 cursor-pointer"
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={1.5} />
             </button>
@@ -203,15 +183,11 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setWishlistOpen(true)}
               aria-label="Open Wishlist"
-              className={`relative p-1.5 transition-colors duration-300 cursor-pointer ${
-                isTransparent
-                  ? 'text-[#FAF8F3]/90 hover:text-[#FAF8F3]'
-                  : 'text-[#25211F]/80 hover:text-[#4B211A]'
-              }`}
+              className="relative p-1.5 text-[#FAF8F3]/90 hover:text-[#D4AF37] transition-colors duration-200 cursor-pointer"
             >
               <Heart className="w-[18px] h-[18px]" strokeWidth={1.5} />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#852E2A] px-1 text-[0.6rem] text-[#FAF8F3]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-[0.6rem] font-semibold text-[#5A0C10]">
                   {wishlist.length}
                 </span>
               )}
@@ -221,15 +197,11 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label="Open Shopping Bag"
-              className={`relative p-1.5 transition-colors duration-300 cursor-pointer ${
-                isTransparent
-                  ? 'text-[#FAF8F3]/90 hover:text-[#FAF8F3]'
-                  : 'text-[#25211F]/80 hover:text-[#4B211A]'
-              }`}
+              className="relative p-1.5 text-[#FAF8F3]/90 hover:text-[#D4AF37] transition-colors duration-200 cursor-pointer"
             >
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#4B211A] px-1 text-[0.6rem] text-[#FAF8F3]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4AF37] px-1 text-[0.6rem] font-semibold text-[#5A0C10]">
                   {cartCount}
                 </span>
               )}
@@ -239,11 +211,7 @@ export const Header: React.FC = () => {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className={`inline-flex items-center gap-1.5 pl-1 py-1 text-[0.68rem] uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
-                isTransparent
-                  ? 'text-[#FAF8F3]/90 hover:text-[#FAF8F3]'
-                  : 'text-[#25211F]/85 hover:text-[#4B211A]'
-              }`}
+              className="inline-flex items-center gap-1.5 pl-1 py-1 text-[0.68rem] uppercase tracking-[0.2em] text-[#FAF8F3]/90 hover:text-[#D4AF37] transition-colors duration-200 cursor-pointer"
             >
               <span className="hidden sm:inline xl:hidden">Menu</span>
               <Menu className="w-5 h-5" strokeWidth={1.5} />
@@ -265,8 +233,8 @@ export const Header: React.FC = () => {
           >
             <div className="pointer-events-none fixed inset-0 overflow-hidden flex items-center justify-center">
               <KandyanWatermark
-                className="w-[640px] h-[640px] opacity-[0.045] text-[#4B211A]"
-                color="#4B211A"
+                className="w-[640px] h-[640px] opacity-[0.045] text-[#8E161A]"
+                color="#8E161A"
               />
             </div>
 
@@ -279,7 +247,7 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close Menu"
-                className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A] cursor-pointer"
+                className="inline-flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20] cursor-pointer"
               >
                 <span>Close</span>
                 <X className="w-5 h-5" strokeWidth={1.4} />
@@ -306,7 +274,7 @@ export const Header: React.FC = () => {
                     <Link
                       to={item.to}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="font-serif text-2xl sm:text-4xl font-light text-[#25211F] hover:text-[#852E2A] transition-colors tracking-[0.03em]"
+                      className="font-serif text-2xl sm:text-4xl font-light text-[#25211F] hover:text-[#B91C20] transition-colors tracking-[0.03em]"
                     >
                       {item.label}
                     </Link>
@@ -316,7 +284,7 @@ export const Header: React.FC = () => {
 
               <LiyawelaDivider animate={false} className="my-7 max-w-md" />
 
-              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-[#852E2A] mb-3">
+              <p className="text-[0.65rem] uppercase tracking-[0.22em] text-[#B91C20] mb-3">
                 Quick Home Sections
               </p>
               <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.7rem] uppercase tracking-[0.16em] text-[#75472F]">
@@ -325,7 +293,7 @@ export const Header: React.FC = () => {
                     key={sub.hash}
                     type="button"
                     onClick={() => handleHomeSectionJump(sub.hash)}
-                    className="hover:text-[#4B211A] cursor-pointer"
+                    className="hover:text-[#8E161A] cursor-pointer"
                   >
                     {sub.label}
                   </button>

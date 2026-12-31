@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ExternalLink } from 'lucide-react';
-import { KadallaLogo, PalapethiBorder } from '../kandyan/KandyanArtwork';
+import {
+  KadallaLogo,
+  PeraheraProcessionBorder,
+  PeraheraRalipalamBorder,
+} from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
 import { PaymentBadges } from '../common/PaymentBadges';
 
@@ -21,21 +25,23 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#FAF8F3] text-[#25211F]">
-      <PalapethiBorder color="#B49361" />
+      {/* Authentic Kandy Perahera Tusker & Torch Procession Frieze */}
+      <PeraheraProcessionBorder />
 
-      <div className="bg-[#4B211A] text-[#FAF8F3]">
-        <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-16 pb-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#FAF8F3]/15">
+      <div className="perahera-section perahera-pattern text-[#FAF8F3]">
+        <PeraheraRalipalamBorder fillColor="#6E0F13" />
+        <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-14 pb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#D4AF37]/25">
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <KadallaLogo light />
-              <p className="text-xs text-[#FAF8F3]/80 leading-relaxed max-w-sm">
+              <p className="text-xs text-[#FAF8F3]/85 leading-relaxed max-w-sm">
                 {footerText.description}
               </p>
-              <p className="font-sinhala text-xs text-[#B49361]">
+              <p className="font-sinhala text-xs text-[#D4AF37]">
                 {footerText.sinhalaLine}
               </p>
-              <div className="text-[0.68rem] text-[#FAF8F3]/75 space-y-1">
+              <div className="text-[0.68rem] text-[#FAF8F3]/80 space-y-1">
                 <p>Reg. Nos: {contact.regNumbers.join(' · ')}</p>
                 <p>Property Mark: {contact.propertyMark}</p>
               </div>

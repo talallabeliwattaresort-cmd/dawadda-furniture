@@ -40,7 +40,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
           type="button"
           disabled={saving}
           onClick={() => void handleSave()}
-          className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] disabled:opacity-60 cursor-pointer"
         >
           <Save className="w-3.5 h-3.5" />
           {saving ? 'Saving to Firestore...' : 'Save All Text & Media'}
@@ -62,7 +62,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
             onClick={() => setSubTab(t.id as SubTab)}
             className={`px-3.5 py-2 text-[0.68rem] uppercase tracking-[0.18em] cursor-pointer ${
               subTab === t.id
-                ? 'bg-[#4B211A] text-[#FAF8F3]'
+                ? 'bg-[#8E161A] text-[#FAF8F3]'
                 : 'bg-[#FFFFFF] border border-[#B28B68]/30 text-[#25211F]'
             }`}
           >
@@ -79,12 +79,12 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               key={slide.id}
               className="bg-[#FFFFFF] border border-[#B28B68]/25 p-5 sm:p-6 space-y-4"
             >
-              <h3 className="font-serif text-xl text-[#4B211A]">
+              <h3 className="font-serif text-xl text-[#8E161A]">
                 Hero Slide 0{idx + 1} — {slide.categoryLabel}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                     Eyebrow
                   </label>
                   <input
@@ -99,7 +99,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                     Sinhala Accent
                   </label>
                   <input
@@ -114,7 +114,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                     Headline Line 1
                   </label>
                   <input
@@ -129,7 +129,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                  <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                     Headline Line 2 (Italic)
                   </label>
                   <input
@@ -145,7 +145,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Supporting Subtitle
                 </label>
                 <input
@@ -178,7 +178,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
       {subTab === 'categories' && (
         <div className="space-y-8">
           <div className="space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Main 3 Arch Categories (Immediately After Hero)
             </h3>
             {draft.mainCategories.map((cat, idx) => (
@@ -247,7 +247,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Shop by Space ({draft.spaces.length} Rooms)
             </h3>
             {draft.spaces.map((space, idx) => (
@@ -400,7 +400,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
       {subTab === 'craft' && (
         <div className="space-y-6">
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Custom Interiors Cross-Section
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -461,7 +461,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
           </div>
 
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Kandyan Craftsmanship Section
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -566,11 +566,11 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
       {subTab === 'about-contact' && (
         <div className="space-y-6">
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Vision, Mission, Managing Partners / Co-Founder Message &amp; History
             </h3>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                 Vision Statement
               </label>
               <textarea
@@ -586,7 +586,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                 Mission Statement
               </label>
               <textarea
@@ -602,7 +602,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                 Managing Partners / Co-Founder Message
               </label>
               <textarea
@@ -619,7 +619,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Co-Founder / Partner Name
                 </label>
                 <input
@@ -635,7 +635,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Role / Title
                 </label>
                 <input
@@ -652,7 +652,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                 Company History
               </label>
               <textarea
@@ -670,7 +670,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
           </div>
 
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">About Page Story</h3>
+            <h3 className="font-serif text-2xl text-[#8E161A]">About Page Story</h3>
             <textarea
               rows={3}
               value={draft.about.storyParagraph1}
@@ -704,12 +704,12 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
           </div>
 
           <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-6 space-y-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               Showroom, Workshop Contact Details &amp; Footer Copy
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Telephone Display
                 </label>
                 <input
@@ -725,7 +725,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   WhatsApp Number (digits only)
                 </label>
                 <input
@@ -741,7 +741,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Email Address
                 </label>
                 <input
@@ -757,7 +757,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Google Business Profile URL
                 </label>
                 <input
@@ -773,7 +773,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Showroom Address
                 </label>
                 <input
@@ -789,7 +789,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+                <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                   Workshop Address
                 </label>
                 <input
@@ -806,7 +806,7 @@ export const SiteTextAndMediaAdmin: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1">
                 Footer Brand Description
               </label>
               <textarea

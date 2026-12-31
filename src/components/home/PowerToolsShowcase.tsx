@@ -31,7 +31,7 @@ export const PowerToolsShowcase: React.FC = () => {
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F] leading-[1.1]">
               Reliable Power Tools for{' '}
-              <span className="italic text-[#4B211A]">Workshops &amp; Homes</span>
+              <span className="italic text-[#8E161A]">Workshops &amp; Homes</span>
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">
@@ -40,7 +40,7 @@ export const PowerToolsShowcase: React.FC = () => {
             </p>
             <Link
               to="/power-tools"
-              className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#4B211A] hover:text-[#852E2A]"
+              className="link-editorial text-[0.72rem] uppercase tracking-[0.22em] text-[#8E161A] hover:text-[#B91C20]"
             >
               Explore All Power Tools <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -53,7 +53,7 @@ export const PowerToolsShowcase: React.FC = () => {
             <Link
               key={cat}
               to={`/power-tools?tool=${encodeURIComponent(cat)}`}
-              className="px-4 py-2 bg-[#FAF8F3] border border-[#B28B68]/30 text-[0.68rem] uppercase tracking-[0.18em] text-[#25211F] hover:border-[#4B211A] hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors"
+              className="px-4 py-2 bg-[#FAF8F3] border border-[#B28B68]/30 text-[0.68rem] uppercase tracking-[0.18em] text-[#25211F] hover:border-[#8E161A] hover:bg-[#8E161A] hover:text-[#FAF8F3] transition-colors"
             >
               {cat}
             </Link>

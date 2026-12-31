@@ -4,7 +4,7 @@ import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { type RoomPackage } from '../data/kadallaData';
 import { useSiteContent } from '../context/SiteContentContext';
-import { LiyawelaDivider } from '../components/kandyan/KandyanArtwork';
+import { PeraheraPageBanner } from '../components/kandyan/PeraheraPageBanner';
 
 const PACKAGE_CATEGORIES = [
   'All Packages',
@@ -74,26 +74,16 @@ export const PackagesPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#FAF8F3] pt-28 sm:pt-36 pb-24 min-h-screen">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <p className="font-sinhala text-xs text-[#852E2A] mb-2">
-            සම්පූර්ණ නිවහන් සහ කාමර පැකේජ
-          </p>
-          <p className="label-editorial text-[#75472F] mb-3">
-            Complete Room & Architectural Packages
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl text-[#25211F] leading-[1.06]">
-            Coordinated Living,{' '}
-            <span className="italic text-[#4B211A]">Crafted as One Story</span>
-          </h1>
-          <p className="text-sm text-[#75472F] mt-4 leading-relaxed max-w-2xl">
-            Whether furnishing a newlywed home, a serene master bedroom, or a boutique Sri Lankan villa, our packages ensure matched timber grain, cohesive finishes and effortless installation.
-          </p>
-        </div>
+    <div className="bg-[#FAF8F3] pb-24 min-h-screen">
+      <PeraheraPageBanner
+        sinhala="සම්පූර්ණ නිවහන් සහ කාමර පැකේජ"
+        eyebrow="Complete Room & Architectural Packages"
+        titleStart="Coordinated Living,"
+        titleItalic="Crafted as One Story"
+        subtitle="Whether furnishing a newlywed home, a serene master bedroom, or a boutique Sri Lankan villa, our packages ensure matched timber grain, cohesive finishes and effortless installation."
+      />
 
-        <LiyawelaDivider animate={false} className="my-10" />
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 pt-12">
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap gap-2 mb-14">
@@ -104,8 +94,8 @@ export const PackagesPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                  : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]/80 hover:border-[#4B211A]'
+                  ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                  : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]/80 hover:border-[#8E161A]'
               }`}
             >
               {cat}
@@ -143,7 +133,7 @@ export const PackagesPage: React.FC = () => {
                   }`}
                 >
                   <div>
-                    <p className="label-editorial text-[#852E2A] mb-2">{pkg.category}</p>
+                    <p className="label-editorial text-[#B91C20] mb-2">{pkg.category}</p>
                     <h2 className="font-serif text-3xl sm:text-4xl text-[#25211F] leading-tight">
                       {pkg.name}
                     </h2>
@@ -161,7 +151,7 @@ export const PackagesPage: React.FC = () => {
                         onClick={() => setExpandedId(isExpanded ? null : pkg.id)}
                         className="w-full flex items-center justify-between text-left cursor-pointer"
                       >
-                        <span className="text-[0.7rem] uppercase tracking-[0.22em] text-[#4B211A] font-medium">
+                        <span className="text-[0.7rem] uppercase tracking-[0.22em] text-[#8E161A] font-medium">
                           Package Inclusions ({pkg.includes.length} Elements)
                         </span>
                         <ChevronDown
@@ -183,7 +173,7 @@ export const PackagesPage: React.FC = () => {
                             <ul className="mt-4 space-y-2 text-xs text-[#25211F]/85">
                               {pkg.includes.map((item) => (
                                 <li key={item} className="flex items-start gap-2.5">
-                                  <Check className="w-3.5 h-3.5 text-[#852E2A] shrink-0 mt-0.5" />
+                                  <Check className="w-3.5 h-3.5 text-[#B91C20] shrink-0 mt-0.5" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -207,14 +197,14 @@ export const PackagesPage: React.FC = () => {
                       <p className="text-[0.65rem] uppercase tracking-[0.2em] text-[#75472F]">
                         Investment Guide
                       </p>
-                      <p className="font-serif text-2xl text-[#4B211A] mt-0.5">
+                      <p className="font-serif text-2xl text-[#8E161A] mt-0.5">
                         {pkg.priceLabel}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRequestPackageQuote(pkg)}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors cursor-pointer"
                     >
                       Request a Custom Quote
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -233,18 +223,18 @@ export const PackagesPage: React.FC = () => {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
-              <p className="label-editorial text-[#852E2A] mb-3">
+              <p className="label-editorial text-[#B91C20] mb-3">
                 Tailored Package Consultation
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#25211F] leading-tight">
                 Request Your Custom{' '}
-                <span className="italic text-[#4B211A]">Room or Home Quote</span>
+                <span className="italic text-[#8E161A]">Room or Home Quote</span>
               </h2>
               <p className="text-sm text-[#25211F]/80 mt-4 leading-relaxed">
                 Select the rooms you wish to furnish, preferred Sri Lankan hardwood and approximate budget. Our interior consultants will prepare a detailed itemized proposal.
               </p>
               <div className="mt-8 p-5 bg-[#FAF8F3] border border-[#B28B68]/25 text-xs text-[#75472F] space-y-2">
-                <p className="uppercase tracking-[0.2em] text-[#4B211A] font-medium">
+                <p className="uppercase tracking-[0.2em] text-[#8E161A] font-medium">
                   Architects & Hospitality Partners
                 </p>
                 <p className="leading-relaxed">
@@ -256,7 +246,7 @@ export const PackagesPage: React.FC = () => {
             <div className="lg:col-span-7">
               {submitted ? (
                 <div className="bg-[#FAF8F3] p-8 sm:p-10 border border-[#B49361] text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-[#4B211A] text-[#FAF8F3] flex items-center justify-center mx-auto">
+                  <div className="w-12 h-12 rounded-full bg-[#8E161A] text-[#FAF8F3] flex items-center justify-center mx-auto">
                     <Check className="w-5 h-5" />
                   </div>
                   <h3 className="font-serif text-3xl text-[#25211F]">
@@ -264,13 +254,13 @@ export const PackagesPage: React.FC = () => {
                   </h3>
                   <p className="text-sm text-[#75472F] max-w-md mx-auto leading-relaxed">
                     Thank you, {name || 'valued guest'}. Your custom quotation request for{' '}
-                    <strong className="text-[#4B211A]">{selectedPackageName}</strong> in{' '}
-                    <strong className="text-[#4B211A]">{woodType}</strong> has been prepared (frontend demonstration).
+                    <strong className="text-[#8E161A]">{selectedPackageName}</strong> in{' '}
+                    <strong className="text-[#8E161A]">{woodType}</strong> has been prepared (frontend demonstration).
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 border border-[#4B211A] text-[#4B211A] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#4B211A] hover:text-[#FAF8F3] transition-colors cursor-pointer"
+                    className="px-6 py-2.5 border border-[#8E161A] text-[#8E161A] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#8E161A] hover:text-[#FAF8F3] transition-colors cursor-pointer"
                   >
                     Submit Another Enquiry
                   </button>
@@ -279,7 +269,7 @@ export const PackagesPage: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                         Your Name *
                       </label>
                       <input
@@ -288,11 +278,11 @@ export const PackagesPage: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Full name"
-                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                         Telephone / WhatsApp *
                       </label>
                       <input
@@ -301,20 +291,20 @@ export const PackagesPage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+94 7X XXX XXXX"
-                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                         Package of Interest
                       </label>
                       <select
                         value={selectedPackageName}
                         onChange={(e) => setSelectedPackageName(e.target.value)}
-                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                       >
                         {roomPackages.map((p) => (
                           <option key={p.id} value={p.name}>
@@ -324,13 +314,13 @@ export const PackagesPage: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                      <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                         Preferred Wood Type
                       </label>
                       <select
                         value={woodType}
                         onChange={(e) => setWoodType(e.target.value)}
-                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                        className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                       >
                         <option>Seasoned Sri Lankan Mahogany</option>
                         <option>Plantation Grade-A Teak</option>
@@ -342,7 +332,7 @@ export const PackagesPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Rooms to Furnish
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -355,8 +345,8 @@ export const PackagesPage: React.FC = () => {
                             onClick={() => toggleRoom(room)}
                             className={`px-3.5 py-2 text-xs border transition-colors cursor-pointer ${
                               checked
-                                ? 'border-[#4B211A] bg-[#4B211A] text-[#FAF8F3]'
-                                : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#4B211A]'
+                                ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                                : 'border-[#B28B68]/35 bg-[#FAF8F3] text-[#25211F] hover:border-[#8E161A]'
                             }`}
                           >
                             {room}
@@ -367,13 +357,13 @@ export const PackagesPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Approximate Budget (LKR)
                     </label>
                     <select
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     >
                       <option>Rs. 350,000 – Rs. 600,000</option>
                       <option>Rs. 500,000 – Rs. 1,200,000</option>
@@ -383,7 +373,7 @@ export const PackagesPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#4B211A] mb-2">
+                    <label className="block text-[0.68rem] uppercase tracking-[0.2em] text-[#8E161A] mb-2">
                       Additional Requirements
                     </label>
                     <textarea
@@ -391,13 +381,13 @@ export const PackagesPage: React.FC = () => {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Share room dimensions, upholstery shades, delivery location or desired completion timeline..."
-                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#4B211A]"
+                      className="w-full bg-[#FAF8F3] border border-[#B28B68]/35 px-4 py-3 text-xs text-[#25211F] focus:outline-none focus:border-[#8E161A]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#4B211A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-[#8E161A] text-[#FAF8F3] text-[0.72rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors cursor-pointer"
                   >
                     Submit Package Enquiry
                     <ArrowRight className="w-3.5 h-3.5" />

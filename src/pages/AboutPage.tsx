@@ -49,13 +49,13 @@ export const AboutPage: React.FC = () => {
       <section className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <p className="font-sinhala text-sm text-[#852E2A] mb-2">
+            <p className="font-sinhala text-sm text-[#B91C20] mb-2">
               {about.sinhala}
             </p>
             <p className="label-editorial text-[#75472F] mb-3">{about.eyebrow}</p>
             <h1 className="font-serif text-4xl sm:text-6xl text-[#25211F] leading-[1.06]">
               {about.headingLine1}{' '}
-              <span className="italic text-[#4B211A]">{about.headingLine2}</span>
+              <span className="italic text-[#8E161A]">{about.headingLine2}</span>
             </h1>
             <p className="text-sm text-[#25211F]/80 leading-relaxed mt-6">
               {about.storyParagraph1}
@@ -88,33 +88,33 @@ export const AboutPage: React.FC = () => {
       <section className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5 space-y-7">
           <div>
-            <p className="label-editorial text-[#852E2A] mb-2">Our Vision</p>
+            <p className="label-editorial text-[#B91C20] mb-2">Our Vision</p>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#25211F] leading-snug">
               “{company.vision}”
             </h2>
           </div>
 
           <div className="pt-6 border-t border-[#B28B68]/25">
-            <p className="label-editorial text-[#852E2A] mb-2">Our Mission</p>
+            <p className="label-editorial text-[#B91C20] mb-2">Our Mission</p>
             <h3 className="font-serif text-2xl sm:text-3xl text-[#25211F] leading-snug">
               “{company.mission}”
             </h3>
           </div>
 
           <div className="pt-6 border-t border-[#B28B68]/25">
-            <p className="label-editorial text-[#852E2A] mb-2">
+            <p className="label-editorial text-[#B91C20] mb-2">
               {company.coFounderTitle}
             </p>
             <p className="text-sm text-[#25211F]/80 leading-relaxed whitespace-pre-line">
               {company.coFounderMessage}
             </p>
-            <p className="text-xs font-medium text-[#4B211A] mt-3">
+            <p className="text-xs font-medium text-[#8E161A] mt-3">
               — {company.coFounderAuthor}
             </p>
           </div>
 
           <div className="pt-6 border-t border-[#B28B68]/25">
-            <p className="label-editorial text-[#852E2A] mb-2">Our History</p>
+            <p className="label-editorial text-[#B91C20] mb-2">Our History</p>
             <p className="text-sm text-[#25211F]/80 leading-relaxed whitespace-pre-line">
               {company.historyBody}
             </p>
@@ -155,7 +155,7 @@ export const AboutPage: React.FC = () => {
       <section className="mt-24 bg-[#FFFFFF] py-20 border-y border-[#B28B68]/20">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-14">
-            <p className="label-editorial text-[#852E2A] mb-2">
+            <p className="label-editorial text-[#B91C20] mb-2">
               Materials & Finishes
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F]">
@@ -172,7 +172,7 @@ export const AboutPage: React.FC = () => {
                 <span className="text-[0.66rem] uppercase tracking-[0.22em] text-[#B49361]">
                   0{idx + 1}
                 </span>
-                <h3 className="font-serif text-2xl text-[#4B211A] mt-2 leading-snug">
+                <h3 className="font-serif text-2xl text-[#8E161A] mt-2 leading-snug">
                   {mat.title}
                 </h3>
                 <p className="text-xs text-[#25211F]/75 leading-relaxed mt-3">
@@ -190,12 +190,12 @@ export const AboutPage: React.FC = () => {
           className="pointer-events-none absolute -left-48 top-1/2 -translate-y-1/2 w-[620px] opacity-[0.04]"
           aria-hidden="true"
         >
-          <KandyanWatermark color="#4B211A" />
+          <KandyanWatermark color="#8E161A" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="label-editorial text-[#852E2A] mb-2">
+            <p className="label-editorial text-[#B91C20] mb-2">
               From Timber to Heirloom
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#25211F]">
@@ -227,7 +227,7 @@ export const AboutPage: React.FC = () => {
                         left ? 'md:justify-end' : ''
                       }`}
                     >
-                      <span className="text-[0.68rem] uppercase tracking-[0.24em] text-[#852E2A]">
+                      <span className="text-[0.68rem] uppercase tracking-[0.24em] text-[#B91C20]">
                         Stage {item.step}
                       </span>
                       <span className="font-sinhala text-xs text-[#B49361]">
@@ -250,7 +250,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Custom Furniture & Design Approach CTA */}
       <section className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        <div className="bg-[#4B211A] text-[#FAF8F3] p-10 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#8E161A] text-[#FAF8F3] p-10 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
             <p className="label-editorial text-[#B49361] mb-3">
               Custom Furniture & Architectural Collaboration

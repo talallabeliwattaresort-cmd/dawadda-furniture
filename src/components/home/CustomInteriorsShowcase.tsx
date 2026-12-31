@@ -29,11 +29,11 @@ export const CustomInteriorsShowcase: React.FC = () => {
               className="pointer-events-none absolute top-4 right-4 w-16 opacity-35"
             />
 
-            <p className="label-editorial text-[#852E2A] mb-3">{data.eyebrow}</p>
+            <p className="label-editorial text-[#B91C20] mb-3">{data.eyebrow}</p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-[#25211F] leading-[1.08] tracking-[0.02em]">
               {data.headingLine1}
               <br />
-              <span className="italic text-[#4B211A]">{data.headingLine2}</span>
+              <span className="italic text-[#8E161A]">{data.headingLine2}</span>
             </h2>
 
             <p className="text-sm text-[#25211F]/80 leading-relaxed mt-5">
@@ -44,7 +44,7 @@ export const CustomInteriorsShowcase: React.FC = () => {
               {data.capabilities.map((cap) => (
                 <span
                   key={cap}
-                  className="text-xs text-[#4B211A] flex items-center gap-2"
+                  className="text-xs text-[#8E161A] flex items-center gap-2"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B49361] shrink-0" />
                   {cap}
@@ -55,7 +55,7 @@ export const CustomInteriorsShowcase: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 to="/workshop"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#852E2A] transition-colors"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.22em] hover:bg-[#B91C20] transition-colors"
               >
                 {data.ctaLabel}
                 <ArrowRight className="w-3.5 h-3.5" />

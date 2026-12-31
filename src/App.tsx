@@ -37,7 +37,7 @@ const AdminPage = lazy(() =>
 
 const PageFallback: React.FC = () => (
   <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF8F3]">
-    <div className="w-7 h-7 rounded-full border-2 border-[#B28B68]/30 border-t-[#4B211A] animate-spin" />
+    <div className="w-7 h-7 rounded-full border-2 border-[#B28B68]/30 border-t-[#8E161A] animate-spin" />
   </div>
 );
 

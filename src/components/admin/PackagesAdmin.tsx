@@ -70,7 +70,7 @@ export const PackagesAdmin: React.FC = () => {
             setEditing(createEmptyPackage());
             setIsNew(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#852E2A] cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" /> Add Package
         </button>
@@ -82,13 +82,13 @@ export const PackagesAdmin: React.FC = () => {
           className="bg-[#FFFFFF] border border-[#B49361] p-6 sm:p-8 space-y-5 shadow-lg"
         >
           <div className="flex items-center justify-between border-b border-[#B28B68]/20 pb-4">
-            <h3 className="font-serif text-2xl text-[#4B211A]">
+            <h3 className="font-serif text-2xl text-[#8E161A]">
               {isNew ? 'Create Room Package' : `Editing: ${editing.name}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="text-[#75472F] hover:text-[#4B211A] cursor-pointer"
+              className="text-[#75472F] hover:text-[#8E161A] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -96,7 +96,7 @@ export const PackagesAdmin: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Package Name *
               </label>
               <input
@@ -109,7 +109,7 @@ export const PackagesAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Category
               </label>
               <select
@@ -131,7 +131,7 @@ export const PackagesAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Price Label
               </label>
               <input
@@ -146,7 +146,7 @@ export const PackagesAdmin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+              <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
                 Lead Time
               </label>
               <input
@@ -161,7 +161,7 @@ export const PackagesAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Tagline
             </label>
             <input
@@ -173,7 +173,7 @@ export const PackagesAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Description
             </label>
             <textarea
@@ -187,7 +187,7 @@ export const PackagesAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Package Inclusions (one item per line)
             </label>
             <textarea
@@ -207,7 +207,7 @@ export const PackagesAdmin: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#4B211A] mb-1.5">
+            <label className="block text-[0.65rem] uppercase tracking-[0.18em] text-[#8E161A] mb-1.5">
               Recommended Timber (comma-separated)
             </label>
             <input
@@ -244,7 +244,7 @@ export const PackagesAdmin: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#4B211A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#852E2A] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-xs uppercase tracking-[0.2em] hover:bg-[#B91C20] disabled:opacity-60 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? 'Saving...' : 'Save to Firestore'}
@@ -265,7 +265,7 @@ export const PackagesAdmin: React.FC = () => {
               className="w-full sm:w-28 h-24 sm:h-20 object-cover bg-[#F2EADF] shrink-0"
             />
             <div className="flex-1 min-w-0">
-              <p className="text-[0.62rem] uppercase tracking-[0.18em] text-[#852E2A]">
+              <p className="text-[0.62rem] uppercase tracking-[0.18em] text-[#B91C20]">
                 {pkg.category}
               </p>
               <h4 className="font-serif text-xl text-[#25211F]">{pkg.name}</h4>
@@ -280,7 +280,7 @@ export const PackagesAdmin: React.FC = () => {
                   setEditing({ ...pkg });
                   setIsNew(false);
                 }}
-                className="p-2 border border-[#B28B68]/30 text-[#4B211A] hover:bg-[#F2EADF] cursor-pointer"
+                className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                 aria-label={`Edit ${pkg.name}`}
               >
                 <Pencil className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export const PackagesAdmin: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void handleDelete(pkg.id)}
-                className="p-2 border border-[#B28B68]/30 text-[#852E2A] hover:bg-[#852E2A] hover:text-[#FAF8F3] cursor-pointer"
+                className="p-2 border border-[#B28B68]/30 text-[#B91C20] hover:bg-[#B91C20] hover:text-[#FAF8F3] cursor-pointer"
                 aria-label={`Delete ${pkg.name}`}
               >
                 <Trash2 className="w-3.5 h-3.5" />

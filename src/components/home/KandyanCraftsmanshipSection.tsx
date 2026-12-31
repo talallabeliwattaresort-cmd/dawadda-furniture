@@ -2,9 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import {
-  KandyanFloralSeal,
   KandyanWatermark,
   LiyawelaDivider,
+  PeraheraProcessionBorder,
+  PeraheraRalipalamBorder,
+  SesathaEmblem,
 } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
 
@@ -13,30 +15,34 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
   const craft = content.siteText.craftsmanship;
 
   return (
-    <section className="relative bg-[#FAF8F3] py-24 sm:py-32 overflow-hidden paper-grain cv-auto">
+    <section className="relative perahera-section perahera-pattern overflow-hidden">
+      {/* Top Perahera Procession Frieze */}
+      <PeraheraProcessionBorder />
+
+      {/* Enormous Ultra-Subtle Gold Perahera Medallion Watermark */}
       <div
-        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[680px] sm:w-[860px] opacity-[0.045]"
+        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[680px] sm:w-[860px] opacity-[0.07]"
         aria-hidden="true"
       >
-        <KandyanWatermark color="#4B211A" />
+        <KandyanWatermark color="#D4AF37" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
-        <LiyawelaDivider className="mb-16 sm:mb-20" />
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <LiyawelaDivider color="#D4AF37" className="mb-14 sm:mb-18" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
           <div className="lg:col-span-7">
-            <p className="font-sinhala text-sm text-[#852E2A] mb-2">{craft.sinhala}</p>
-            <p className="label-editorial text-[#75472F] mb-3">{craft.eyebrow}</p>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#25211F] leading-[1.06] tracking-[0.02em]">
+            <p className="font-sinhala text-sm text-[#F6E4B8] mb-2">{craft.sinhala}</p>
+            <p className="label-editorial text-[#D4AF37] mb-3">{craft.eyebrow}</p>
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#FAF8F3] leading-[1.06] tracking-[0.02em]">
               {craft.headingLine1}
               <br />
-              <span className="italic text-[#4B211A]">{craft.headingLine2}</span>
+              <span className="italic text-[#F6E4B8]">{craft.headingLine2}</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-6">
-            <p className="text-sm text-[#25211F]/80 leading-relaxed max-w-md lg:text-right">
+            <p className="text-sm text-[#FAF8F3]/85 leading-relaxed max-w-md lg:text-right">
               {craft.description}
             </p>
           </div>
@@ -44,7 +50,7 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <figure className="lg:col-span-4">
-            <div className="aspect-[3/4] overflow-hidden kandyan-arch-soft bg-[#F2EADF] shadow-[0_14px_32px_rgba(75,33,26,0.08)]">
+            <div className="aspect-[3/4] overflow-hidden kandyan-arch-soft bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
               <img
                 src={craft.handsImage}
                 alt="Master Sri Lankan woodcarver shaping mahogany with a traditional chisel"
@@ -53,15 +59,15 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
               />
             </div>
-            <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#75472F]">
+            <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#F6E4B8]">
               <span>01 — Hand Chiseled Relief</span>
-              <span>Mahogany</span>
+              <span className="text-[#D4AF37]">Mahogany</span>
             </figcaption>
           </figure>
 
-          <div className="lg:col-span-5 lg:mt-16 space-y-8">
+          <div className="lg:col-span-5 lg:mt-14 space-y-8">
             <figure>
-              <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#F2EADF] shadow-[0_14px_32px_rgba(75,33,26,0.08)]">
+              <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
                 <img
                   src={craft.detailImage}
                   alt="Traditional Kandyan palapethi lotus and curved foliage timber relief carving"
@@ -70,21 +76,21 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
                   className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
                 />
               </div>
-              <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#75472F]">
-                <span>02 — Palapethi &amp; Liyapatha Geometry</span>
-                <span>Aged Teak</span>
+              <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#F6E4B8]">
+                <span>02 — Kandyan Perahera Heritage</span>
+                <span className="text-[#D4AF37]">Aged Teak</span>
               </figcaption>
             </figure>
 
-            <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-7 sm:p-8 flex items-center gap-6">
-              <KandyanFloralSeal size={84} color="#75472F" className="shrink-0" />
+            <div className="bg-[#6E0F13]/85 border border-[#D4AF37]/45 p-7 sm:p-8 flex items-center gap-6">
+              <SesathaEmblem size={82} color="#D4AF37" className="shrink-0" />
               <div>
-                <p className="font-serif text-xl text-[#4B211A] leading-snug">
+                <p className="font-serif text-xl text-[#FAF8F3] leading-snug">
                   {craft.quote}
                 </p>
                 <Link
                   to="/about"
-                  className="mt-3 inline-flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.22em] text-[#852E2A] hover:text-[#4B211A]"
+                  className="mt-3 inline-flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.22em] text-[#D4AF37] hover:text-[#FAF8F3]"
                 >
                   Read Our Craft Philosophy <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -93,7 +99,7 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
           </div>
 
           <figure className="lg:col-span-3 lg:mt-8">
-            <div className="aspect-[3/4] overflow-hidden rounded-sm bg-[#F2EADF] shadow-[0_14px_32px_rgba(75,33,26,0.08)]">
+            <div className="aspect-[3/4] overflow-hidden rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
               <img
                 src={craft.grainImage}
                 alt="Hand-planed Sri Lankan mahogany and teak hardwood grain"
@@ -102,13 +108,16 @@ export const KandyanCraftsmanshipSection: React.FC = () => {
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
               />
             </div>
-            <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#75472F]">
+            <figcaption className="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-[0.2em] text-[#F6E4B8]">
               <span>03 — Satin Oil Grain</span>
-              <span>Solid Timber</span>
+              <span className="text-[#D4AF37]">Solid Timber</span>
             </figcaption>
           </figure>
         </div>
       </div>
+
+      {/* Bottom Perahera Ralipalam Canopy Festoon */}
+      <PeraheraRalipalamBorder fillColor="#7A1115" className="bg-[#FAF8F3]" />
     </section>
   );
 };

@@ -34,7 +34,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Brand / Category Badge */}
         {(product.brand || product.badge) && (
-          <span className="absolute top-2.5 left-2.5 bg-[#FAF8F3]/95 px-2 py-0.5 text-[0.58rem] sm:text-[0.62rem] uppercase tracking-[0.16em] text-[#4B211A] border border-[#B28B68]/25 rounded-sm">
+          <span className="absolute top-2.5 left-2.5 bg-[#FAF8F3]/95 px-2 py-0.5 text-[0.58rem] sm:text-[0.62rem] uppercase tracking-[0.16em] text-[#8E161A] border border-[#B28B68]/25 rounded-sm">
             {product.brand || product.badge}
           </span>
         )}
@@ -46,8 +46,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           className={`absolute top-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${
             saved
-              ? 'bg-[#852E2A] text-[#FAF8F3]'
-              : 'bg-[#FAF8F3]/92 text-[#4B211A] hover:bg-[#4B211A] hover:text-[#FAF8F3]'
+              ? 'bg-[#B91C20] text-[#FAF8F3]'
+              : 'bg-[#FAF8F3]/92 text-[#8E161A] hover:bg-[#8E161A] hover:text-[#FAF8F3]'
           }`}
         >
           <Heart className="w-3.5 h-3.5" fill={saved ? 'currentColor' : 'none'} strokeWidth={1.6} />
@@ -58,7 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             type="button"
             onClick={() => setActiveProduct(product)}
-            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#25211F]/75 text-[#FAF8F3] text-[0.6rem] tracking-wide hover:bg-[#4B211A] transition-colors cursor-pointer"
+            className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#25211F]/75 text-[#FAF8F3] text-[0.6rem] tracking-wide hover:bg-[#8E161A] transition-colors cursor-pointer"
           >
             <Images className="w-3 h-3" />
             <span>{photoCount} Photos</span>
@@ -78,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             onClick={() => setActiveProduct(product)}
             className="text-left mt-1 block w-full cursor-pointer"
           >
-            <h3 className="font-serif text-[1.02rem] sm:text-[1.18rem] leading-snug text-[#25211F] group-hover:text-[#852E2A] transition-colors">
+            <h3 className="font-serif text-[1.02rem] sm:text-[1.18rem] leading-snug text-[#25211F] group-hover:text-[#B91C20] transition-colors">
               {product.name}
             </h3>
           </button>
@@ -95,19 +95,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         <div className="mt-3.5 pt-3 border-t border-[#F2EADF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <p className="text-sm sm:text-[0.98rem] font-semibold text-[#852E2A] tracking-[0.01em]">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm sm:text-[0.98rem] font-semibold text-[#B91C20] tracking-[0.01em]">
               {formatLKR(product.price)}
             </p>
-            <p className="text-[0.62rem] text-[#75472F]/85 truncate max-w-[160px]">
+            <p className="text-[0.62rem] text-[#75472F]/85 truncate">
               {product.woodOrMaterial}
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setActiveProduct(product)}
-              className="flex-1 sm:flex-none px-2.5 py-1.5 border border-[#B28B68]/45 text-[#4B211A] text-[0.62rem] uppercase tracking-[0.14em] hover:border-[#4B211A] hover:bg-[#FAF8F3] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
+              className="flex-1 sm:flex-none px-2.5 py-1.5 border border-[#B28B68]/45 text-[#8E161A] text-[0.62rem] uppercase tracking-[0.14em] hover:border-[#8E161A] hover:bg-[#FAF8F3] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
             >
               <Eye className="w-3 h-3" />
               View
@@ -116,7 +116,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               type="button"
               onClick={() => addToCart(product)}
               aria-label={`Add ${product.name} to bag`}
-              className="flex-1 sm:flex-none px-2.5 py-1.5 bg-[#4B211A] text-[#FAF8F3] text-[0.62rem] uppercase tracking-[0.14em] hover:bg-[#852E2A] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
+              className="flex-1 sm:flex-none px-2.5 py-1.5 bg-[#8E161A] text-[#FAF8F3] text-[0.62rem] uppercase tracking-[0.14em] hover:bg-[#B91C20] transition-colors inline-flex items-center justify-center gap-1 cursor-pointer"
             >
               <ShoppingBag className="w-3 h-3" />
               Add
