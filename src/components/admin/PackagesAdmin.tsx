@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import type { RoomPackage } from '../../data/kadallaData';
 import { ImageUploader } from './ImageUploader';
@@ -20,7 +21,7 @@ const createEmptyPackage = (): RoomPackage => ({
   category: 'Complete Bedroom Packages',
   tagline: '',
   priceLabel: 'Custom Quotation',
-  image: '/images/hero-bedroom.png',
+  image: '/images/card-bedroom.png',
   description: '',
   includes: ['King size solid wood bed', 'Two bedside tables'],
   recommendedTimber: ['Seasoned Mahogany', 'Grade-A Teak'],
@@ -57,23 +58,35 @@ export const PackagesAdmin: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl text-[#25211F]">Room Packages Manager</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#25211F]">
+            Packages Page{' '}
+            <span className="text-base font-sans text-[#75472F]">({content.packages.length})</span>
+          </h2>
           <p className="text-xs text-[#75472F] mt-1">
-            Add or update complete room, home, villa & custom interior packages.
+            Add, edit, or delete complete room, home, villa &amp; custom interior packages shown on /packages.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(createEmptyPackage());
-            setIsNew(true);
-          }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" /> Add Package
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/packages"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[#B28B68]/40 text-[#75472F] text-[0.66rem] uppercase tracking-[0.18em] hover:border-[#8E161A] hover:text-[#8E161A]"
+          >
+            Open Live Page <ExternalLink className="w-3 h-3" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(createEmptyPackage());
+              setIsNew(true);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add Package
+          </button>
+        </div>
       </div>
 
       {editing && (
@@ -279,6 +292,7 @@ export const PackagesAdmin: React.FC = () => {
                 onClick={() => {
                   setEditing({ ...pkg });
                   setIsNew(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                 aria-label={`Edit ${pkg.name}`}

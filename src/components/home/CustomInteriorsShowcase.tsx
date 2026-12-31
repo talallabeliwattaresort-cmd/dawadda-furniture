@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Upload } from 'lucide-react';
 import { KandyanCornerOrnament } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const CustomInteriorsShowcase: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -17,8 +18,9 @@ export const CustomInteriorsShowcase: React.FC = React.memo(() => {
             <img
               src={data.image}
               alt="Custom Sri Lankan wooden interiors — carved doors, timber partitions and pantry cabinetry"
-              width={960}
-              height={540}
+              width={760}
+              height={427}
+              loading={DEVICE_PROFILE.imageLoading}
               decoding="async"
               fetchPriority="low"
               className="w-full h-full object-cover"

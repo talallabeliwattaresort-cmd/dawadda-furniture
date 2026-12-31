@@ -225,6 +225,31 @@
   transform-origin: left;
 }
 
+/* Isolate footer layout/style from document scroll */
+footer {
+  contain: layout style;
+}
+
+/* Low-end device GPU fill-rate & VRAM saver mode (keeps exact branding & borders) */
+html[data-perf="low"] .perahera-section,
+html[data-perf="low"] .perahera-section.perahera-pattern {
+  background-image: none;
+  background-color: #8E161A;
+}
+
+html[data-perf="low"] .perf-watermark {
+  display: none;
+}
+
+html[data-perf="low"] main img {
+  transition: none !important;
+  transform: none !important;
+}
+
+html[data-perf="low"] main [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

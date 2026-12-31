@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import { KandyanArchOverlay, LiyawelaDivider } from '../kandyan/KandyanArtwork';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const CategorySelection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -40,8 +41,9 @@ export const CategorySelection: React.FC = React.memo(() => {
                   <img
                     src={cat.image}
                     alt={cat.title}
-                    width={680}
-                    height={510}
+                    width={520}
+                    height={390}
+                    loading={DEVICE_PROFILE.imageLoading}
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"

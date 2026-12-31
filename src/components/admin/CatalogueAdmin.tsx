@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, Pencil, Plus, Save, Search, Trash2, X } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import {
   formatLKR,
@@ -10,6 +11,8 @@ import {
   type Product,
 } from '../../data/kadallaData';
 import { ImageUploader } from './ImageUploader';
+
+export type AdminCatalogueDivision = 'furniture' | 'electrical' | 'power-tools';
 
 const MAIN_CATS: MainCategory[] = [
   'Furniture',
@@ -41,38 +44,148 @@ const ELECTRICAL_CATS: ElectricalSubCategory[] = [
   'Home Appliances',
 ];
 
-const createEmptyProduct = (): Product => ({
-  id: `prod-${Date.now()}`,
-  name: '',
-  sku: '',
-  brand: 'Ivory Furnitures',
-  sinhalaSubtitle: '',
-  mainCategory: 'Furniture',
-  subCategory: 'Individual Furniture',
-  price: 125000,
-  isDemoPrice: false,
-  image: '/images/hero-living.png',
-  gallery: ['/images/hero-living.png'],
-  shortDescription: '',
-  description: '',
-  woodOrMaterial: 'Solid Seasoned Mahogany',
-  finishOptions: ['Deep Heritage Mahogany', 'Warm Satin Teak'],
-  dimensions: '',
-  specs: [{ label: 'Material', value: 'Solid Hardwood' }],
-  badge: '',
-});
+const createEmptyProduct = (presetDivision?: AdminCatalogueDivision): Product => {
+  if (presetDivision === 'electrical') {
+    return {
+      id: `prod-${Date.now()}`,
+      name: '',
+      sku: '',
+      brand: 'Innovex',
+      sinhalaSubtitle: '',
+      mainCategory: 'Electrical & Home Appliances',
+      subCategory: 'Electrical & Home Appliances',
+      electricalCategory: 'Kitchen Appliances',
+      price: 25000,
+      isDemoPrice: false,
+      image: '/images/cat-electrical.png',
+      gallery: ['/images/cat-electrical.png'],
+      shortDescription: '',
+      description: '',
+      woodOrMaterial: 'Food-Grade Steel & Thermal Body',
+      finishOptions: ['Standard'],
+      dimensions: '',
+      specs: [{ label: 'Brand', value: 'Innovex' }],
+      badge: '',
+    };
+  }
+  if (presetDivision === 'power-tools') {
+    return {
+      id: `prod-${Date.now()}`,
+      name: '',
+      sku: '',
+      brand: 'Humhon',
+      sinhalaSubtitle: '',
+      mainCategory: 'Power Tools',
+      subCategory: 'Power Tools',
+      powerToolCategory: 'Drilling & Fastening',
+      price: 18500,
+      isDemoPrice: false,
+      image: '/images/tool-drill.png',
+      gallery: ['/images/tool-drill.png'],
+      shortDescription: '',
+      description: '',
+      woodOrMaterial: 'Industrial Metal Gear & Composite Grip',
+      finishOptions: ['Standard Kit'],
+      dimensions: '',
+      specs: [{ label: 'Brand', value: 'Humhon' }],
+      badge: '',
+    };
+  }
+  return {
+    id: `prod-${Date.now()}`,
+    name: '',
+    sku: '',
+    brand: 'Ivory Furnitures',
+    sinhalaSubtitle: '',
+    mainCategory: 'Furniture',
+    subCategory: 'Individual Furniture',
+    price: 125000,
+    isDemoPrice: false,
+    image: '/images/card-living.png',
+    gallery: ['/images/card-living.png'],
+    shortDescription: '',
+    description: '',
+    woodOrMaterial: 'Solid Seasoned Mahogany',
+    finishOptions: ['Deep Heritage Mahogany', 'Warm Satin Teak'],
+    dimensions: '',
+    specs: [{ label: 'Material', value: 'Solid Hardwood' }],
+    badge: '',
+  };
+};
 
-export const CatalogueAdmin: React.FC = () => {
+interface CatalogueAdminProps {
+  presetDivision?: AdminCatalogueDivision;
+}
+
+export const CatalogueAdmin: React.FC<CatalogueAdminProps> = ({ presetDivision }) => {
   const { content, updateProducts } = useSiteContent();
   const [editing, setEditing] = useState<Product | null>(null);
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [filter, setFilter] = useState<string>('All');
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<string>(
+    presetDivision === 'electrical'
+      ? 'Electrical & Home Appliances'
+      : presetDivision === 'power-tools'
+        ? 'Power Tools'
+        : presetDivision === 'furniture'
+          ? 'Furniture & Mattresses'
+          : 'All'
+  );
 
-  const filtered =
-    filter === 'All'
-      ? content.products
-      : content.products.filter((p) => p.mainCategory === filter);
+  const pageMeta =
+    presetDivision === 'furniture'
+      ? {
+          title: 'Furniture Items Page',
+          subtitle:
+            'Manage all Solid Wood Furniture, Piyestra & Kingstar Melamine items, and Mattresses shown on /furniture.',
+          livePath: '/furniture',
+          addLabel: 'Add Furniture Item',
+        }
+      : presetDivision === 'electrical'
+        ? {
+            title: 'Electrical & Appliances Page',
+            subtitle:
+              'Manage Innovex rice cookers, washing machines, and home electrical appliances shown on /electrical.',
+            livePath: '/electrical',
+            addLabel: 'Add Appliance',
+          }
+        : presetDivision === 'power-tools'
+          ? {
+              title: 'Power Tools Page',
+              subtitle:
+                'Manage Humhon, SMT & Wipro drills, sanders, circular saws and accessories shown on /power-tools.',
+              livePath: '/power-tools',
+              addLabel: 'Add Power Tool',
+            }
+          : {
+              title: 'All Catalogue Items',
+              subtitle: 'Manage products across Furniture, Appliances & Power Tools.',
+              livePath: '/catalogue',
+              addLabel: 'Add Product',
+            };
+
+  const filtered = useMemo(() => {
+    let list = content.products;
+    if (filter === 'Furniture & Mattresses') {
+      list = list.filter(
+        (p) => p.mainCategory === 'Furniture' || p.mainCategory === 'Mattresses'
+      );
+    } else if (filter !== 'All') {
+      list = list.filter((p) => p.mainCategory === filter);
+    }
+    const q = search.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          (p.sku ?? '').toLowerCase().includes(q) ||
+          (p.brand ?? '').toLowerCase().includes(q) ||
+          p.subCategory.toLowerCase().includes(q)
+      );
+    }
+    return list;
+  }, [content.products, filter, search]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,43 +220,71 @@ export const CatalogueAdmin: React.FC = () => {
     if (editing?.id === id) setEditing(null);
   };
 
+  const filterOptions =
+    presetDivision === 'furniture'
+      ? ['Furniture & Mattresses', 'Furniture', 'Mattresses', 'All']
+      : ['All', ...MAIN_CATS];
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl text-[#25211F]">Catalogue Manager</h2>
-          <p className="text-xs text-[#75472F] mt-1">
-            Add, edit, or delete Furniture, Mattresses & Power Tools. Saved to Firestore.
-          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#25211F]">
+            {pageMeta.title}{' '}
+            <span className="text-base font-sans text-[#75472F]">({filtered.length})</span>
+          </h2>
+          <p className="text-xs text-[#75472F] mt-1">{pageMeta.subtitle}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(createEmptyProduct());
-            setIsNew(true);
-          }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" /> Add Product
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to={pageMeta.livePath}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[#B28B68]/40 text-[#75472F] text-[0.66rem] uppercase tracking-[0.18em] hover:border-[#8E161A] hover:text-[#8E161A]"
+          >
+            Open Live Page <ExternalLink className="w-3 h-3" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(createEmptyProduct(presetDivision));
+              setIsNew(true);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] transition-colors cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" /> {pageMeta.addLabel}
+          </button>
+        </div>
       </div>
 
-      {/* Category Filter */}
-      <div className="flex flex-wrap gap-2">
-        {['All', ...MAIN_CATS].map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setFilter(cat)}
-            className={`px-3.5 py-1.5 text-[0.68rem] uppercase tracking-[0.18em] border cursor-pointer ${
-              filter === cat
-                ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
-                : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+      {/* Category Filter + Search Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {filterOptions.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              className={`px-3.5 py-1.5 text-[0.66rem] uppercase tracking-[0.16em] border cursor-pointer ${
+                filter === cat
+                  ? 'border-[#8E161A] bg-[#8E161A] text-[#FAF8F3]'
+                  : 'border-[#B28B68]/30 bg-[#FFFFFF] text-[#25211F]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="w-3.5 h-3.5 text-[#75472F] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search name, SKU, brand..."
+            className="w-full bg-[#FFFFFF] border border-[#B28B68]/35 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#8E161A]"
+          />
+        </div>
       </div>
 
       {/* Editor Modal / Inline Drawer */}
@@ -512,6 +653,7 @@ export const CatalogueAdmin: React.FC = () => {
                 onClick={() => {
                   setEditing({ ...product });
                   setIsNew(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 aria-label={`Edit ${product.name}`}
                 className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"

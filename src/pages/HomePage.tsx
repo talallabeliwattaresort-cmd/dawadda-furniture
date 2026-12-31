@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { warmDecodeImages } from '../lib/imagePreloader';
+import { DEVICE_PROFILE } from '../lib/deviceTier';
 import { HeroSection } from '../components/home/HeroSection';
 import { CategorySelection } from '../components/home/CategorySelection';
 import { ShopBySpace } from '../components/home/ShopBySpace';
@@ -239,7 +240,7 @@ export const HomePage: React.FC = () => {
         className="relative perahera-section perahera-pattern overflow-hidden scroll-mt-20"
       >
         <div
-          className="pointer-events-none absolute -right-24 -top-24 w-[420px] opacity-[0.07]"
+          className="perf-watermark pointer-events-none absolute -right-24 -top-24 w-[420px] opacity-[0.07]"
           aria-hidden="true"
         >
           <KandyanWatermark color="#D4AF37" />
@@ -361,8 +362,9 @@ export const HomePage: React.FC = () => {
                 <img
                   src="/images/craft-hands.png"
                   alt="Ivory Furnitures and Wood Workers leadership and craftsmanship"
-                  width={570}
-                  height={760}
+                  width={390}
+                  height={520}
+                  loading={DEVICE_PROFILE.imageLoading}
                   decoding="async"
                   fetchPriority="low"
                   className="w-full h-full object-cover"
@@ -423,8 +425,9 @@ export const HomePage: React.FC = () => {
                 <img
                   src="/images/craft-detail.png"
                   alt="Ivory Furnitures woodworking heritage"
-                  width={760}
-                  height={570}
+                  width={520}
+                  height={390}
+                  loading={DEVICE_PROFILE.imageLoading}
                   decoding="async"
                   fetchPriority="low"
                   className="w-full h-full object-cover"
@@ -504,8 +507,9 @@ export const HomePage: React.FC = () => {
                   <img
                     src={pkg.image}
                     alt={pkg.name}
-                    width={680}
-                    height={425}
+                    width={520}
+                    height={325}
+                    loading={DEVICE_PROFILE.imageLoading}
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"

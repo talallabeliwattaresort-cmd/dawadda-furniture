@@ -3,6 +3,7 @@ import { Eye, Heart, Images, ShoppingBag } from 'lucide-react';
 import type { Product } from '../../data/kadallaData';
 import { formatLKR } from '../../data/kadallaData';
 import { useStoreActions, useStoreData } from '../../context/StoreContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 interface ProductCardProps {
   product: Product;
@@ -27,8 +28,9 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({ product }) 
           <img
             src={product.image}
             alt={product.name}
-            width={680}
-            height={510}
+            width={520}
+            height={390}
+            loading={DEVICE_PROFILE.imageLoading}
             decoding="async"
             fetchPriority="low"
             className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"

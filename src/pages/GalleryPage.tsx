@@ -140,8 +140,9 @@ export const GalleryPage: React.FC = () => {
                   <img
                     src={project.image}
                     alt={project.title}
-                    width={680}
-                    height={510}
+                    width={520}
+                    height={390}
+                    loading="lazy"
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"

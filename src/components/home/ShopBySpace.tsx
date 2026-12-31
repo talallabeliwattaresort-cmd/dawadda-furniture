@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const ShopBySpace: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -42,8 +43,9 @@ export const ShopBySpace: React.FC = React.memo(() => {
                     <img
                       src={space.image}
                       alt={space.name}
-                      width={760}
-                      height={475}
+                      width={520}
+                      height={325}
+                      loading={DEVICE_PROFILE.imageLoading}
                       decoding="async"
                       fetchPriority="low"
                       className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
@@ -130,8 +132,9 @@ export const ShopBySpace: React.FC = React.memo(() => {
                   <img
                     src={selectedRemaining.image}
                     alt={selectedRemaining.name}
-                    width={760}
-                    height={475}
+                    width={520}
+                    height={325}
+                    loading={DEVICE_PROFILE.imageLoading}
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover"

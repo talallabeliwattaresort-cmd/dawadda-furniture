@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ExternalLink, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
 import type { GalleryProject } from '../../data/kadallaData';
 import { ImageUploader } from './ImageUploader';
@@ -16,9 +17,10 @@ const GAL_CATS: GalleryProject['category'][] = [
 const createEmptyGalleryItem = (): GalleryProject => ({
   id: `gal-${Date.now()}`,
   title: '',
-  location: 'Colombo — Private Residence',
+  location: 'Kandy — Private Residence',
   category: 'Living Rooms',
-  image: '/images/hero-living.png',
+  image: '/images/card-living.png',
+  gallery: ['/images/card-living.png'],
   aspect: 'wide',
   framed: false,
   description: '',
@@ -55,23 +57,35 @@ export const GalleryAdmin: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#FFFFFF] border border-[#B28B68]/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-serif text-3xl text-[#25211F]">Gallery Portfolio Manager</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl text-[#25211F]">
+            Gallery Page{' '}
+            <span className="text-base font-sans text-[#75472F]">({content.gallery.length})</span>
+          </h2>
           <p className="text-xs text-[#75472F] mt-1">
-            Upload project photography to Cloudflare R2 and manage masonry portfolio captions.
+            Upload single or multi-photo completed projects shown on /gallery.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(createEmptyGalleryItem());
-            setIsNew(true);
-          }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.7rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" /> Add Project
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/gallery"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 border border-[#B28B68]/40 text-[#75472F] text-[0.66rem] uppercase tracking-[0.18em] hover:border-[#8E161A] hover:text-[#8E161A]"
+          >
+            Open Live Page <ExternalLink className="w-3 h-3" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(createEmptyGalleryItem());
+              setIsNew(true);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8E161A] text-[#FAF8F3] text-[0.68rem] uppercase tracking-[0.2em] hover:bg-[#B91C20] cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add Project
+          </button>
+        </div>
       </div>
 
       {editing && (
@@ -315,6 +329,7 @@ export const GalleryAdmin: React.FC = () => {
                   onClick={() => {
                     setEditing({ ...item });
                     setIsNew(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="p-2 border border-[#B28B68]/30 text-[#8E161A] hover:bg-[#F2EADF] cursor-pointer"
                   aria-label={`Edit ${item.title}`}

@@ -9,6 +9,7 @@ import {
   SesathaEmblem,
 } from '../kandyan/KandyanArtwork';
 import { useSiteContent } from '../../context/SiteContentContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -21,7 +22,7 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
 
       {/* Enormous Ultra-Subtle Gold Perahera Medallion Watermark */}
       <div
-        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[680px] sm:w-[860px] opacity-[0.07]"
+        className="perf-watermark pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[680px] sm:w-[860px] opacity-[0.07]"
         aria-hidden="true"
       >
         <KandyanWatermark color="#D4AF37" />
@@ -54,8 +55,9 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
               <img
                 src={craft.handsImage}
                 alt="Master Sri Lankan woodcarver shaping mahogany with a traditional chisel"
-                width={570}
-                height={760}
+                width={390}
+                height={520}
+                loading={DEVICE_PROFILE.imageLoading}
                 decoding="async"
                 fetchPriority="low"
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
@@ -73,8 +75,9 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
                 <img
                   src={craft.detailImage}
                   alt="Traditional Kandyan palapethi lotus and curved foliage timber relief carving"
-                  width={760}
-                  height={570}
+                  width={520}
+                  height={390}
+                  loading={DEVICE_PROFILE.imageLoading}
                   decoding="async"
                   fetchPriority="low"
                   className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
@@ -107,8 +110,9 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
               <img
                 src={craft.grainImage}
                 alt="Hand-planed Sri Lankan mahogany and teak hardwood grain"
-                width={570}
-                height={760}
+                width={390}
+                height={520}
+                loading={DEVICE_PROFILE.imageLoading}
                 decoding="async"
                 fetchPriority="low"
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"

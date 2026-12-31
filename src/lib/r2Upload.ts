@@ -2,14 +2,98 @@ export interface R2UploadResult {
   url: string;
   key: string;
   source: 'r2' | 'local-preview';
+  width?: number;
+  height?: number;
+  sizeKB?: number;
 }
 
 export const isR2Configured = Boolean(import.meta.env.VITE_R2_UPLOAD_ENDPOINT);
 
+interface CompressedImage {
+  blob: Blob;
+  dataUrl: string;
+  width: number;
+  height: number;
+  filename: string;
+}
+
+/**
+ * Resizes and compresses uploaded images in the browser before uploading to R2
+ * or storing locally, preventing huge 5-10 MB phone photos from slowing down
+ * the live site or overflowing localStorage / Firestore document limits.
+ */
+async function compressImageFile(
+  file: File,
+  folder: string
+): Promise<CompressedImage> {
+  const maxDim = folder === 'hero' ? 1100 : folder === 'interiors' ? 840 : 720;
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Could not decode selected image file.'));
+      el.src = objectUrl;
+    });
+
+    const srcW = img.naturalWidth || img.width;
+    const srcH = img.naturalHeight || img.height;
+    const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+    const width = Math.max(1, Math.round(srcW * scale));
+    const height = Math.max(1, Math.round(srcH * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('Canvas 2D context unavailable.');
+    }
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, width, height);
+
+    // Keep PNG when file is small/logo/transparent, otherwise crisp JPEG for small local/R2 size
+    const keepPng = file.type === 'image/png' && (folder === 'logo' || file.size < 180 * 1024);
+    const mime = keepPng ? 'image/png' : 'image/jpeg';
+    const quality = folder === 'hero' ? 0.84 : 0.82;
+
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => (b ? resolve(b) : reject(new Error('Image compression failed.'))),
+        mime,
+        quality
+      );
+    });
+
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error('Failed to encode compressed image.'));
+      reader.readAsDataURL(blob);
+    });
+
+    const baseName = file.name.replace(/\.[^.]+$/, '');
+    const ext = keepPng ? 'png' : 'jpg';
+
+    return {
+      blob,
+      dataUrl,
+      width,
+      height,
+      filename: `${baseName}.${ext}`,
+    };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 /**
  * Uploads an image file to Cloudflare R2 via the configured Worker / API endpoint.
- * Falls back gracefully to a local data URL preview when VITE_R2_UPLOAD_ENDPOINT
- * is not yet configured, so the admin panel remains fully testable locally.
+ * Automatically resizes & optimizes images on the client first, and falls back
+ * cleanly to a compact data URL when VITE_R2_UPLOAD_ENDPOINT is not configured.
  */
 export async function uploadImageToR2(
   file: File,
@@ -23,14 +107,22 @@ export async function uploadImageToR2(
     throw new Error('Only image files (JPG, PNG, WebP, AVIF) are supported.');
   }
 
-  if (file.size > 15 * 1024 * 1024) {
-    throw new Error('Image size must be under 15 MB.');
+  if (file.size > 20 * 1024 * 1024) {
+    throw new Error('Image size must be under 20 MB.');
   }
+
+  onProgress?.(20);
+  const compressed = await compressImageFile(file, folder);
+  const sizeKB = Math.max(1, Math.round(compressed.blob.size / 1024));
+  onProgress?.(45);
 
   // Production Cloudflare R2 upload via Cloudflare Worker / serverless endpoint
   if (endpoint) {
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append(
+      'file',
+      new File([compressed.blob], compressed.filename, { type: compressed.blob.type })
+    );
     formData.append('folder', folder);
 
     return new Promise<R2UploadResult>((resolve, reject) => {
@@ -43,7 +135,7 @@ export async function uploadImageToR2(
 
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable && onProgress) {
-          onProgress(Math.round((event.loaded / event.total) * 100));
+          onProgress(45 + Math.round((event.loaded / event.total) * 55));
         }
       };
 
@@ -57,8 +149,11 @@ export async function uploadImageToR2(
             }
             resolve({
               url: data.url,
-              key: data.key ?? file.name,
+              key: data.key ?? compressed.filename,
               source: 'r2',
+              width: compressed.width,
+              height: compressed.height,
+              sizeKB,
             });
           } catch {
             reject(new Error('Invalid JSON response from R2 upload endpoint.'));
@@ -80,19 +175,14 @@ export async function uploadImageToR2(
     });
   }
 
-  // Local fallback preview when R2 Worker endpoint is not yet set in .env
-  onProgress?.(40);
-  const dataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error('Failed to read local image file.'));
-    reader.readAsDataURL(file);
-  });
+  // Compact local/Firestore-safe fallback when R2 Worker endpoint is not set in .env
   onProgress?.(100);
-
   return {
-    url: dataUrl,
-    key: `local-preview/${folder}/${file.name}`,
+    url: compressed.dataUrl,
+    key: `local-preview/${folder}/${compressed.filename}`,
     source: 'local-preview',
+    width: compressed.width,
+    height: compressed.height,
+    sizeKB,
   };
 }

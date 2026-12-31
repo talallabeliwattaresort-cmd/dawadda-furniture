@@ -4,6 +4,8 @@
  * so scrolling past image-heavy sections never stalls Lenis with on-the-fly WebP decoding.
  */
 
+import { DEVICE_PROFILE } from './deviceTier';
+
 const warmedUrls = new Set<string>();
 
 type IdleWindow = Window & {
@@ -12,6 +14,9 @@ type IdleWindow = Window & {
 };
 
 export function warmDecodeImages(urls: readonly string[]): () => void {
+  // Never saturate RAM, VRAM, CPU, or mobile data on low-end / Save-Data devices
+  if (DEVICE_PROFILE.isLowEnd || DEVICE_PROFILE.saveData) return () => {};
+
   const queue = Array.from(new Set(urls)).filter(
     (url) => Boolean(url) && !warmedUrls.has(url)
   );

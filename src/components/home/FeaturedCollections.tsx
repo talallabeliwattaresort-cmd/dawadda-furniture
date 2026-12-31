@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const FeaturedCollections: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -36,8 +37,9 @@ export const FeaturedCollections: React.FC = React.memo(() => {
                   <img
                     src={col.image}
                     alt={col.name}
-                    width={760}
-                    height={570}
+                    width={520}
+                    height={390}
+                    loading={DEVICE_PROFILE.imageLoading}
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
@@ -49,6 +51,7 @@ export const FeaturedCollections: React.FC = React.memo(() => {
                     alt={`${col.name} detail`}
                     width={128}
                     height={128}
+                    loading="lazy"
                     decoding="async"
                     fetchPriority="low"
                     className="w-full h-full object-cover"

@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 interface LogoProps {
   light?: boolean;
@@ -424,6 +425,7 @@ export const KandyanWatermark: React.FC<{ className?: string; color?: string }> 
   className = '',
   color = '#D4AF37',
 }) => {
+  if (DEVICE_PROFILE.isLowEnd) return null;
   return (
     <img
       src={getWatermarkDataUrl(color)}

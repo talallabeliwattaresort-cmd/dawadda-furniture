@@ -1,14 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { useStoreOverlays } from '../../context/StoreContext';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 /**
- * Silky-smooth Lenis momentum scroll engine.
- * - allowNestedScroll: false prevents getComputedStyle/scrollHeight forced layout on every wheel tick
- *   (overlays and modals use data-lenis-prevent explicitly instead)
- * - Uses Lenis autoRaf which automatically sleeps at 0% CPU when idle
- * - Keeps mobile touch scrolling 100% native (syncTouch: false)
+ * Adaptive scroll controller:
+ * - Low-end / touch / 2-4 GB RAM / 2-4 core / Save-Data devices: never download or run Lenis,
+ *   letting the browser's hardware GPU compositor thread handle scrolling at full 60fps.
+ * - Capable desktop devices: dynamically loads Lenis for silky momentum wheel scrolling.
  */
 export const SmoothScroll: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -16,25 +16,43 @@ export const SmoothScroll: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (DEVICE_PROFILE.isLowEnd) return;
 
-    const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.095,
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: 0.9,
-      autoResize: true,
-      allowNestedScroll: false,
-      stopInertiaOnNavigate: true,
-      anchors: { offset: -80 },
+    let cancelled = false;
+    let instance: Lenis | null = null;
+    let resizeTimer: number | null = null;
+
+    const handleResize = () => {
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        instance?.resize();
+      }, 180);
+    };
+
+    void import('lenis').then(({ default: LenisCtor }) => {
+      if (cancelled) return;
+      instance = new LenisCtor({
+        autoRaf: true,
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.9,
+        autoResize: false,
+        allowNestedScroll: false,
+        stopInertiaOnNavigate: true,
+        anchors: { offset: -80 },
+      });
+      lenisRef.current = instance;
+      window.addEventListener('resize', handleResize, { passive: true });
     });
 
-    lenisRef.current = lenis;
-
     return () => {
-      lenis.destroy();
+      cancelled = true;
+      window.removeEventListener('resize', handleResize);
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      if (instance) {
+        instance.destroy();
+      }
       lenisRef.current = null;
     };
   }, []);
@@ -62,7 +80,10 @@ export const SmoothScroll: React.FC = () => {
         if (lenis) {
           lenis.scrollTo(target, { offset: -80 });
         } else {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({
+            behavior: DEVICE_PROFILE.isLowEnd ? 'auto' : 'smooth',
+            block: 'start',
+          });
         }
         return true;
       };

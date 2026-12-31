@@ -6,6 +6,7 @@ import {
   KandyanCornerOrnament,
   PeraheraProcessionBorder,
 } from '../kandyan/KandyanArtwork';
+import { DEVICE_PROFILE } from '../../lib/deviceTier';
 
 export const HeroSection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
@@ -23,6 +24,7 @@ export const HeroSection: React.FC = React.memo(() => {
 
   // Pause hero slide crossfades whenever scrolled past the hero so background timers never steal frames
   useEffect(() => {
+    if (DEVICE_PROFILE.isLowEnd) return;
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
@@ -34,7 +36,7 @@ export const HeroSection: React.FC = React.memo(() => {
   }, []);
 
   useEffect(() => {
-    if (!inView || slides.length <= 1) return;
+    if (DEVICE_PROFILE.isLowEnd || !inView || slides.length <= 1) return;
     const interval = window.setInterval(() => {
       setActiveSlide((prev) => {
         const next = (prev + 1) % slides.length;
@@ -58,8 +60,8 @@ export const HeroSection: React.FC = React.memo(() => {
                 key={s.id}
                 src={s.image}
                 alt={s.categoryLabel}
-                width={1200}
-                height={675}
+                width={1040}
+                height={585}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={idx === 0 ? 'high' : 'low'}
