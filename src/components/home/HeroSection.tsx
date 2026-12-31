@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
@@ -10,7 +10,9 @@ import {
 export const HeroSection: React.FC = React.memo(() => {
   const { content } = useSiteContent();
   const slides = content.siteText.heroSlides;
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [inView, setInView] = useState(true);
   // Track which slides have been visited so only Slide 0 decodes a full-HD bitmap on initial load (66% less initial Hero VRAM)
   const [loadedSlides, setLoadedSlides] = useState<Record<number, true>>({ 0: true });
 
@@ -19,7 +21,20 @@ export const HeroSection: React.FC = React.memo(() => {
     setLoadedSlides((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
   };
 
+  // Pause hero slide crossfades whenever scrolled past the hero so background timers never steal frames
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || slides.length <= 1) return;
     const interval = window.setInterval(() => {
       setActiveSlide((prev) => {
         const next = (prev + 1) % slides.length;
@@ -28,13 +43,13 @@ export const HeroSection: React.FC = React.memo(() => {
       });
     }, 7500);
     return () => window.clearInterval(interval);
-  }, [slides.length]);
+  }, [inView, slides.length]);
 
   const slide = slides[activeSlide] ?? slides[0];
 
   return (
-    <section className="relative flex flex-col w-full bg-[#1C1816]">
-      <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden bg-[#1C1816]">
+    <section ref={sectionRef} className="relative flex flex-col w-full bg-[#1C1816]">
+      <div className="relative h-[92vh] min-h-[580px] max-h-[920px] w-full overflow-hidden img-stage bg-[#1C1816]">
         {/* On-Demand GPU-Composited Opacity Crossfade */}
         <div className="absolute inset-0">
           {slides.map((s, idx) =>
@@ -43,6 +58,8 @@ export const HeroSection: React.FC = React.memo(() => {
                 key={s.id}
                 src={s.image}
                 alt={s.categoryLabel}
+                width={1280}
+                height={720}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
                 fetchPriority={idx === 0 ? 'high' : 'low'}

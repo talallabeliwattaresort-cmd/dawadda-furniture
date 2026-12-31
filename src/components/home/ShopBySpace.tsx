@@ -34,7 +34,7 @@ export const ShopBySpace: React.FC = React.memo(() => {
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
               >
                 <div
-                  className={`lg:col-span-7 overflow-hidden bg-[#F2EADF] ${
+                  className={`lg:col-span-7 overflow-hidden img-stage bg-[#F2EADF] ${
                     reversed ? 'lg:order-2 kandyan-corner-curve' : 'rounded-sm'
                   }`}
                 >
@@ -42,8 +42,10 @@ export const ShopBySpace: React.FC = React.memo(() => {
                     <img
                       src={space.image}
                       alt={space.name}
-                      loading="lazy"
+                      width={760}
+                      height={475}
                       decoding="async"
+                      fetchPriority="low"
                       className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                     />
                   </div>
@@ -124,12 +126,14 @@ export const ShopBySpace: React.FC = React.memo(() => {
                 key={selectedRemaining.id}
                 className="bg-[#FAF8F3] p-5 sm:p-7 border border-[#B28B68]/20"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#F2EADF] mb-6">
+                <div className="aspect-[16/10] overflow-hidden img-stage bg-[#F2EADF] mb-6">
                   <img
                     src={selectedRemaining.image}
                     alt={selectedRemaining.name}
-                    loading="lazy"
+                    width={760}
+                    height={475}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover"
                   />
                 </div>

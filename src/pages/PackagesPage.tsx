@@ -114,14 +114,17 @@ export const PackagesPage: React.FC = () => {
                 className="bg-[#FFFFFF] border border-[#B28B68]/25 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
               >
                 <div
-                  className={`lg:col-span-6 aspect-[16/11] lg:aspect-auto overflow-hidden bg-[#F2EADF] ${
+                  className={`lg:col-span-6 aspect-[16/11] lg:aspect-auto overflow-hidden img-stage bg-[#F2EADF] ${
                     reversed ? 'lg:order-2' : ''
                   }`}
                 >
                   <img
                     src={pkg.image}
                     alt={pkg.name}
-                    loading="lazy"
+                    width={680}
+                    height={468}
+                    decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover"
                   />
                 </div>

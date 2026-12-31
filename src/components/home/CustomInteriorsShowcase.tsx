@@ -13,18 +13,20 @@ export const CustomInteriorsShowcase: React.FC = React.memo(() => {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-0">
           {/* Architectural Photograph: columns 1–7 on row 1 */}
-          <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 aspect-[16/10] lg:aspect-[16/11] overflow-hidden rounded-sm bg-[#25211F] border border-[#D4AF37]/30 shadow-[0_14px_34px_rgba(37,33,31,0.12)]">
+          <div className="lg:col-start-1 lg:col-end-8 lg:row-start-1 aspect-[16/10] lg:aspect-[16/11] overflow-hidden img-stage rounded-sm bg-[#25211F] border border-[#D4AF37]/30 shadow-[0_8px_18px_rgba(37,33,31,0.12)]">
             <img
               src={data.image}
               alt="Custom Sri Lankan wooden interiors — carved doors, timber partitions and pantry cabinetry"
-              loading="lazy"
+              width={960}
+              height={540}
               decoding="async"
+              fetchPriority="low"
               className="w-full h-full object-cover"
             />
           </div>
 
           {/* Editorial Content Card: columns 7–12 on the exact same row (zero wrapping, zero overflow) */}
-          <div className="relative z-10 lg:col-start-7 lg:col-end-13 lg:row-start-1 mx-3 sm:mx-6 lg:mx-0 -mt-10 sm:-mt-14 lg:mt-0 bg-[#FFFFFF] p-7 sm:p-10 lg:p-12 border border-[#D4AF37]/45 border-t-4 border-t-[#8E161A] shadow-[0_18px_42px_rgba(90,12,16,0.1)]">
+          <div className="relative z-10 lg:col-start-7 lg:col-end-13 lg:row-start-1 mx-3 sm:mx-6 lg:mx-0 -mt-10 sm:-mt-14 lg:mt-0 bg-[#FFFFFF] p-7 sm:p-10 lg:p-12 border border-[#D4AF37]/45 border-t-4 border-t-[#8E161A] shadow-[0_10px_22px_rgba(90,12,16,0.1)]">
             <KandyanCornerOrnament
               color="#8E161A"
               flipX

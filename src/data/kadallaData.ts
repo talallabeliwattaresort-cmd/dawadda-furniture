@@ -178,7 +178,7 @@ export const MAIN_CATEGORIES = [
     sinhala: 'සියලුම ආකාරයේ ගෘහ භාණ්ඩ / ලී බඩු',
     description:
       'All types of solid wood furniture, room sets, Piyestra & Kingstar melamine furniture, mattresses and custom-crafted heirloom pieces.',
-    image: '/images/hero-living.webp',
+    image: '/images/card-living.webp',
     link: '/furniture',
     count: 'Solid Wood · Piyestra · Kingstar',
   },
@@ -212,7 +212,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Composed around conversation and warm timber',
     description:
       'Upholstered sofas framed in seasoned mahogany, sculptural coffee tables, and slatted consoles built in our Malpana workshop.',
-    image: '/images/hero-living.webp',
+    image: '/images/card-living.webp',
     catalogueFilter: 'Living Room Sets',
     itemCount: 'Living Suites & Lounge Pieces',
   },
@@ -223,7 +223,7 @@ export const SPACES: SpaceItem[] = [
     tagline: 'Quiet sanctuaries of hardwood & modern melamine',
     description:
       'From hand-carved king beds to Piyestra & Kingstar melamine wardrobes and dressing tables crafted for lasting everyday comfort.',
-    image: '/images/hero-bedroom.webp',
+    image: '/images/card-bedroom.webp',
     catalogueFilter: 'Bedroom Sets',
     itemCount: 'Beds, Wardrobes & Suites',
   },
@@ -293,7 +293,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Crafted in Kengalle, Kandy, each solid timber piece reflects enduring Sri Lankan woodcarving heritage balanced with modern comfort.',
     timber: 'Kiln-Seasoned Sri Lankan Mahogany',
-    image: '/images/hero-bedroom.webp',
+    image: '/images/card-bedroom.webp',
     accentImage: '/images/craft-detail.webp',
   },
   {
@@ -326,7 +326,7 @@ export const COLLECTIONS: CollectionItem[] = [
     description:
       'Stylish, durable and affordable furniture crafted by Ivory Furnitures and Wood Workers to enhance everyday living.',
     timber: 'Seasoned Teak, Mahogany & Natural Linen',
-    image: '/images/hero-living.webp',
+    image: '/images/card-living.webp',
     accentImage: '/images/product-console.webp',
   },
 ];
@@ -344,8 +344,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Kandyan Heritage Collection',
     price: 485000,
     isDemoPrice: true,
-    image: '/images/hero-bedroom.webp',
-    gallery: ['/images/hero-bedroom.webp', '/images/craft-detail.webp', '/images/craft-grain.webp'],
+    image: '/images/card-bedroom.webp',
+    gallery: ['/images/card-bedroom.webp', '/images/craft-detail.webp', '/images/craft-grain.webp'],
     shortDescription:
       'Complete master bedroom suite featuring a hand-carved mahogany king bed, twin bedside tables, wardrobe and dressing table.',
     description:
@@ -372,8 +372,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Contemporary Living Collection',
     price: 625000,
     isDemoPrice: true,
-    image: '/images/hero-living.webp',
-    gallery: ['/images/hero-living.webp', '/images/product-accent-chair.webp', '/images/craft-grain.webp'],
+    image: '/images/card-living.webp',
+    gallery: ['/images/card-living.webp', '/images/product-accent-chair.webp', '/images/craft-grain.webp'],
     shortDescription:
       'Grand 3+2+1 solid mahogany living room ensemble upholstered in breathable warm-ivory linen with carved timber coffee table.',
     description:
@@ -428,8 +428,8 @@ export const PRODUCTS: Product[] = [
     collection: 'The Kandyan Heritage Collection',
     price: 285000,
     isDemoPrice: true,
-    image: '/images/hero-bedroom.webp',
-    gallery: ['/images/hero-bedroom.webp', '/images/craft-hands.webp', '/images/craft-detail.webp'],
+    image: '/images/card-bedroom.webp',
+    gallery: ['/images/card-bedroom.webp', '/images/craft-hands.webp', '/images/craft-detail.webp'],
     shortDescription:
       'Statement solid mahogany king bed featuring a hand-carved Kandyan floral headboard and heavy-duty hardwood slat base.',
     description:
@@ -456,7 +456,7 @@ export const PRODUCTS: Product[] = [
     price: 145000,
     isDemoPrice: true,
     image: '/images/product-console.webp',
-    gallery: ['/images/product-console.webp', '/images/hero-living.webp', '/images/craft-grain.webp'],
+    gallery: ['/images/product-console.webp', '/images/card-living.webp', '/images/craft-grain.webp'],
     shortDescription:
       'Low architectural teak media console with vertical slatted sliding doors, concealed cable channels and brass legs.',
     description:
@@ -483,7 +483,7 @@ export const PRODUCTS: Product[] = [
     price: 95000,
     isDemoPrice: true,
     image: '/images/product-accent-chair.webp',
-    gallery: ['/images/product-accent-chair.webp', '/images/hotel-villa.webp', '/images/hero-living.webp'],
+    gallery: ['/images/product-accent-chair.webp', '/images/hotel-villa.webp', '/images/card-living.webp'],
     shortDescription:
       'Sculpted solid teak lounge chair with hand-woven natural rattan cane side panels and warm-ivory linen cushions.',
     description:
@@ -516,7 +516,7 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/images/product-melamine-wardrobe.webp',
       '/images/space-storage.webp',
-      '/images/hero-bedroom.webp',
+      '/images/card-bedroom.webp',
     ],
     shortDescription:
       'Spacious 3-door Piyestra melamine wardrobe with full-length hanging space, lockable shelving and modern two-tone finish.',
@@ -609,7 +609,7 @@ export const PRODUCTS: Product[] = [
     price: 85000,
     isDemoPrice: true,
     image: '/images/cat-mattress.webp',
-    gallery: ['/images/cat-mattress.webp', '/images/product-mattress-foam.webp', '/images/hero-bedroom.webp'],
+    gallery: ['/images/cat-mattress.webp', '/images/product-mattress-foam.webp', '/images/card-bedroom.webp'],
     shortDescription:
       'Firm spinal-alignment orthopedic mattress with high-density bonded support core and breathable cotton quilting.',
     description:
@@ -635,7 +635,7 @@ export const PRODUCTS: Product[] = [
     price: 115000,
     isDemoPrice: true,
     image: '/images/product-mattress-foam.webp',
-    gallery: ['/images/product-mattress-foam.webp', '/images/cat-mattress.webp', '/images/hero-bedroom.webp'],
+    gallery: ['/images/product-mattress-foam.webp', '/images/cat-mattress.webp', '/images/card-bedroom.webp'],
     shortDescription:
       'Multi-layer cooling gel memory foam mattress that contours gently to pressure points while maintaining cool airflow.',
     description:
@@ -985,7 +985,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'A serene master suite anchored by solid seasoned hardwood',
     priceLabel: 'From Rs. 545,000',
     isDemoPrice: true,
-    image: '/images/hero-bedroom.webp',
+    image: '/images/card-bedroom.webp',
     description:
       'Thoughtfully proportioned for master bedrooms, uniting Ivory Furnitures craftsmanship with tailored sleep comfort.',
     includes: [
@@ -1005,7 +1005,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     tagline: 'Architectural seating and warm timber presence',
     priceLabel: 'From Rs. 695,000',
     isDemoPrice: true,
-    image: '/images/hero-living.webp',
+    image: '/images/card-living.webp',
     description:
       'A complete living hall composition designed around natural light, generous seating and timeless Sri Lankan joinery.',
     includes: [
@@ -1061,7 +1061,7 @@ export const ROOM_PACKAGES: RoomPackage[] = [
     category: 'Complete House Furniture Packages',
     tagline: 'A unified furniture & appliance package across every room',
     priceLabel: 'Custom Quotation',
-    image: '/images/hero-interior.webp',
+    image: '/images/card-interior.webp',
     description:
       'Designed with homeowners to furnish multi-bedroom residences with consistent wood tones, Piyestra/Kingstar storage and Innovex appliances.',
     includes: [
@@ -1118,8 +1118,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Kandy Residence Living Hall',
     location: 'Kengalle, Kandy — Private Residence',
     category: 'Living Rooms',
-    image: '/images/hero-living.webp',
-    gallery: ['/images/hero-living.webp', '/images/product-accent-chair.webp', '/images/product-console.webp'],
+    image: '/images/card-living.webp',
+    gallery: ['/images/card-living.webp', '/images/product-accent-chair.webp', '/images/product-console.webp'],
     aspect: 'wide',
     framed: true,
     description:
@@ -1131,8 +1131,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Kandyan Heritage Master Suite',
     location: 'Kandy — Hill Country Home',
     category: 'Bedrooms',
-    image: '/images/hero-bedroom.webp',
-    gallery: ['/images/hero-bedroom.webp', '/images/craft-detail.webp', '/images/product-melamine-wardrobe.webp'],
+    image: '/images/card-bedroom.webp',
+    gallery: ['/images/card-bedroom.webp', '/images/craft-detail.webp', '/images/product-melamine-wardrobe.webp'],
     aspect: 'tall',
     description:
       'Hand-carved solid mahogany king bed and bespoke bedside cabinetry crafted by Ivory Furnitures and Wood Workers.',
@@ -1143,8 +1143,8 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     title: 'Fluted Teak Staircase & Atrium',
     location: 'Central Province — Architectural Residence',
     category: 'Custom Interiors',
-    image: '/images/hero-interior.webp',
-    gallery: ['/images/hero-interior.webp', '/images/interior-custom.webp', '/images/craft-grain.webp'],
+    image: '/images/card-interior.webp',
+    gallery: ['/images/card-interior.webp', '/images/interior-custom.webp', '/images/craft-grain.webp'],
     aspect: 'tall',
     framed: true,
     description:
@@ -1169,7 +1169,7 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     location: 'Malpana — Custom Woodwork',
     category: 'Custom Interiors',
     image: '/images/interior-custom.webp',
-    gallery: ['/images/interior-custom.webp', '/images/hero-interior.webp', '/images/craft-hands.webp'],
+    gallery: ['/images/interior-custom.webp', '/images/card-interior.webp', '/images/craft-hands.webp'],
     aspect: 'wide',
     description:
       'Bespoke carved mahogany double entrance doors, decorative timber screen partition and custom pantry cabinetry.',
@@ -1218,7 +1218,7 @@ export const GALLERY_PROJECTS: GalleryProject[] = [
     location: 'Kengalle — Garden Villa',
     category: 'Hotels & Villas',
     image: '/images/space-outdoor.webp',
-    gallery: ['/images/space-outdoor.webp', '/images/hotel-villa.webp', '/images/hero-living.webp'],
+    gallery: ['/images/space-outdoor.webp', '/images/hotel-villa.webp', '/images/card-living.webp'],
     aspect: 'wide',
     description:
       'Sunlit outdoor verandah ensemble crafted from high-oil solid teak and weather-resistant cushions.',

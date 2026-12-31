@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { KadallaLogo, KandyanWatermark, LiyawelaDivider } from '../kandyan/KandyanArtwork';
@@ -31,18 +31,28 @@ export const Header: React.FC = React.memo(() => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [homeDropdownOpen, setHomeDropdownOpen] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const { cartCount, wishlist } = useStoreData();
   const { setCartOpen, setWishlistOpen, setSearchOpen } = useStoreActions();
 
+  // Zero-per-frame scroll detection: fires only when crossing the 48px threshold
   useEffect(() => {
-    const handleScroll = () => {
-      const next = window.scrollY > 48;
-      setScrolled((prev) => (prev === next ? prev : next));
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === 'undefined') {
+      const handleScroll = () => setScrolled(window.scrollY > 48);
+      handleScroll();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setScrolled(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -67,11 +77,16 @@ export const Header: React.FC = React.memo(() => {
 
   return (
     <>
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-12 w-px"
+      />
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-50 gpu-layer transition-colors duration-200 ${
           isTransparent
             ? 'bg-gradient-to-b from-[#181412]/60 via-[#181412]/20 to-transparent py-4'
-            : 'bg-[#8E161A] py-3 shadow-[0_6px_24px_rgba(90,12,16,0.28)] border-b border-[#D4AF37]/45'
+            : 'bg-[#8E161A] py-3 shadow-[0_4px_16px_rgba(90,12,16,0.24)] border-b border-[#D4AF37]/45'
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">

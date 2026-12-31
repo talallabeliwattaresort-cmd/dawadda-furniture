@@ -36,20 +36,22 @@ export const CategorySelection: React.FC = React.memo(() => {
             >
               <Link to={cat.link} className="group block">
                 {/* Kandyan Arch Image Mask */}
-                <div className="relative aspect-[3/4] overflow-hidden kandyan-arch bg-[#F2EADF] shadow-[0_14px_32px_rgba(142,22,26,0.08)]">
+                <div className="relative aspect-[3/4] overflow-hidden img-stage kandyan-arch bg-[#F2EADF] shadow-[0_8px_18px_rgba(142,22,26,0.08)]">
                   <img
                     src={cat.image}
                     alt={cat.title}
-                    loading="lazy"
+                    width={680}
+                    height={510}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#25211F]/55 via-transparent to-transparent opacity-80 group-hover:opacity-65 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#25211F]/55 via-transparent to-transparent opacity-80 group-hover:opacity-65 transition-opacity duration-300" />
 
                   {/* Fine Ornamental Arch Frame Overlay */}
                   <KandyanArchOverlay
                     color="#FAF8F3"
-                    className="absolute inset-0 w-full h-full opacity-50 group-hover:opacity-85 transition-opacity duration-500"
+                    className="absolute inset-0 w-full h-full opacity-50 group-hover:opacity-85 transition-opacity duration-300"
                   />
 
                   {/* Bottom Arch Overlay Label */}

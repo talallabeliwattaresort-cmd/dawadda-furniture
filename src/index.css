@@ -26,16 +26,31 @@
 }
 
 .perahera-pattern {
-  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23D4AF37' fill-opacity='0.14'/%3E%3C/svg%3E");
   background-size: 26px 26px;
 }
 
 .perahera-section.perahera-pattern {
   background-color: #8E161A;
   background-image:
-    radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23D4AF37' fill-opacity='0.14'/%3E%3C/svg%3E"),
     linear-gradient(180deg, #9A181D 0%, #7A1115 100%);
   background-size: 26px 26px, 100% 100%;
+}
+
+/* Isolate image container layout/paint so decodes and hover scales never repaint surrounding sections */
+.img-stage {
+  contain: layout paint;
+}
+
+/* Keep fixed elements on their own compositor layer so scrolling content never repaints them */
+.gpu-layer {
+  transform: translateZ(0);
+}
+
+/* Prevent mid-scroll hover hit-test storms & scale(1.03) layer thrashing while wheel-gliding past images */
+html.is-scrolling main {
+  pointer-events: none;
 }
 
 @layer base {

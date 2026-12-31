@@ -65,10 +65,13 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 relative">
-            <div className="aspect-[4/3] overflow-hidden kandyan-corner-curve bg-[#F2EADF] shadow-xl">
+            <div className="aspect-[4/3] overflow-hidden img-stage kandyan-corner-curve bg-[#F2EADF] shadow-md">
               <img
                 src={about.heroImage}
                 alt="Dewadda by Ivory Furnitures Sri Lankan living room craftsmanship"
+                width={680}
+                height={510}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -121,28 +124,37 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="aspect-[3/4] overflow-hidden kandyan-arch-soft bg-[#F2EADF]">
+          <div className="aspect-[3/4] overflow-hidden img-stage kandyan-arch-soft bg-[#F2EADF]">
             <img
               src={craft.handsImage}
               alt="Artisan carving solid mahogany by hand"
-              loading="lazy"
+              width={570}
+              height={760}
+              decoding="async"
+              fetchPriority="low"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="space-y-6 sm:mt-10">
-            <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#F2EADF]">
+            <div className="aspect-[4/3] overflow-hidden img-stage rounded-sm bg-[#F2EADF]">
               <img
                 src={craft.detailImage}
                 alt="Traditional Kandyan wood relief detail"
-                loading="lazy"
+                width={760}
+                height={570}
+                decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#F2EADF]">
+            <div className="aspect-[4/3] overflow-hidden img-stage rounded-sm bg-[#F2EADF]">
               <img
                 src={craft.grainImage}
                 alt="Natural Sri Lankan hardwood grain"
-                loading="lazy"
+                width={570}
+                height={760}
+                decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover"
               />
             </div>

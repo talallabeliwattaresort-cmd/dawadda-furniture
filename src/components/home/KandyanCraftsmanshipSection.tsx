@@ -50,12 +50,14 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <figure className="lg:col-span-4">
-            <div className="aspect-[3/4] overflow-hidden kandyan-arch-soft bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
+            <div className="aspect-[3/4] overflow-hidden img-stage kandyan-arch-soft bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_8px_18px_rgba(37,10,12,0.3)]">
               <img
                 src={craft.handsImage}
                 alt="Master Sri Lankan woodcarver shaping mahogany with a traditional chisel"
-                loading="lazy"
+                width={570}
+                height={760}
                 decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
               />
             </div>
@@ -67,12 +69,14 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
 
           <div className="lg:col-span-5 lg:mt-14 space-y-8">
             <figure>
-              <div className="aspect-[4/3] overflow-hidden rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
+              <div className="aspect-[4/3] overflow-hidden img-stage rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_8px_18px_rgba(37,10,12,0.3)]">
                 <img
                   src={craft.detailImage}
                   alt="Traditional Kandyan palapethi lotus and curved foliage timber relief carving"
-                  loading="lazy"
+                  width={760}
+                  height={570}
                   decoding="async"
+                  fetchPriority="low"
                   className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
                 />
               </div>
@@ -99,12 +103,14 @@ export const KandyanCraftsmanshipSection: React.FC = React.memo(() => {
           </div>
 
           <figure className="lg:col-span-3 lg:mt-8">
-            <div className="aspect-[3/4] overflow-hidden rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_14px_32px_rgba(37,10,12,0.35)]">
+            <div className="aspect-[3/4] overflow-hidden img-stage rounded-sm bg-[#6E0F13] ring-1 ring-[#D4AF37]/40 shadow-[0_8px_18px_rgba(37,10,12,0.3)]">
               <img
                 src={craft.grainImage}
                 alt="Hand-planed Sri Lankan mahogany and teak hardwood grain"
-                loading="lazy"
+                width={570}
+                height={760}
                 decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
               />
             </div>

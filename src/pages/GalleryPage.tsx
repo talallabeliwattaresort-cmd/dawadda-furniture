@@ -129,7 +129,7 @@ export const GalleryPage: React.FC = () => {
                 onClick={() => openLightbox(idx)}
               >
                 <div
-                  className={`relative overflow-hidden bg-[#F2EADF] ${
+                  className={`relative overflow-hidden img-stage bg-[#F2EADF] ${
                     project.aspect === 'tall'
                       ? 'aspect-[3/4] kandyan-arch-soft'
                       : project.aspect === 'wide'
@@ -140,8 +140,10 @@ export const GalleryPage: React.FC = () => {
                   <img
                     src={project.image}
                     alt={project.title}
-                    loading="lazy"
+                    width={680}
+                    height={510}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
 

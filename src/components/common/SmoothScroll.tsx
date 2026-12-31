@@ -33,7 +33,43 @@ export const SmoothScroll: React.FC = () => {
 
     lenisRef.current = lenis;
 
+    // Suppress DOM hover hit-testing & image scale(1.03) GPU layer storms while actively wheel-gliding.
+    // Clears immediately on pointerdown or ~90ms after scroll settles so clicks & hovers stay instant.
+    const root = document.documentElement;
+    let isScrollingClass = false;
+    let clearTimer: number | null = null;
+
+    const clearScrolling = () => {
+      if (clearTimer !== null) {
+        window.clearTimeout(clearTimer);
+        clearTimer = null;
+      }
+      if (isScrollingClass) {
+        root.classList.remove('is-scrolling');
+        isScrollingClass = false;
+      }
+    };
+
+    const onLenisScroll = ({ velocity }: { velocity: number }) => {
+      if (Math.abs(velocity) > 2.0) {
+        if (!isScrollingClass) {
+          root.classList.add('is-scrolling');
+          isScrollingClass = true;
+        }
+        if (clearTimer !== null) window.clearTimeout(clearTimer);
+        clearTimer = window.setTimeout(clearScrolling, 70);
+      } else if (isScrollingClass) {
+        clearScrolling();
+      }
+    };
+
+    const unsubscribeScroll = lenis.on('scroll', onLenisScroll);
+    window.addEventListener('pointerdown', clearScrolling, { passive: true, capture: true });
+
     return () => {
+      unsubscribeScroll();
+      window.removeEventListener('pointerdown', clearScrolling, true);
+      clearScrolling();
       lenis.destroy();
       lenisRef.current = null;
     };

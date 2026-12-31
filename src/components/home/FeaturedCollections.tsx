@@ -32,21 +32,25 @@ export const FeaturedCollections: React.FC = React.memo(() => {
               className={`group ${idx % 2 === 1 ? 'lg:mt-14' : ''}`}
             >
               <div className="relative">
-                <div className="aspect-[4/3] overflow-hidden bg-[#F2EADF] rounded-sm">
+                <div className="aspect-[4/3] overflow-hidden img-stage bg-[#F2EADF] rounded-sm">
                   <img
                     src={col.image}
                     alt={col.name}
-                    loading="lazy"
+                    width={760}
+                    height={570}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
                   />
                 </div>
-                <div className="hidden sm:block absolute -bottom-7 right-6 w-28 h-28 md:w-32 md:h-32 p-1.5 bg-[#FAF8F3] shadow-lg border border-[#B28B68]/25">
+                <div className="hidden sm:block absolute -bottom-7 right-6 w-28 h-28 md:w-32 md:h-32 p-1.5 bg-[#FAF8F3] shadow-md border border-[#B28B68]/25 img-stage">
                   <img
                     src={col.accentImage}
                     alt={`${col.name} detail`}
-                    loading="lazy"
+                    width={128}
+                    height={128}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover"
                   />
                 </div>

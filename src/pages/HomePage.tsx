@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -17,6 +17,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { warmDecodeImages } from '../lib/imagePreloader';
 import { HeroSection } from '../components/home/HeroSection';
 import { CategorySelection } from '../components/home/CategorySelection';
 import { ShopBySpace } from '../components/home/ShopBySpace';
@@ -209,6 +210,24 @@ export const HomePage: React.FC = () => {
   const signatureProducts = useMemo(() => content.products.slice(0, 4), [content.products]);
   const featuredPackages = useMemo(() => content.packages.slice(0, 3), [content.packages]);
 
+  // Quietly decode below-fold WebP bitmaps one-by-one during idle frames so scrolling never stalls
+  useEffect(() => {
+    const urls: string[] = [
+      ...content.siteText.mainCategories.map((c) => c.image),
+      '/images/craft-hands.webp',
+      '/images/craft-detail.webp',
+      ...content.siteText.spaces.slice(0, 4).map((s) => s.image),
+      ...content.siteText.collections.flatMap((c) => [c.image, c.accentImage]),
+      ...signatureProducts.map((p) => p.image),
+      content.siteText.customInteriors.image,
+      content.siteText.craftsmanship.handsImage,
+      content.siteText.craftsmanship.detailImage,
+      content.siteText.craftsmanship.grainImage,
+      ...featuredPackages.map((p) => p.image),
+    ];
+    return warmDecodeImages(urls);
+  }, [content.siteText, featuredPackages, signatureProducts]);
+
   return (
     <div id="top">
       {/* 1. Full-screen Hero + Perahera Tusker Procession Frieze */}
@@ -336,14 +355,16 @@ export const HomePage: React.FC = () => {
         <PeraheraProcessionBorder />
 
         <div className="mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12 py-20 sm:py-24 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] border border-[#D4AF37]/40 border-l-4 border-l-[#8E161A] p-8 sm:p-12 shadow-[0_10px_28px_rgba(142,22,26,0.06)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] border border-[#D4AF37]/40 border-l-4 border-l-[#8E161A] p-8 sm:p-12 shadow-[0_6px_18px_rgba(142,22,26,0.06)]">
             <div className="lg:col-span-4">
-              <div className="aspect-[4/3] overflow-hidden bg-[#F2EADF] border border-[#D4AF37]/35">
+              <div className="aspect-[4/3] overflow-hidden img-stage bg-[#F2EADF] border border-[#D4AF37]/35">
                 <img
                   src="/images/craft-hands.webp"
                   alt="Ivory Furnitures and Wood Workers leadership and craftsmanship"
-                  loading="lazy"
+                  width={570}
+                  height={760}
                   decoding="async"
+                  fetchPriority="low"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -398,12 +419,14 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="aspect-[16/10] overflow-hidden bg-[#F2EADF] border border-[#D4AF37]/45">
+              <div className="aspect-[16/10] overflow-hidden img-stage bg-[#F2EADF] border border-[#D4AF37]/45">
                 <img
                   src="/images/craft-detail.webp"
                   alt="Ivory Furnitures woodworking heritage"
-                  loading="lazy"
+                  width={760}
+                  height={570}
                   decoding="async"
+                  fetchPriority="low"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -477,12 +500,14 @@ export const HomePage: React.FC = () => {
                 to="/packages"
                 className="group bg-[#FAF8F3] text-[#25211F] border border-[#D4AF37]/45 overflow-hidden flex flex-col hover:border-[#D4AF37] transition-colors duration-200"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#F2EADF]">
+                <div className="aspect-[16/10] overflow-hidden img-stage bg-[#F2EADF]">
                   <img
                     src={pkg.image}
                     alt={pkg.name}
-                    loading="lazy"
+                    width={680}
+                    height={425}
                     decoding="async"
+                    fetchPriority="low"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                   />
                 </div>

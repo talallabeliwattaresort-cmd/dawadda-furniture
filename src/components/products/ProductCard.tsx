@@ -15,9 +15,9 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({ product }) 
   const photoCount = product.gallery?.length > 0 ? product.gallery.length : 1;
 
   return (
-    <article className="group flex flex-col bg-[#FFFFFF] rounded-lg border border-[#B28B68]/25 overflow-hidden shadow-[0_4px_14px_rgba(37,33,31,0.04)] transition-colors duration-200 hover:border-[#B49361]">
+    <article className="group flex flex-col bg-[#FFFFFF] rounded-lg border border-[#B28B68]/25 overflow-hidden shadow-[0_2px_10px_rgba(37,33,31,0.04)] transition-colors duration-200 hover:border-[#B49361]">
       {/* Clean Top Photo Stage */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#FAF8F3]">
+      <div className="relative aspect-[4/3] overflow-hidden img-stage bg-[#FAF8F3]">
         <button
           type="button"
           onClick={() => setActiveProduct(product)}
@@ -27,8 +27,10 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({ product }) 
           <img
             src={product.image}
             alt={product.name}
-            loading="lazy"
+            width={680}
+            height={510}
             decoding="async"
+            fetchPriority="low"
             className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
           />
         </button>
@@ -45,7 +47,7 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({ product }) 
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-          className={`absolute top-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${
+          className={`absolute top-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer ${
             saved
               ? 'bg-[#B91C20] text-[#FAF8F3]'
               : 'bg-[#FAF8F3]/92 text-[#8E161A] hover:bg-[#8E161A] hover:text-[#FAF8F3]'

@@ -428,9 +428,10 @@ export const KandyanWatermark: React.FC<{ className?: string; color?: string }> 
     <img
       src={getWatermarkDataUrl(color)}
       alt=""
-      loading="lazy"
+      width={400}
+      height={400}
       decoding="async"
-      className={`select-none ${className}`}
+      className={`w-full h-auto select-none ${className}`}
       aria-hidden="true"
     />
   );
